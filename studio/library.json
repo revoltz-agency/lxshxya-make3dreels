@@ -1,0 +1,340 @@
+{
+  "action": [
+    "Tell",
+    "Wave",
+    "Wonder",
+    "Cheer",
+    "Nod",
+    "Shake",
+    "Point",
+    "Bow",
+    "Shrug",
+    "Laugh",
+    "Gasp",
+    "Listen",
+    "Salute",
+    "Reach",
+    "Dance",
+    "Sway",
+    "Think",
+    "Shiver",
+    "Sleep",
+    "Yawn",
+    "Jump",
+    "Duck",
+    "Peek",
+    "Clap",
+    "Celebrate"
+  ],
+  "camera": [
+    "Push in",
+    "Pull back",
+    "Wide",
+    "Portrait",
+    "Arc left",
+    "Arc right",
+    "Rise",
+    "Drift"
+  ],
+  "costumes": {
+    "Baker": [
+      "chef",
+      "apron",
+      "f2d69c"
+    ],
+    "Climber": [
+      "beanie",
+      "greatcoat",
+      "c93d43"
+    ],
+    "Courier": [
+      "cap",
+      "worker",
+      "df4e37"
+    ],
+    "Detective": [
+      "fedora",
+      "tweed",
+      "ad834d"
+    ],
+    "Explorer": [
+      "beanie",
+      "overalls",
+      "ff793e"
+    ],
+    "Farmer": [
+      "slouch",
+      "overalls",
+      "668a44"
+    ],
+    "Fisher": [
+      "dixie",
+      "oilskin",
+      "5898ad"
+    ],
+    "Gardener": [
+      "bonnet",
+      "overalls",
+      "68aa54"
+    ],
+    "Inventor": [
+      "none",
+      "tweed",
+      "8a69ba"
+    ],
+    "Keeper": [
+      "peaked",
+      "uniform",
+      "222744"
+    ],
+    "King": [
+      "crown",
+      "coronation",
+      "a73537"
+    ],
+    "Mayor": [
+      "top",
+      "suit",
+      "353859"
+    ],
+    "Mechanic": [
+      "workcap",
+      "overalls",
+      "4467bd"
+    ],
+    "Miner": [
+      "brodie",
+      "worker",
+      "c67535"
+    ],
+    "Nurse": [
+      "bonnet",
+      "doctor",
+      "8fcac8"
+    ],
+    "Painter": [
+      "cap",
+      "apron",
+      "648bbe"
+    ],
+    "Pilot": [
+      "peaked",
+      "uniform",
+      "345795"
+    ],
+    "Prince": [
+      "crown",
+      "tunic",
+      "9e4586"
+    ],
+    "Professor": [
+      "bowler",
+      "tweed",
+      "9f683a"
+    ],
+    "Ranger": [
+      "slouch",
+      "tweed",
+      "428958"
+    ],
+    "Runner": [
+      "visor",
+      "sport",
+      "ff7738"
+    ],
+    "Sailor": [
+      "souwester",
+      "oilskin",
+      "ffc432"
+    ],
+    "Scholar": [
+      "top",
+      "gent",
+      "38506a"
+    ],
+    "Scientist": [
+      "none",
+      "doctor",
+      "edf5f5"
+    ],
+    "Scout": [
+      "cap",
+      "sport",
+      "40827e"
+    ],
+    "Shepherd": [
+      "hood",
+      "tunic",
+      "a47455"
+    ],
+    "Skipper": [
+      "peaked",
+      "uniform",
+      "173049"
+    ],
+    "Traveler": [
+      "kerchief",
+      "worker",
+      "a8496b"
+    ],
+    "Vendor": [
+      "porkpie",
+      "apron",
+      "d08443"
+    ],
+    "Waiter": [
+      "none",
+      "waiter",
+      "47415c"
+    ]
+  },
+  "modes": {
+    "Cinematic": [
+      1080,
+      30,
+      540
+    ],
+    "Draft": [
+      360,
+      15,
+      216
+    ],
+    "Performance": [
+      720,
+      24,
+      360
+    ],
+    "Standard": [
+      1080,
+      30,
+      540
+    ]
+  },
+  "prop": [
+    "none",
+    "book",
+    "globe",
+    "telescope",
+    "mug",
+    "letter",
+    "phone",
+    "flask",
+    "pencil",
+    "plate",
+    "net",
+    "cue",
+    "stick",
+    "cheques",
+    "umbrella",
+    "placard",
+    "rope",
+    "bucket",
+    "cup",
+    "cards",
+    "ukulele",
+    "gavel",
+    "newspaper",
+    "fork",
+    "pointer",
+    "chalk",
+    "finger",
+    "tray",
+    "trayEmpty",
+    "coin",
+    "bottle",
+    "loaf",
+    "cabbage",
+    "paddle",
+    "cash",
+    "bill",
+    "egg",
+    "posy",
+    "juniper",
+    "towel",
+    "candle",
+    "coinCup",
+    "coke",
+    "planner",
+    "spade",
+    "hoe",
+    "wheat",
+    "charcoal",
+    "books",
+    "toise",
+    "quill",
+    "snowball",
+    "straw",
+    "cushion",
+    "crownHeld",
+    "flag",
+    "hanky",
+    "sack",
+    "letterpad",
+    "paper",
+    "lamp",
+    "watch",
+    "three",
+    "snap",
+    "ladle",
+    "bundles",
+    "bow",
+    "spear",
+    "torch",
+    "scrollM",
+    "aaruul",
+    "silk",
+    "ingot",
+    "whip",
+    "figure",
+    "log",
+    "shovel",
+    "axe",
+    "sword",
+    "cushionCrown",
+    "cherry",
+    "apple",
+    "orange",
+    "peach",
+    "pear",
+    "balloon",
+    "lollipop",
+    "icecream",
+    "carrot",
+    "radish",
+    "strawberry",
+    "lemon",
+    "compass",
+    "magnifier",
+    "racket",
+    "wand",
+    "star",
+    "key",
+    "gem",
+    "envelope",
+    "rainbow",
+    "snowflake"
+  ],
+  "world": [
+    "Orbit",
+    "Forest",
+    "City",
+    "Coast",
+    "Windmill",
+    "Alpine",
+    "Aurora",
+    "Village",
+    "Desert",
+    "Oasis",
+    "Canyon",
+    "Volcano",
+    "Castle",
+    "Harbor",
+    "Meadow",
+    "Bamboo",
+    "Mars",
+    "Moon",
+    "Glacier",
+    "Islands",
+    "Snowmill"
+  ]
+}

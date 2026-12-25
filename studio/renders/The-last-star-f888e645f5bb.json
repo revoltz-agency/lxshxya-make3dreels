@@ -1,0 +1,39 @@
+{
+  "captions": true,
+  "music": true,
+  "scenes": [
+    {
+      "action": "Wave",
+      "actor": "Explorer",
+      "camera": "Push in",
+      "prop": "telescope",
+      "text": "Every night, Mira counted the stars.",
+      "world": "Orbit"
+    },
+    {
+      "action": "Wonder",
+      "actor": "Explorer",
+      "camera": "Wide",
+      "text": "One evening, a tiny light fell into the forest.",
+      "world": "Forest"
+    },
+    {
+      "action": "Tell",
+      "actor": "Explorer",
+      "camera": "Portrait",
+      "text": "She carried it past the sleeping city.",
+      "world": "City"
+    },
+    {
+      "action": "Cheer",
+      "actor": "Explorer",
+      "camera": "Pull back",
+      "text": "At sunrise, it flew home.",
+      "world": "Coast"
+    }
+  ],
+  "speed": 1.05,
+  "talk": true,
+  "title": "The last star",
+  "voice": "af_heart"
+}

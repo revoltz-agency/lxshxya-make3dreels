@@ -1,0 +1,47 @@
+{
+  "character": {
+    "accessories": "purple flames",
+    "collar": "spiked collar",
+    "hair": "messy black hair covering eyes",
+    "hairColor": "#0e0e19",
+    "id": "boy-v1",
+    "purple": "#8d37f7",
+    "shirt": "black skull tee",
+    "shirtColor": "#13121f",
+    "skin": "#ffb282"
+  },
+  "cta": "Want to make reels like this with 1 prompt? Comment VIRAL",
+  "ctaSeconds": 3,
+  "hookFormula": "Contradiction or strange act plus stakes or status mismatch. Leave the cause open.",
+  "narrator": {
+    "speed": 0.95,
+    "voice": "am_fenrir"
+  },
+  "palette": {
+    "gold": "#ef9e3e",
+    "homes": [
+      "#ec665a",
+      "#258da5",
+      "#ffc055",
+      "#c05291",
+      "#9692ed",
+      "#48bfa3"
+    ],
+    "iron": "#302546",
+    "lamp": "#ffda79",
+    "sky": [
+      "#261962",
+      "#7844a0",
+      "#ff826a",
+      "#ffce80"
+    ]
+  },
+  "pauseSeconds": {
+    "final": 0.6,
+    "hook": 0.25,
+    "twist": 0.4
+  },
+  "rigDigest": "f4c17c4eecf486b2c0455683edd32293c7917d4c8fe38bae07ce5e99ec859ed4",
+  "series": "What-If Town",
+  "version": "6.1"
+}

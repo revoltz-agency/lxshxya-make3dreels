@@ -1,0 +1,17 @@
+{
+  "fps": 30.0,
+  "frames": 1200,
+  "integrated_LUFS": -14.32,
+  "longest_static_seconds": 0.0,
+  "phone_proxy": {
+    "attenuation_db": 12,
+    "mono_band_hz": [
+      350,
+      3600
+    ],
+    "transcript": "Rain fell upward. Nobody believed him. Then their umbrellas flipped. Nobody laughed after that. The river left its banks. It poured into the clouds. One drop refused to rise. It glowed. He chased it. He stopped. It waited. It led him to the clock tower. The only door was locked. Then the raindrop turned into a key. Time was running backward. One more tick and he might vanish. Then it struck. Look.",
+    "word_recall": 1.0
+  },
+  "range_LU": 5.7,
+  "true_peak_dBTP": -1.52
+}

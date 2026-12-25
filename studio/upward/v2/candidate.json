@@ -1,0 +1,28 @@
+{
+  "build": "df565a5209de49e88f5d94eedef653ae02d79c62a3930c4fd2fd9e7c61c1c264",
+  "observations": {
+    "checked": 1200,
+    "collisions": 0,
+    "staticCamera": 0
+  },
+  "passed": true,
+  "rig": "f4c17c4eecf486b2c0455683edd32293c7917d4c8fe38bae07ce5e99ec859ed4",
+  "stats": {
+    "fps": 30.0,
+    "frames": 1200,
+    "integrated_LUFS": -14.32,
+    "longest_static_seconds": 0.0,
+    "phone_proxy": {
+      "attenuation_db": 12,
+      "mono_band_hz": [
+        350,
+        3600
+      ],
+      "transcript": "Rain fell upward. Nobody believed him. Then their umbrellas flipped. Nobody laughed after that. The river left its banks. It poured into the clouds. One drop refused to rise. It glowed. He chased it. He stopped. It waited. It led him to the clock tower. The only door was locked. Then the raindrop turned into a key. Time was running backward. One more tick and he might vanish. Then it struck. Look.",
+      "word_recall": 1.0
+    },
+    "range_LU": 5.7,
+    "true_peak_dBTP": -1.52
+  },
+  "video": "48a24ea5e5ab4a0a6ad265092d5691cf03265c6e5fe3dc50f6466f5940177caf"
+}

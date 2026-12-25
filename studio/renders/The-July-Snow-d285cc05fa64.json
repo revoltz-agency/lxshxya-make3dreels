@@ -1,0 +1,51 @@
+{
+  "captions": true,
+  "mode": "Draft",
+  "music": true,
+  "scenes": [
+    {
+      "action": "Wonder",
+      "actor": "Courier",
+      "camera": "Wide",
+      "prop": "none",
+      "text": "Mina thought the old mill made flour.",
+      "world": "Windmill"
+    },
+    {
+      "action": "Gasp",
+      "actor": "Courier",
+      "camera": "Drift",
+      "prop": "snowball",
+      "text": "Then a snowflake landed on her nose. In July.",
+      "world": "Alpine"
+    },
+    {
+      "action": "Listen",
+      "actor": "Courier",
+      "camera": "Push in",
+      "prop": "letter",
+      "text": "That night, she heard a whisper from the hills.",
+      "world": "Village"
+    },
+    {
+      "action": "Point",
+      "actor": "Courier",
+      "camera": "Arc left",
+      "prop": "none",
+      "text": "The sky had torn its winter blanket.",
+      "world": "Aurora"
+    },
+    {
+      "action": "Laugh",
+      "actor": "Courier",
+      "camera": "Pull back",
+      "prop": "snowball",
+      "text": "And the mill was catching all the feathers.",
+      "world": "Glacier"
+    }
+  ],
+  "speed": 1.06,
+  "talk": false,
+  "title": "The July Snow",
+  "voice": "bf_emma"
+}

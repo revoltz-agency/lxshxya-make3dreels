@@ -1,0 +1,24 @@
+{
+  "captions": true,
+  "music": true,
+  "scenes": [
+    {
+      "action": "Tell",
+      "actor": "Explorer",
+      "camera": "Push in",
+      "text": "A bright moon lit the forest.",
+      "world": "Orbit"
+    },
+    {
+      "action": "Wonder",
+      "actor": "Explorer",
+      "camera": "Pull back",
+      "text": "Who left a light in the city?",
+      "world": "City"
+    }
+  ],
+  "speed": 1.05,
+  "talk": true,
+  "title": "A bright moon lit the",
+  "voice": "bm_george"
+}

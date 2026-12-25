@@ -1,0 +1,76 @@
+{
+  "candidates": [
+    {
+      "clarity": 10,
+      "clauses": [
+        "Rain fell upward.",
+        "Nobody believed him."
+      ],
+      "curiosity": 10,
+      "eligible": true,
+      "score": 30,
+      "stakes": 10,
+      "text": "Rain fell upward. Nobody believed him."
+    },
+    {
+      "clarity": 7,
+      "clauses": [
+        "Nobody believed him.",
+        "Rain fell into the sky."
+      ],
+      "curiosity": 7,
+      "eligible": true,
+      "score": 24,
+      "stakes": 10,
+      "text": "Nobody believed him. Rain fell into the sky."
+    },
+    {
+      "clarity": 9,
+      "clauses": [
+        "They laughed.",
+        "Rain fell upward."
+      ],
+      "curiosity": 8,
+      "eligible": true,
+      "score": 24,
+      "stakes": 7,
+      "text": "They laughed. Rain fell upward."
+    },
+    {
+      "clarity": 9,
+      "clauses": [
+        "Rain fell into the sky.",
+        "They laughed."
+      ],
+      "curiosity": 9,
+      "eligible": true,
+      "score": 25,
+      "stakes": 7,
+      "text": "Rain fell into the sky. They laughed."
+    },
+    {
+      "clarity": 9,
+      "clauses": [
+        "Nobody believed him.",
+        "Rain fell upward."
+      ],
+      "curiosity": 8,
+      "eligible": true,
+      "score": 27,
+      "stakes": 10,
+      "text": "Nobody believed him. Rain fell upward."
+    }
+  ],
+  "selected": {
+    "clarity": 10,
+    "clauses": [
+      "Rain fell upward.",
+      "Nobody believed him."
+    ],
+    "curiosity": 10,
+    "eligible": true,
+    "score": 30,
+    "stakes": 10,
+    "text": "Rain fell upward. Nobody believed him."
+  }
+}

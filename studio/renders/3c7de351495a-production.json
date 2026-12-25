@@ -1,0 +1,249 @@
+{
+  "aligned": [
+    [
+      "Rain",
+      0.0,
+      0.22,
+      0
+    ],
+    [
+      "fell",
+      0.22,
+      0.48,
+      0
+    ],
+    [
+      "upward.",
+      0.48,
+      1.043,
+      0
+    ],
+    [
+      "Nobody",
+      1.38,
+      1.6,
+      1
+    ],
+    [
+      "believed",
+      1.6,
+      2.06,
+      1
+    ],
+    [
+      "it.",
+      2.06,
+      2.434,
+      1
+    ],
+    [
+      "The",
+      2.54,
+      2.64,
+      2
+    ],
+    [
+      "clouds",
+      2.64,
+      2.92,
+      2
+    ],
+    [
+      "filled",
+      2.92,
+      3.2,
+      2
+    ],
+    [
+      "up.",
+      3.2,
+      3.625,
+      2
+    ],
+    [
+      "He",
+      5.033,
+      5.14,
+      3
+    ],
+    [
+      "chased",
+      5.14,
+      5.4,
+      3
+    ],
+    [
+      "a",
+      5.4,
+      5.58,
+      3
+    ],
+    [
+      "drop.",
+      5.58,
+      6.06,
+      3
+    ],
+    [
+      "The",
+      8.458,
+      8.56,
+      4
+    ],
+    [
+      "clock",
+      8.56,
+      8.8,
+      4
+    ],
+    [
+      "stopped.",
+      8.8,
+      9.433,
+      4
+    ],
+    [
+      "What",
+      10.033,
+      10.18,
+      5
+    ],
+    [
+      "happens",
+      10.18,
+      10.46,
+      5
+    ],
+    [
+      "next?",
+      10.46,
+      11.055,
+      5
+    ]
+  ],
+  "candidates": [
+    {
+      "clarity": 10,
+      "clauses": [
+        "Rain fell upward.",
+        "Nobody believed it."
+      ],
+      "curiosity": 10,
+      "eligible": true,
+      "score": 29,
+      "stakes": 9,
+      "text": "Rain fell upward. Nobody believed it."
+    },
+    {
+      "clarity": 8,
+      "clauses": [
+        "Nobody believed it.",
+        "Suddenly rain fell upward."
+      ],
+      "curiosity": 7,
+      "eligible": true,
+      "score": 24,
+      "stakes": 9,
+      "text": "Nobody believed it. Suddenly rain fell upward."
+    },
+    {
+      "clarity": 9,
+      "clauses": [
+        "Everyone laughed.",
+        "Rain fell upward."
+      ],
+      "curiosity": 8,
+      "eligible": true,
+      "score": 24,
+      "stakes": 7,
+      "text": "Everyone laughed. Rain fell upward."
+    },
+    {
+      "clarity": 10,
+      "clauses": [
+        "Suddenly rain fell upward.",
+        "Everyone laughed."
+      ],
+      "curiosity": 9,
+      "eligible": true,
+      "score": 26,
+      "stakes": 7,
+      "text": "Suddenly rain fell upward. Everyone laughed."
+    },
+    {
+      "clarity": 9,
+      "clauses": [
+        "Nobody believed it.",
+        "Rain fell upward."
+      ],
+      "curiosity": 8,
+      "eligible": true,
+      "score": 26,
+      "stakes": 9,
+      "text": "Nobody believed it. Rain fell upward."
+    }
+  ],
+  "cuts": [
+    0,
+    2.533333333333333,
+    5.033333333333333,
+    7.533333333333333,
+    10.033333333333331,
+    12.533333333333331,
+    15.033333333333331
+  ],
+  "ending": "cliffhanger",
+  "lines": [
+    "Rain fell upward.",
+    "Nobody believed it.",
+    "The clouds filled up.",
+    "He chased a drop.",
+    "The clock stopped.",
+    "What happens next?"
+  ],
+  "prompt": {
+    "alternative": "Everyone laughed.",
+    "premise": "Rain fell upward",
+    "stakes": "Nobody believed it.",
+    "strange": "Suddenly rain fell upward"
+  },
+  "spans": [
+    [
+      0,
+      1.0427916666666666
+    ],
+    [
+      1.2927916666666666,
+      2.4345
+    ],
+    [
+      2.533333333333333,
+      3.625125
+    ],
+    [
+      5.033333333333333,
+      6.059708333333333
+    ],
+    [
+      8.458291666666666,
+      9.433333333333332
+    ],
+    [
+      10.033333333333331,
+      11.055166666666668
+    ]
+  ],
+  "twist": 4,
+  "winner": {
+    "clarity": 10,
+    "clauses": [
+      "Rain fell upward.",
+      "Nobody believed it."
+    ],
+    "curiosity": 10,
+    "eligible": true,
+    "score": 29,
+    "stakes": 9,
+    "text": "Rain fell upward. Nobody believed it."
+  }
+}
