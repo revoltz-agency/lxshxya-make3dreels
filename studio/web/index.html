@@ -27,6 +27,10 @@
 <label class="toggle">Background score<input id="music" type="checkbox"></label>
 <label class="toggle">Speaking character<input id="talk" type="checkbox"></label>
 <label class="toggle">Word captions<input id="captions" type="checkbox"></label>
-<div class="foot"><i></i> Local · Kokoro ONNX</div></aside></main>
+<label>Voice engine<select id="voiceEngine"><option value="kokoro" selected>Kokoro (default, light)</option><option value="qwen">Qwen3-TTS (optional, heavy)</option></select></label>
+<div id="qaPanel"><h2>QA gate</h2><ul><li>No glow planes</li><li>Character large, mechanism readable</li><li>No empty foreground / clipping</li><li>No static &gt;2s</li><li>Big fixed lower-third captions</li><li>Ending: COMMENT REEL held 2s</li></ul><button id="copyCaption" type="button">Copy caption template</button></div>
+<div class="foot"><i></i> Local · Kokoro default · Qwen optional</div>
+<script>document.getElementById('voiceEngine').addEventListener('change',e=>{localStorage.voiceEngine=e.target.value;document.getElementById('status').textContent='Voice engine: '+e.target.value+(e.target.value==='qwen'?' (heavy, falls back to Kokoro)':'')});
+document.getElementById('copyCaption').addEventListener('click',()=>navigator.clipboard.writeText('Made with 1 prompt. Comment REEL for free starter scene\nRs999 pack · Windows · Kokoro voice · no monthly tools\n#HowItWorks #3DAnimation #AIReels'));</script></aside></main>
 <dialog id="modal"><div class="row"><h2 id="heading"></h2><button id="close" aria-label="Close">×</button></div><div id="body"></div></dialog>
 <script src="/film.js"></script><script type="module" src="/app.js"></script></body></html>
