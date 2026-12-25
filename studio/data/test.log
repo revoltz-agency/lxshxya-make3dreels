@@ -1,0 +1,6 @@
+E:\master-animated-shorts\3D-animated-shorts\studio\studio.py:101: SyntaxWarning: invalid escape sequence '\.'
+  elif re.fullmatch('/audio/[a-f0-9]{12}\.wav',path): file=DATA/path[7:]
+E:\master-animated-shorts\3D-animated-shorts\studio\studio.py:102: SyntaxWarning: invalid escape sequence '\.'
+  elif re.fullmatch('/renders/[a-zA-Z0-9_-]+\.(mp4|json)',path): file=OUT/path[9:]
+http://127.0.0.1:51735
+E:\master-animated-shorts\3D-animated-shorts\studio\renders\The-last-star-e8be2f290812.mp4

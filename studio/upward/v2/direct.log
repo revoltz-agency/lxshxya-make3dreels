@@ -1,0 +1,18 @@
+{'text': 'Rain fell upward. Nobody believed him.', 'clauses': ['Rain fell upward.', 'Nobody believed him.'], 'curiosity': 10, 'stakes': 10, 'clarity': 10, 'score': 30, 'eligible': True}
+0 Rain fell upward. Nobody believed him. 0.0 2.46
+1 Then their umbrellas flipped. 2.5 3.807
+2 Nobody laughed after that. 5.0 6.42
+3 The river left its banks. 7.0 8.208
+4 It poured into the clouds. 9.5 10.747
+5 One drop refused to rise. 12.0 13.593
+6 It glowed. 14.5 15.203
+7 He chased it. 17.0 17.85
+8 He stopped. It waited. 19.5 21.036
+9 It led him to the clock tower. 22.0 23.446
+10 The only door was locked. 24.5 25.837
+11 Then the raindrop turned into a key. 27.804 29.6
+12 Time was running backward. 30.0 31.253
+13 One more tick and he might vanish. 32.703 34.4
+14 Then it struck. 35.0 35.834
+Estimated: []
+{'input_i': '-14.30', 'input_tp': '-1.60', 'input_lra': '5.60', 'input_thresh': '-26.45', 'output_i': '-14.10', 'output_tp': '-1.50', 'output_lra': '3.70', 'output_thresh': '-26.20', 'normalization_type': 'dynamic', 'target_offset': '0.10'}

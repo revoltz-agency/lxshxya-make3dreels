@@ -1,0 +1,2 @@
+-r ../references/source/requirements-atlantic.txt
+playwright==1.66.1
