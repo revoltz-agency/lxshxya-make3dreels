@@ -5,6 +5,12 @@
 
 Write, direct and build vertical animated shorts (40-65 s, up to 3 min) that turn one hidden mechanism, or an imagined "what if", into a tiny drama. Every short comes out in the same **locked look**: flat-paint characters with shaped heads and noodle limbs, in lit, detailed 3D worlds, filmed by a camera that never stops.
 
+## Voice options
+
+**Kokoro is the default for buyers.** The standard installation works without PyTorch or Qwen. For an optional English CPU voice, follow the [Qwen3-TTS installation guide](INSTALL.md) and set `VOICE_ENGINE=qwen`. Studio and the standalone narrator fall back to Kokoro on failure or timeout.
+
+Compare the same ship script in [Kokoro](samples/ship-kokoro.mp3) and [Qwen](samples/ship-qwen.mp3). See [CPU time and memory measurements](samples/README.md).
+
 ## What's inside
 
 | Path | What it is |

@@ -32,19 +32,31 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("script", type=Path)
     p.add_argument("output", type=Path)
-    p.add_argument("--provider", choices=["kokoro","sarvam"], default="kokoro")
+    p.add_argument("--provider", choices=["kokoro","sarvam","qwen"], default="qwen" if os.getenv("VOICE_ENGINE") == "qwen" else "kokoro")
     p.add_argument("--voice")
     p.add_argument("--lang")
     args = p.parse_args()
     if args.output.suffix.lower() != ".wav" or args.output.exists():
         p.error("Choose a new .wav file.")
-    text = " ".join(args.script.read_text(encoding="utf-8-sig").split())
+    script = args.script.read_text(encoding="utf-8-sig")
+    text = " ".join(script.split())
     if not text:
         p.error("Empty script")
     args.output.parent.mkdir(parents=True, exist_ok=True)
+    if args.provider == "qwen":
+        try:
+            from voice.qwen_tts import emotion, takes
+            import numpy as np
+            lines = [line.strip() for line in script.splitlines() if line.strip()]
+            paths = takes([(line, emotion(i, len(lines)), 1.) for i, line in enumerate(lines)], timed=False)
+            audio = np.concatenate([sf.read(path)[0] for path, _ in paths])
+            rate = 48000
+        except Exception as exc:
+            print(f"Qwen unavailable ({type(exc).__name__}), using Kokoro")
+            args.provider = "kokoro"
     if args.provider == "sarvam":
         audio, rate = sarvam(text, args.lang or "hi-IN", args.voice)
-    else:
+    elif args.provider != "qwen":
         from kokoro_onnx import Kokoro
         engine = Kokoro(str(MODELS/"kokoro-v1.0.onnx"), str(MODELS/"voices-v1.0.bin"))
         audio, rate = engine.create(text, voice=args.voice or "am_michael", lang=args.lang or "en-us")

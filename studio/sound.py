@@ -1,19 +1,35 @@
-"""Offline Kokoro takes. Store exact scene boundaries and phoneme times."""
-import hashlib, itertools, json
+"""Local narration with Kokoro as the default and fallback."""
+import hashlib, itertools, json, os, sys
 from pathlib import Path
 
 ROOT=Path(__file__).resolve().parent
 DATA=ROOT/'data'
 MODELS=ROOT.parent/'models'
 engine=None
+if str(ROOT.parent) not in sys.path:
+    sys.path.append(str(ROOT.parent))
 
 def synth(project, report):
+    if os.getenv("VOICE_ENGINE") == "qwen":
+        try:
+            from voice.qwen_tts import emotion, takes
+            scenes = project["scenes"]
+            lines = [(" ".join(s["text"].split()), emotion(i, len(scenes)), project["speed"])
+                     for i, s in enumerate(scenes)]
+            report("Loading Qwen", 2)
+            return _synth(project, report, takes(lines))
+        except Exception as exc:
+            report(f"Qwen unavailable ({type(exc).__name__}), using Kokoro", 2)
+    return _synth(project, report)
+
+
+def _synth(project, report, qwen=None):
     global engine
     import numpy as np, soundfile as sf
-    import onnx
-    from kokoro_onnx import Kokoro
     model=DATA/'timed.onnx'
-    if engine is None:
+    if qwen is None and engine is None:
+        import onnx
+        from kokoro_onnx import Kokoro
         report('Loading Kokoro', 2)
         if not model.exists():
             m=onnx.load(MODELS/'kokoro-v1.0.onnx')
@@ -35,7 +51,11 @@ def synth(project, report):
         key=hashlib.sha256(json.dumps([voice,project['speed'],text]).encode()).hexdigest()
         wav=DATA/(key+'.wav')
         meta=wav.with_suffix('.json')
-        if wav.exists() and meta.exists():
+        if qwen is not None:
+            from reel_gate import ff
+            path, timing = qwen[i]
+            audio = np.frombuffer(ff(["-i", path, "-ar", R, "-f", "f32le", "-"]).stdout, "<f4")
+        elif wav.exists() and meta.exists():
             audio,r=sf.read(wav)
             timing=json.loads(meta.read_text())
         else:

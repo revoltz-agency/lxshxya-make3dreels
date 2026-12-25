@@ -1,0 +1,6 @@
+/models/
+__pycache__/
+.venv*/
+/studio/data/*.wav
+/studio/data/*.onnx
+/studio/data/qwen/
