@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><head><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><title>LX · Story Studio</title><link rel="stylesheet" href="/style.css"></head>
+<body>
+<header><strong><svg width="30" height="30" viewBox="0 0 30 30"><rect width="30" height="30" rx="8" fill="#c1f476"/><path d="M7 7h4v12h5l-3 4H7zm7 0h5l4 6-6 10h-4l6-10z" fill="#111515"/></svg> Story Studio <small class="version">V6.1</small></strong><span class="divide"></span>
+<input id="title" aria-label="Project title" maxlength="100"><small id="saved">Saved locally</small>
+<div class="spacer"></div>
+<button id="projects">Projects</button><button id="history">Exports</button><button class="primary" id="render"><svg width="16" height="16" viewBox="0 0 20 20"><path d="M10 2v11m-4-7 4-4 4 4M3 12v5h14v-5" fill="none" stroke="currentColor" stroke-width="2"/></svg> Render MP4</button></header>
+<main>
+<aside class="left"><div class="row"><h2>Storyboard <small id="count"></small></h2><button class="icon" id="paste" title="Paste story" aria-label="Paste story">Paste story</button></div>
+<div id="scenes"></div><button id="add">＋ &nbsp;Add scene</button>
+<div id="edit"><div class="row"><label for="text">Narration</label><small id="words"></small></div>
+<textarea id="text" placeholder="Write this scene’s narration…" maxlength="1200"></textarea>
+<div class="row"><button id="up" title="Move up">↑</button><button id="down" title="Move down">↓</button><button id="copy">Duplicate</button><button id="del">Delete</button></div></div></aside>
+<section><div class="bar"><b><i></i> Live preview</b><span id="resolution"></span><select id="mode" aria-label="Performance mode"></select></div>
+<div class="stage"><canvas id="preview"></canvas></div>
+<div class="controls"><button id="play" title="Play or pause" aria-label="Play or pause">▶</button><span id="clock"></span><input type="range" id="seek" min="0" max="1" step=".001" value="0" aria-label="Timeline"><button id="listen">Preview voice</button></div>
+<div id="timeline"></div>
+<div id="status" role="status">Visual draft · Preview voice to sync narration</div><progress hidden id="progress" max=100></progress>
+</section>
+<aside class="right"><h2>Scene settings <small id="num"></small></h2>
+<label>Environment<select id="environment"></select></label><div id="worlds"></div>
+<div class="pair"><label>Character<select id="actor"></select></label><label>Action<select id="action"></select></label></div>
+<div class="pair"><label>Camera<select id="camera"></select></label><label>Hand prop<select id="prop"></select></label></div>
+<hr><h2>Voice & sound</h2>
+<label>Narrator<select id="voice"></select></label>
+<div class="row"><label for="speed">Speed</label><output id="rate"></output></div><input id="speed" type="range" min=".7" max="1.4" step=".05">
+<label class="toggle">Background score<input id="music" type="checkbox"></label>
+<label class="toggle">Speaking character<input id="talk" type="checkbox"></label>
+<label class="toggle">Word captions<input id="captions" type="checkbox"></label>
+<div class="foot"><i></i> Local · Kokoro ONNX</div></aside></main>
+<dialog id="modal"><div class="row"><h2 id="heading"></h2><button id="close" aria-label="Close">×</button></div><div id="body"></div></dialog>
+<script src="/film.js"></script><script type="module" src="/app.js"></script></body></html>

@@ -1,0 +1,46 @@
+Narration synced
+00:01 / 00:07
+Page.evaluate: Error: CTA may cover the actor. Change the final framing. at http://127.0.0.1:7864/film.js:3832:233802 at window.frame (http://127.0.0.1:7864/film.js:3832:234782) at eval (eval at evaluate (:377:30), <anonymous>:1:11) at UtilityScript.evaluate (<anonymous>:384:18) at UtilityScript.<anonymous> (<anonymous>:1:47)
+Traceback (most recent call last):
+  File "E:\master-animated-shorts\3D-animated-shorts\studio\test_ui.py", line 33, in <module>
+    print(page.get_attribute('#status a','href'),flush=True)
+          ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "E:\master-animated-shorts\3D-animated-shorts\.venv\Lib\site-packages\playwright\sync_api\_generated.py", line 18124, in get_attribute
+    self._sync(
+    ~~~~~~~~~~^
+        self._impl_obj.get_attribute(
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<4 lines>...
+        )
+        ^
+    )
+    ^
+  File "E:\master-animated-shorts\3D-animated-shorts\.venv\Lib\site-packages\playwright\_impl\_sync_base.py", line 125, in _sync
+    return task.result()
+           ~~~~~~~~~~~^^
+  File "E:\master-animated-shorts\3D-animated-shorts\.venv\Lib\site-packages\playwright\_impl\page.py", line 1377, in get_attribute
+    return await self._main_frame.get_attribute(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        selector=selector, name=name, strict=strict, timeout=timeout
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "E:\master-animated-shorts\3D-animated-shorts\.venv\Lib\site-packages\playwright\_impl\frame.py", line 916, in get_attribute
+    await self._channel.getAttribute(
+    ...<4 lines>...
+    )
+  File "E:\master-animated-shorts\3D-animated-shorts\.venv\Lib\site-packages\playwright\_impl\channel_owner.py", line 410, in _mapped
+    return mapper(await awaitable)
+                  ^^^^^^^^^^^^^^^
+  File "E:\master-animated-shorts\3D-animated-shorts\.venv\Lib\site-packages\playwright\_impl\channel_owner.py", line 394, in finish
+    raise e from None
+  File "E:\master-animated-shorts\3D-animated-shorts\.venv\Lib\site-packages\playwright\_impl\channel_owner.py", line 353, in finish
+    result = await zone.run_async(lambda: awaitable)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\master-animated-shorts\3D-animated-shorts\.venv\Lib\site-packages\playwright\_impl\utils\zones.py", line 58, in run_async
+    return await func()
+           ^^^^^^^^^^^^
+playwright._impl._errors.TimeoutError: Page.get_attribute: Timeout 10000ms exceeded.
+Call log:
+  - waiting for locator("#status a")
+
