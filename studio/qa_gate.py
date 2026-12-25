@@ -56,3 +56,18 @@ def run(video=None,spec=None,frames=()):
     return dict(passed=not issues,issues=issues)
 if __name__=='__main__':
     import sys; print(json.dumps(run(spec=json.loads(Path(sys.argv[1]).read_text())),indent=2))
+
+def check_export(video,out_dir,spec=None):
+    """Export-flow QA: extract 1fps frames, run frame+spec checks, contact sheet.
+    Returns dict; caller records it, never deletes the export on QA issues."""
+    import tempfile
+    out=Path(out_dir); out.mkdir(parents=True,exist_ok=True)
+    with tempfile.TemporaryDirectory() as d:
+        subprocess.run(['ffmpeg','-hide_banner','-y','-i',str(video),'-vf','fps=1',str(Path(d)/'f%04d.png')],check=True,capture_output=True)
+        frames=sorted(Path(d).glob('*.png'))
+        result=run(spec=spec,frames=frames)
+        result['frames_checked']=len(frames)
+    try:
+        sheet=out/(Path(video).stem+'-contact.jpg'); contact_sheet(video,sheet); result['contact_sheet']=sheet.name
+    except Exception as e: result['contact_sheet_error']=str(e)[:200]
+    return result

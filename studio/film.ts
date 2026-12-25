@@ -107,6 +107,61 @@ function world(name,mode){
  const animate=decorate({scene,name,shape,box,rock,rand,low,cinema,dark,ground})
  return {scene,shadow,animate}
 }
+
+// Mechanism scene builders (original): readable without signs, no glow planes.
+// Drawn in 1080x1920 space after 3D pass; q = scene progress 0..1.
+export function mechanismState(id,q){
+ const clamp=v=>Math.max(0,Math.min(1,v))
+ if(id==='ship-tank-cutaway')return {water:clamp(q*1.15),settle:clamp(q)*36,bubbles:Math.round(clamp(q)*18)}
+ if(id==='town-coffin')return {lid:clamp((q-.25)*2),soil:5,depth:clamp(q)}
+ return null
+}
+function rr(ctx,x,y,w,h,r){ctx.beginPath();ctx.roundRect(x,y,w,h,r)}
+export function drawMechanism(ctx,id,q,u){
+ const st=mechanismState(id,q); if(!st)return false
+ ctx.save()
+ if(id==='ship-tank-cutaway'){
+  const y=760+st.settle
+  // sea + hull cutaway
+  ctx.fillStyle='#14506e';ctx.fillRect(0,1120,1080,500)
+  ctx.fillStyle='#7acbc4';for(let i=0;i<14;i++)ctx.fillRect((i*83+u*40)%1080,1140+(i%4)*34,54,7)
+  ctx.fillStyle='#334155';ctx.beginPath();ctx.moveTo(120,y);ctx.lineTo(960,y);ctx.lineTo(850,y+360);ctx.lineTo(230,y+360);ctx.closePath();ctx.fill()
+  ctx.fillStyle='#f2e8d5';ctx.fillRect(430,y-150,220,150) // cabin block, matte
+  ctx.fillStyle='#bd3737';ctx.fillRect(505,y-300,26,150)
+  // two tanks, rising water readable
+  for(const x of [270,590]){
+   ctx.fillStyle='#0f2233';rr(ctx,x,y+90,220,230,18);ctx.fill()
+   const wh=st.water*210
+   ctx.fillStyle='#2f9fd8';rr(ctx,x+10,y+310-wh,200,wh,12);ctx.fill()
+   ctx.fillStyle='#bfe9ff';ctx.fillRect(x+10,y+306-wh,200,8) // waterline
+   ctx.fillStyle='rgba(255,255,255,.75)'
+   for(let i=0;i<st.bubbles;i++){const bx=x+30+((i*47)%160),by=y+300-((u*90+i*31)%Math.max(20,wh));ctx.beginPath();ctx.arc(bx,by,5+(i%3)*2,0,7);ctx.fill()}
+   ctx.strokeStyle='#e8dcc3';ctx.lineWidth=8;rr(ctx,x,y+90,220,230,18);ctx.stroke()
+   // valve wheel turning as water rises
+   ctx.save();ctx.translate(x+110,y+55);ctx.rotate(u*2.2);ctx.strokeStyle='#ffcf5c';ctx.lineWidth=9
+   ctx.beginPath();ctx.arc(0,0,30,0,7);ctx.stroke();ctx.beginPath();ctx.moveTo(-30,0);ctx.lineTo(30,0);ctx.moveTo(0,-30);ctx.lineTo(0,30);ctx.stroke();ctx.restore()
+  }
+ }else if(id==='town-coffin'){
+  // soil cutaway: layered earth, roots, stones, wooden coffin, lid opens
+  const layers=['#6b4a2f','#59391f','#472c16','#38220f','#2b190a']
+  layers.forEach((c,i)=>{ctx.fillStyle=c;ctx.fillRect(0,820+i*170,1080,170)})
+  ctx.fillStyle='#3f7d3a';ctx.fillRect(0,790,1080,34)
+  ctx.strokeStyle='#8a623d';ctx.lineWidth=7
+  for(let i=0;i<9;i++){ctx.beginPath();ctx.moveTo(90+i*115,824);ctx.quadraticCurveTo(120+i*115,980,80+i*115,1120+(i%3)*90);ctx.stroke()}
+  ctx.fillStyle='#9a8f7d';for(let i=0;i<16;i++){ctx.beginPath();ctx.ellipse((i*173)%1040+20,900+(i*97)%620,26+(i%4)*9,15+(i%3)*6,i,0,7);ctx.fill()}
+  const cx=540,cy=1250
+  ctx.fillStyle='#8a5a33';ctx.beginPath();ctx.moveTo(cx-300,cy-70);ctx.lineTo(cx+300,cy-70);ctx.lineTo(cx+230,cy+120);ctx.lineTo(cx-230,cy+120);ctx.closePath();ctx.fill()
+  ctx.strokeStyle='#5d3a1c';ctx.lineWidth=10;ctx.stroke()
+  ctx.fillStyle='#2b190a';ctx.beginPath();ctx.moveTo(cx-265,cy-45);ctx.lineTo(cx+265,cy-45);ctx.lineTo(cx+205,cy+95);ctx.lineTo(cx-205,cy+95);ctx.closePath();ctx.fill()
+  // occupant silhouette sitting up as lid opens (no glow)
+  ctx.fillStyle='#e8dcc3';ctx.beginPath();ctx.arc(cx,cy-45-st.lid*95,52,0,7);ctx.fill()
+  ctx.fillStyle='#31556e';rr(ctx,cx-58,cy-10-st.lid*95,116,120,36);ctx.fill()
+  ctx.save();ctx.translate(cx-300,cy-70);ctx.rotate(-st.lid*.85)
+  ctx.fillStyle='#a06a3a';rr(ctx,0,-42,600,42,16);ctx.fill();ctx.strokeStyle='#5d3a1c';ctx.stroke();ctx.restore()
+ }
+ ctx.restore();return true
+}
+
 export function make(canvas,initialWidth){
  const renderer=new T.WebGLRenderer({antialias:initialWidth>=540,alpha:false})
  const registry=new Map()
@@ -152,6 +207,7 @@ export function make(canvas,initialWidth){
    const px=mill?.57:0
    const pos=new T.Vector3(px,jump,0).project(camera)
    ctx.save();ctx.scale(width/1080,width/1080)
+   if(s.mechanism)drawMechanism(ctx,s.mechanism,q,u)
    const estimatedFaceBottom=(1-pos.y)*960-190*(1920/(2*d*Math.tan(21*pi/180)*220))
    if(s.actor!=='None'){
      ctx.save();ctx.translate((1+pos.x)*540,(1-pos.y)*960)

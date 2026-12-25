@@ -6,6 +6,7 @@ from sound import ROOT,DATA,MODELS,synth
 from voice_config import ENGINES,resolve_engine
 from production import prepare,direct
 from reel_gate import review,require,save
+from qa_gate import check_export
 import numpy as np, soundfile as sf
 
 WEB=ROOT/'web'
@@ -71,7 +72,15 @@ def encode(job,project,timeline,audio,report,plan):
     report('Checking motion, loudness and phone mix',99)
     stats=review(temp,dest.with_suffix(''),[(a+b)/2 for a,b in zip(plan['cuts'],plan['cuts'][1:])],' '.join(plan['lines']))
     require(stats['frames']==frames,'Incomplete video')
-    save(OUT/(job+'-production.json'),dict(**plan,quality=stats))
+    report('QA gate: glow, foreground, static, captions',99)
+    spec=None
+    if any(sc.get('mechanism') for sc in project['scenes']):
+        spec=dict(scenes=[dict(character_scale=.5,mechanism=sc.get('mechanism'),mechanism_visible=True,duration=2,motion=True) for sc in project['scenes']],
+                  captions=dict(font_px=81,position='lower-third-fixed'),ending=dict(keyword='REEL',hold_s=2))
+    try: qa=check_export(temp,OUT,spec)
+    except Exception as e: qa=dict(passed=False,issues=['QA gate error: '+str(e)[:200]])
+    save(OUT/(job+'-production.json'),dict(**plan,quality=stats,qa=qa))
+    encode.qa=qa
     project['scenes']=project['scenes'][:-1]
     temp.replace(dest)
     dest.with_suffix('.json').write_text(json.dumps(project,indent=2),encoding='utf8')
@@ -89,7 +98,7 @@ def work(job,p,kind):
         result=dict(audio='/audio/'+audio.name,timeline=timeline)
         if kind=='render':
             result['video']=encode(job,p,timeline,audio,report,plan)
-            result['log']='/renders/'+job+'-production.json'
+            result['log']='/renders/'+job+'-production.json'; result['qa']=getattr(encode,'qa',None)
         jobs[job]=dict(label='Ready',percent=100,**result)
     except Exception as e:
         import traceback
@@ -121,6 +130,7 @@ class Handler(BaseHTTPRequestHandler):
             return self.send_error(404)
         if path=='/options': return self.reply(dict(version="6.1",voices=voices,choices=choices,modes=modes,props=library["prop"],voiceEngines=list(ENGINES),voiceEngineDefault="kokoro"))
         if path.startswith('/job/'): return self.reply(jobs.get(path[5:],dict(error='Job expired')))
+        if path=='/queue': return self.reply(dict(running=lock.locked(),jobs=[dict(id=k,label=v.get('label','Error' if 'error' in v else ''),percent=v.get('percent',0),error=v.get('error'),video=v.get('video'),qa_passed=(v.get('qa') or {}).get('passed')) for k,v in list(jobs.items())[-10:]]))
         if path=='/history': return self.reply(['/renders/'+f.name for f in sorted(OUT.glob('*.mp4'),key=lambda x:x.stat().st_mtime,reverse=True)])
         if path=='/': path='/index.html'
         file=None

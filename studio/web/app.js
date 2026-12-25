@@ -199,7 +199,7 @@ $('paste').onclick=()=>{
 $('loadMechanism').onclick=async()=>{
  try{const t=await get('/templates/mechanism/'+$('mechanism').value+'.json')
   const base=p.scenes[idx]
-  project({...p,direction:null,title:t.title,voiceEngine:'kokoro',captions:true,scenes:t.scenes.map((s,i)=>({...base,text:s.text,camera:choices.camera[i%choices.camera.length]}))})
+  project({...p,direction:null,title:t.title,voiceEngine:'kokoro',captions:true,scenes:t.scenes.map((s,i)=>({...base,text:s.text,mechanism:t.id,camera:choices.camera[i%choices.camera.length]}))})
   $('status').textContent='Mechanism template loaded · Kokoro default · check QA gate before render'
  }catch{$('status').textContent='Template load failed · restart Studio and retry'}}
 $('loadStarter').onclick=async()=>{
@@ -308,3 +308,6 @@ $('render').onclick=async()=>{
 await document.fonts.load('900 78px Studio')
 load()
 
+
+async function pollQueue(){try{const q=await get('/queue');const el=$('queueStatus');if(el)el.textContent=q.running?'Rendering… '+q.jobs.filter(j=>j.percent<100).map(j=>j.label+' '+j.percent+'%').join(', '):(q.jobs.length?'Idle · last: '+(q.jobs[q.jobs.length-1].label||'')+(q.jobs[q.jobs.length-1].qa_passed===false?' · QA issues in log':''):'Idle · Kokoro default')}catch{}}
+setInterval(pollQueue,2000);pollQueue()
