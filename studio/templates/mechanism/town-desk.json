@@ -1,0 +1,78 @@
+{
+  "captions": {
+    "font_px": 81,
+    "position": "lower-third-fixed",
+    "word_pop": true
+  },
+  "ending": {
+    "keyword": "REEL",
+    "hold_s": 2,
+    "characters_pointing": true,
+    "scene_visible_behind": true,
+    "lines": [
+      "COMMENT",
+      "REEL",
+      "Entire video made with just one prompt. Wanna know how?",
+      "Rs999 - Windows - Kokoro voice - no monthly tools"
+    ]
+  },
+  "voiceEngine": "kokoro",
+  "forbidden": [
+    "emissive-white-box",
+    "flat-glow-plane",
+    "sign-only-explanation",
+    "empty-foreground",
+    "clipping"
+  ],
+  "id": "town-desk",
+  "title": "Town desk (fixed spec)",
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30
+  },
+  "scenes": [
+    {
+      "text": "The mayor signed the rule again.",
+      "mechanism": "clean desk scene: solid desk geometry, paper, stamp, character large behind desk, window light, floor fully modelled",
+      "mechanism_visible": true,
+      "sign_only": false,
+      "clipping": false,
+      "character_scale": 0.5,
+      "duration": 2.5,
+      "motion": "character acting + mechanism moving",
+      "camera": "eye-level close, desk bottom edge inside frame, no broken geometry below",
+      "layers": [
+        "foreground props",
+        "character midground",
+        "detailed background"
+      ],
+      "materials": "textured, soft shadows, no emissive white planes",
+      "safe_frame": {
+        "signs_inside": true,
+        "subject_margin_px": 80
+      }
+    },
+    {
+      "text": "No dying. Still.",
+      "mechanism": "stamp lands, townsfolk react in background doorway",
+      "mechanism_visible": true,
+      "sign_only": false,
+      "clipping": false,
+      "character_scale": 0.45,
+      "duration": 2.0,
+      "motion": "character acting + mechanism moving",
+      "camera": "close diorama, subject fills frame",
+      "layers": [
+        "foreground props",
+        "character midground",
+        "detailed background"
+      ],
+      "materials": "textured, soft shadows, no emissive white planes",
+      "safe_frame": {
+        "signs_inside": true,
+        "subject_margin_px": 80
+      }
+    }
+  ]
+}

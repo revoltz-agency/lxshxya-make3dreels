@@ -1,0 +1,160 @@
+{
+  "name": "lxshxya-make3dreels clean install manifest",
+  "voice": {
+    "default": "kokoro",
+    "optional": "qwen (heavy, Kokoro fallback)"
+  },
+  "external_binaries_not_in_repo": [
+    "models/kokoro-v1.0.onnx",
+    "models/voices-v1.0.bin",
+    "Qwen3-TTS 0.6B weights (optional, ~2.5GB)",
+    "Whisper small.en (alignment)"
+  ],
+  "windows_one_command": ".\\setup-windows.ps1",
+  "files": [
+    {
+      "path": "START-HERE.md",
+      "bytes": 958,
+      "sha256": "95078da28434d2a241ebc33e97ee8589d2fe8904b53e5fc589118850940e6233"
+    },
+    {
+      "path": "setup-windows.ps1",
+      "bytes": 921,
+      "sha256": "f83fcd715d567bf4ba1c5074a6d67dfd7e6d076e939e0cfe19a22baf79e21d5e"
+    },
+    {
+      "path": "TROUBLESHOOTING.md",
+      "bytes": 1313,
+      "sha256": "c60102054d7e37d05dc479d58d3aba37848b3038dd9cf0826b400e3f37dfea47"
+    },
+    {
+      "path": "INSTALL.md",
+      "bytes": 3006,
+      "sha256": "269693ca8bea11ed0e0ee8da7eebfecfe5c2254839046f51cdbdbe642cfe93f1"
+    },
+    {
+      "path": "Launch Studio.cmd",
+      "bytes": 334,
+      "sha256": "b290de89fc7eb35013d2692398920d38ae5d22fe8a27be6056b8e38973ca5d18"
+    },
+    {
+      "path": "studio/studio.py",
+      "bytes": 9943,
+      "sha256": "484a1449c3dd47398ba2e30322efea0f72a06d3d146f455a55372566fc136e60"
+    },
+    {
+      "path": "studio/sound.py",
+      "bytes": 4730,
+      "sha256": "43aab4e0a955142fdf5b7425f871c7ace596fcc12881f8f569fec1740af57418"
+    },
+    {
+      "path": "studio/production.py",
+      "bytes": 5613,
+      "sha256": "833cb6c5da189f011275ce1ce96cce6e62aa16161e5c1db18ca57424add91a29"
+    },
+    {
+      "path": "studio/voice_config.py",
+      "bytes": 851,
+      "sha256": "68abbc6920deb81268410475c6b23b9d33827e0f2fec126b9c3584f7f91511e9"
+    },
+    {
+      "path": "studio/caption_engine.py",
+      "bytes": 1480,
+      "sha256": "1fb697c0aa72e0ca20239558bf0587b0fa1865dd25354e79bd696b9201d6b7bf"
+    },
+    {
+      "path": "studio/mechanism_templates.py",
+      "bytes": 1226,
+      "sha256": "be1ee346fe1946a5971ea482769a8ff16cee647d12d6c4bf8daf0d7a3c62cf33"
+    },
+    {
+      "path": "studio/qa_gate.py",
+      "bytes": 3016,
+      "sha256": "70d421d307a433c0bd2137e9577883b3522e285bb069ec20dad9e76807765824"
+    },
+    {
+      "path": "studio/requirements.txt",
+      "bytes": 70,
+      "sha256": "b54d06a99f1b67db0545aadc7749289612a42d41577288c12208d116c47a6b47"
+    },
+    {
+      "path": "studio/library.json",
+      "bytes": 4553,
+      "sha256": "1c530ff67d0a4c4a1db3f4bf1c98d506db04286079c5887fb151d59d5b06bd59"
+    },
+    {
+      "path": "studio/web/index.html",
+      "bytes": 4218,
+      "sha256": "1aca924e66f60363a803fb5ac7b12e3412d57cd79576334ba0350119374746b0"
+    },
+    {
+      "path": "studio/web/app.js",
+      "bytes": 16149,
+      "sha256": "9e1ccc16fc4a8eb7172c8e2d88854c8a5168fc4a4190e3d6dc7d40acfa63bc2f"
+    },
+    {
+      "path": "studio/film.ts",
+      "bytes": 10820,
+      "sha256": "d29607e439b4d10d2e3a0cdb416369cf3412a815deb9b1565b9619a8ddfa8c8e"
+    },
+    {
+      "path": "voice/qwen_tts.py",
+      "bytes": 4560,
+      "sha256": "cb12a72c7a7f940d876f771431d57baa5188e0a416642ee7af8e4fadbd7a1769"
+    },
+    {
+      "path": "voice/requirements-qwen.txt",
+      "bytes": 69,
+      "sha256": "76dfb1b3a238ef851c106f0fc349bafe4b913f4cd3a11af7915cc847a60fe939"
+    },
+    {
+      "path": "studio/templates/mechanism/index.json",
+      "bytes": 174,
+      "sha256": "9c62127fa458f380a3d195cc975bfbba7bb8e7e955c5ace764bf502e198ea20c"
+    },
+    {
+      "path": "studio/templates/mechanism/ship-tank-cutaway.json",
+      "bytes": 4917,
+      "sha256": "3666f7aa16e9284b80c36da6323c70e6fa5c34b140aad8a2c023009910523d65"
+    },
+    {
+      "path": "studio/templates/mechanism/town-coffin.json",
+      "bytes": 2802,
+      "sha256": "acf7ef77450b2083cf8b0126161f3c3562220bbf6663adba723762cee905b1a1"
+    },
+    {
+      "path": "studio/templates/mechanism/town-plane.json",
+      "bytes": 2145,
+      "sha256": "0b36747eb0175f978b65b76fb52e8fb783b565732affc4195f68464b28efb61b"
+    },
+    {
+      "path": "studio/templates/mechanism/town-desk.json",
+      "bytes": 2127,
+      "sha256": "054d04fb77e9e939beba2bad163298beb933306ee52822d22187533112edd0ec"
+    },
+    {
+      "path": "studio/templates/ending-comment-reel.json",
+      "bytes": 371,
+      "sha256": "102216fbaa7e5405a72f1d55d228ea6de9368774653efb4e1a2fcd6dece0f5eb"
+    },
+    {
+      "path": "studio/templates/caption-template.txt",
+      "bytes": 165,
+      "sha256": "a50661122f109ffe503ebb7142d39af93ad7837989bb014379b6fc6b342ac221"
+    }
+  ],
+  "toolkit": [
+    "ESLint",
+    "Prettier",
+    "Betterleaks",
+    "Playwright",
+    "Supertest",
+    "axe-core",
+    "Helmet",
+    "express-rate-limit",
+    "Zod",
+    "Renovate",
+    "Pino",
+    "Uptime Kuma"
+  ]
+}

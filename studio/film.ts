@@ -191,8 +191,9 @@ export function make(canvas,initialWidth){
      if(s.actor!=='None'&&estimatedFaceBottom>1240)throw Error('Caption may cover the actor. Change the framing.')
      const label=word[0].replace(/[.,;:!?]+$/,'')
      ctx.textAlign='center';ctx.lineJoin='round';ctx.lineWidth=15;ctx.strokeStyle='#161223'
-     ctx.font=index===0?'900 108px Studio':'900 81px Studio';ctx.fillStyle='#ffed70'
-     ctx.strokeText(label,510,1330,838);ctx.fillText(label,510,1330,838)
+     const CAP={x:510,y:1330,maxWidth:838,font:index===0?108:81} // fixed lower-third, mirrors caption_engine.py SPEC
+     ctx.font='900 '+CAP.font+'px Studio';ctx.fillStyle='#ffed70'
+     ctx.strokeText(label,CAP.x,CAP.y,CAP.maxWidth);ctx.fillText(label,CAP.x,CAP.y,CAP.maxWidth)
    }
    ctx.restore()
    return index

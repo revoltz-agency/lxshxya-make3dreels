@@ -1,0 +1,99 @@
+{
+  "captions": {
+    "font_px": 81,
+    "position": "lower-third-fixed",
+    "word_pop": true
+  },
+  "ending": {
+    "keyword": "REEL",
+    "hold_s": 2,
+    "characters_pointing": true,
+    "scene_visible_behind": true,
+    "lines": [
+      "COMMENT",
+      "REEL",
+      "Entire video made with just one prompt. Wanna know how?",
+      "Rs999 - Windows - Kokoro voice - no monthly tools"
+    ]
+  },
+  "voiceEngine": "kokoro",
+  "forbidden": [
+    "emissive-white-box",
+    "flat-glow-plane",
+    "sign-only-explanation",
+    "empty-foreground",
+    "clipping"
+  ],
+  "id": "town-coffin",
+  "title": "Town coffin underground (fixed spec)",
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30
+  },
+  "scenes": [
+    {
+      "text": "This town banned dying.",
+      "mechanism": "street diorama, NO DYING board inside safe frame, townsfolk acting",
+      "mechanism_visible": true,
+      "sign_only": false,
+      "clipping": false,
+      "character_scale": 0.48,
+      "duration": 2.5,
+      "motion": "character acting + mechanism moving",
+      "camera": "close diorama, subject fills frame",
+      "layers": [
+        "foreground props",
+        "character midground",
+        "detailed background"
+      ],
+      "materials": "textured, soft shadows, no emissive white planes",
+      "safe_frame": {
+        "signs_inside": true,
+        "subject_margin_px": 80
+      }
+    },
+    {
+      "text": "So the coffin maker waited.",
+      "mechanism": "soil cutaway: layered earth, wooden coffin with grain and handles, character beside it holding tools, lantern above ground only",
+      "mechanism_visible": true,
+      "sign_only": false,
+      "clipping": false,
+      "character_scale": 0.45,
+      "duration": 3.0,
+      "motion": "character acting + mechanism moving",
+      "camera": "cutaway fills frame, no glow box, no floating props",
+      "layers": [
+        "foreground props",
+        "character midground",
+        "detailed background"
+      ],
+      "materials": "textured, soft shadows, no emissive white planes",
+      "safe_frame": {
+        "signs_inside": true,
+        "subject_margin_px": 80
+      }
+    },
+    {
+      "text": "And waited.",
+      "mechanism": "calendar pages flip, character ages slightly, coffin dusted",
+      "mechanism_visible": true,
+      "sign_only": false,
+      "clipping": false,
+      "character_scale": 0.45,
+      "duration": 2.0,
+      "motion": "character acting + mechanism moving",
+      "camera": "close diorama, subject fills frame",
+      "layers": [
+        "foreground props",
+        "character midground",
+        "detailed background"
+      ],
+      "materials": "textured, soft shadows, no emissive white planes",
+      "safe_frame": {
+        "signs_inside": true,
+        "subject_margin_px": 80
+      }
+    }
+  ]
+}

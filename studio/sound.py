@@ -10,7 +10,8 @@ if str(ROOT.parent) not in sys.path:
     sys.path.append(str(ROOT.parent))
 
 def synth(project, report):
-    if os.getenv("VOICE_ENGINE") == "qwen":
+    from voice_config import resolve_engine
+    if resolve_engine(project) == "qwen":
         try:
             from voice.qwen_tts import emotion, takes
             scenes = project["scenes"]

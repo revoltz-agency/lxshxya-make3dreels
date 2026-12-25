@@ -1,0 +1,9 @@
+{
+  "templates": [
+    "ship-tank-cutaway",
+    "town-coffin",
+    "town-plane",
+    "town-desk"
+  ],
+  "qa": "studio/qa_gate.py check_spec + mechanism_templates.validate"
+}

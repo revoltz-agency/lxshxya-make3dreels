@@ -109,7 +109,8 @@ $('mode').onchange=()=>{
 function load(){
  if(!Object.hasOwn(modes,p.mode))p.mode='Standard'
  resolution()
- $('title').value=p.title;$('voice').value=p.voice;$('speed').value=p.speed;$('rate').textContent=p.speed.toFixed(2)+'×'
+ if(!['kokoro','qwen'].includes(p.voiceEngine))p.voiceEngine='kokoro'
+ $('title').value=p.title;$('voice').value=p.voice;$('voiceEngine').value=p.voiceEngine;$('speed').value=p.speed;$('rate').textContent=p.speed.toFixed(2)+'×'
  for(const id of ['music','talk','captions'])$(id).checked=p[id]
  idx=0;refresh()
 }
@@ -142,6 +143,7 @@ for(const voice of voices){
  const name=voice.slice(3);$('voice').add(new Option(name[0].toUpperCase()+name.slice(1)+' · '+(voice[0]==='a'?'US':'UK')+' '+voice[1].toUpperCase(),voice))
 }
 $('voice').onchange=()=>{p.voice=$('voice').value;refresh()}
+$('voiceEngine').onchange=()=>{p.voiceEngine=$('voiceEngine').value;$('status').textContent='Voice engine: '+p.voiceEngine+(p.voiceEngine==='qwen'?' (heavy, falls back to Kokoro)':' (default, light)');refresh()}
 $('speed').oninput=()=>{p.speed=+$('speed').value;$('rate').textContent=p.speed.toFixed(2)+'×';refresh()}
 for(const k of ['music','talk','captions'])$(k).onchange=()=>{p[k]=$(k).checked;refresh(k==='music')}
 $('title').oninput=()=>{p.title=$('title').value;save()}
@@ -203,7 +205,7 @@ $('projects').onclick=()=>{
  input.onchange=async()=>{
   try{
    const q=JSON.parse(await input.files[0].text())
-   if(!voices.includes(q.voice)||typeof q.title!=='string'||typeof q.speed!=='number'||!(q.speed>=.7&&q.speed<=1.4)||!Array.isArray(q.scenes)||!q.scenes.length||q.scenes.length>60||!q.scenes.every(s=>typeof s.text==='string'&&s.text.length<=1200&&Object.keys(choices).every(k=>choices[k].includes(s[k]))))throw Error()
+   if((q.voiceEngine&&!['kokoro','qwen'].includes(q.voiceEngine))||!voices.includes(q.voice)||typeof q.title!=='string'||typeof q.speed!=='number'||!(q.speed>=.7&&q.speed<=1.4)||!Array.isArray(q.scenes)||!q.scenes.length||q.scenes.length>60||!q.scenes.every(s=>typeof s.text==='string'&&s.text.length<=1200&&Object.keys(choices).every(k=>choices[k].includes(s[k]))))throw Error()
    project(q)
   }catch{alert('Choose a valid Story Studio JSON file.')}
  }

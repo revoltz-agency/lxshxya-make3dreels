@@ -1,0 +1,162 @@
+{
+  "captions": {
+    "font_px": 81,
+    "position": "lower-third-fixed",
+    "word_pop": true
+  },
+  "ending": {
+    "keyword": "REEL",
+    "hold_s": 2,
+    "characters_pointing": true,
+    "scene_visible_behind": true,
+    "lines": [
+      "COMMENT",
+      "REEL",
+      "Entire video made with just one prompt. Wanna know how?",
+      "Rs999 - Windows - Kokoro voice - no monthly tools"
+    ]
+  },
+  "voiceEngine": "kokoro",
+  "forbidden": [
+    "emissive-white-box",
+    "flat-glow-plane",
+    "sign-only-explanation",
+    "empty-foreground",
+    "clipping"
+  ],
+  "id": "ship-tank-cutaway",
+  "title": "Ship ballast tank cutaway (fixed spec)",
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30
+  },
+  "scenes": [
+    {
+      "text": "The ship is sinking. I ordered it.",
+      "mechanism": "storm tilt, sailor slides, captain calm",
+      "mechanism_visible": true,
+      "sign_only": false,
+      "clipping": false,
+      "character_scale": 0.5,
+      "duration": 2.0,
+      "motion": "character acting + mechanism moving",
+      "camera": "close diorama, subject fills frame",
+      "layers": [
+        "foreground props",
+        "character midground",
+        "detailed background"
+      ],
+      "materials": "textured, soft shadows, no emissive white planes",
+      "safe_frame": {
+        "signs_inside": true,
+        "subject_margin_px": 80
+      }
+    },
+    {
+      "text": "Empty, it floats too high.",
+      "mechanism": "hull high in waves, propeller clear of water, wind push visible",
+      "mechanism_visible": true,
+      "sign_only": false,
+      "clipping": false,
+      "character_scale": 0.45,
+      "duration": 2.5,
+      "motion": "character acting + mechanism moving",
+      "camera": "close diorama, subject fills frame",
+      "layers": [
+        "foreground props",
+        "character midground",
+        "detailed background"
+      ],
+      "materials": "textured, soft shadows, no emissive white planes",
+      "safe_frame": {
+        "signs_inside": true,
+        "subject_margin_px": 80
+      }
+    },
+    {
+      "text": "So seawater floods the bottom tanks.",
+      "mechanism": "x-ray hull cutaway: two labelled-by-shape tanks, valves open, blue water level rises frame by frame, bubbles, ship settles deeper",
+      "mechanism_visible": true,
+      "sign_only": false,
+      "clipping": false,
+      "character_scale": 0.4,
+      "duration": 3.0,
+      "motion": "character acting + mechanism moving",
+      "camera": "locked cutaway, tanks fill lower half, waterline readable without signs",
+      "layers": [
+        "foreground props",
+        "character midground",
+        "detailed background"
+      ],
+      "materials": "textured, soft shadows, no emissive white planes",
+      "safe_frame": {
+        "signs_inside": true,
+        "subject_margin_px": 80
+      }
+    },
+    {
+      "text": "Weight low. Ship steady.",
+      "mechanism": "wave hits, ship rolls and rights itself, tea stays level",
+      "mechanism_visible": true,
+      "sign_only": false,
+      "clipping": false,
+      "character_scale": 0.45,
+      "duration": 2.5,
+      "motion": "character acting + mechanism moving",
+      "camera": "close diorama, subject fills frame",
+      "layers": [
+        "foreground props",
+        "character midground",
+        "detailed background"
+      ],
+      "materials": "textured, soft shadows, no emissive white planes",
+      "safe_frame": {
+        "signs_inside": true,
+        "subject_margin_px": 80
+      }
+    },
+    {
+      "text": "Half-full tanks slosh. Never half.",
+      "mechanism": "tank interior waves sloshing side to side, sailor surfing, then tank fills completely and calms",
+      "mechanism_visible": true,
+      "sign_only": false,
+      "clipping": false,
+      "character_scale": 0.42,
+      "duration": 2.5,
+      "motion": "character acting + mechanism moving",
+      "camera": "close diorama, subject fills frame",
+      "layers": [
+        "foreground props",
+        "character midground",
+        "detailed background"
+      ],
+      "materials": "textured, soft shadows, no emissive white planes",
+      "safe_frame": {
+        "signs_inside": true,
+        "subject_margin_px": 80
+      }
+    },
+    {
+      "text": "Cargo on, water out. Perfect level.",
+      "mechanism": "crane lowers container inside frame, discharge jets with foam particles, draft marks settle",
+      "mechanism_visible": true,
+      "sign_only": false,
+      "clipping": false,
+      "character_scale": 0.45,
+      "duration": 2.5,
+      "motion": "character acting + mechanism moving",
+      "camera": "close diorama, subject fills frame",
+      "layers": [
+        "foreground props",
+        "character midground",
+        "detailed background"
+      ],
+      "materials": "textured, soft shadows, no emissive white planes",
+      "safe_frame": {
+        "signs_inside": true,
+        "subject_margin_px": 80
+      }
+    }
+  ]
+}

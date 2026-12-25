@@ -3,6 +3,7 @@ from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urlsplit
 from sound import ROOT,DATA,MODELS,synth
+from voice_config import ENGINES,resolve_engine
 from production import prepare,direct
 from reel_gate import review,require,save
 import numpy as np, soundfile as sf
@@ -37,7 +38,7 @@ def validate(p):
     if not isinstance(p['title'],str) or len(p['title'])>100: raise ValueError('Invalid title')
     if p.get('series')=='What-If Town':
         raise ValueError('Use the locked What-If Town renderer in upward/v2.')
-    return dict(direction=p.get('direction') or {},mode=mode,title=p['title'],speed=speed,voice=p['voice'],scenes=scenes,
+    return dict(direction=p.get('direction') or {},mode=mode,title=p['title'],speed=speed,voice=p['voice'],voiceEngine=resolve_engine(p),scenes=scenes,
                 music=bool(p.get('music')),captions=bool(p.get('captions')),talk=bool(p.get('talk')))
 
 def encode(job,project,timeline,audio,report,plan):
@@ -114,7 +115,7 @@ class Handler(BaseHTTPRequestHandler):
         path=urlsplit(self.path).path
         if path=='/winter.json': return self.reply(json.loads((ROOT/'winter.json').read_text(encoding='utf-8-sig')))
         if path=='/demo.json': return self.reply(json.loads((ROOT/'demo.json').read_text(encoding='utf-8-sig')))
-        if path=='/options': return self.reply(dict(version="6.1",voices=voices,choices=choices,modes=modes,props=library["prop"]))
+        if path=='/options': return self.reply(dict(version="6.1",voices=voices,choices=choices,modes=modes,props=library["prop"],voiceEngines=list(ENGINES),voiceEngineDefault="kokoro"))
         if path.startswith('/job/'): return self.reply(jobs.get(path[5:],dict(error='Job expired')))
         if path=='/history': return self.reply(['/renders/'+f.name for f in sorted(OUT.glob('*.mp4'),key=lambda x:x.stat().st_mtime,reverse=True)])
         if path=='/': path='/index.html'
@@ -154,6 +155,7 @@ if __name__=='__main__':
     parser.add_argument('--open',action='store_true')
     parser.add_argument('--render',type=Path)
     parser.add_argument('--mode',choices=modes)
+    parser.add_argument('--voice-engine',choices=ENGINES,help='kokoro default; qwen optional/heavy with Kokoro fallback')
     args=parser.parse_args()
     server=ThreadingHTTPServer(('127.0.0.1',0 if args.render else args.port),Handler)
     URL='http://127.0.0.1:'+str(server.server_port)
@@ -165,6 +167,7 @@ if __name__=='__main__':
         lock.acquire()
         project=json.loads(args.render.read_text(encoding='utf-8-sig'))
         if args.mode: project['mode']=args.mode
+        if args.voice_engine: project['voiceEngine']=args.voice_engine
         work(job,validate(project),'render')
         if 'error' in jobs[job]: raise SystemExit(jobs[job]['error'])
         print(OUT/Path(jobs[job]['video']).name)

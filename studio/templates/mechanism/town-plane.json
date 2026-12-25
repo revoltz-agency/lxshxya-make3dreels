@@ -1,0 +1,78 @@
+{
+  "captions": {
+    "font_px": 81,
+    "position": "lower-third-fixed",
+    "word_pop": true
+  },
+  "ending": {
+    "keyword": "REEL",
+    "hold_s": 2,
+    "characters_pointing": true,
+    "scene_visible_behind": true,
+    "lines": [
+      "COMMENT",
+      "REEL",
+      "Entire video made with just one prompt. Wanna know how?",
+      "Rs999 - Windows - Kokoro voice - no monthly tools"
+    ]
+  },
+  "voiceEngine": "kokoro",
+  "forbidden": [
+    "emissive-white-box",
+    "flat-glow-plane",
+    "sign-only-explanation",
+    "empty-foreground",
+    "clipping"
+  ],
+  "id": "town-plane",
+  "title": "Town plane (fixed spec)",
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30
+  },
+  "scenes": [
+    {
+      "text": "Then a plane arrived.",
+      "mechanism": "pilot seated inside open cockpit, fuselage and wing behind pilot, propeller in front of nose only, no clipping",
+      "mechanism_visible": true,
+      "sign_only": false,
+      "clipping": false,
+      "character_scale": 0.5,
+      "duration": 2.5,
+      "motion": "character acting + mechanism moving",
+      "camera": "three-quarter close, pilot large",
+      "layers": [
+        "foreground props",
+        "character midground",
+        "detailed background"
+      ],
+      "materials": "textured, soft shadows, no emissive white planes",
+      "safe_frame": {
+        "signs_inside": true,
+        "subject_margin_px": 80
+      }
+    },
+    {
+      "text": "Nobody could leave either.",
+      "mechanism": "town gate and plane in same depth layers, character waving from cockpit, snow foreground textured with footprints",
+      "mechanism_visible": true,
+      "sign_only": false,
+      "clipping": false,
+      "character_scale": 0.45,
+      "duration": 2.5,
+      "motion": "character acting + mechanism moving",
+      "camera": "close diorama, subject fills frame",
+      "layers": [
+        "foreground props",
+        "character midground",
+        "detailed background"
+      ],
+      "materials": "textured, soft shadows, no emissive white planes",
+      "safe_frame": {
+        "signs_inside": true,
+        "subject_margin_px": 80
+      }
+    }
+  ]
+}
