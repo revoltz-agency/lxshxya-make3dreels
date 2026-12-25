@@ -187,13 +187,16 @@ export function make(canvas,initialWidth){
        ctx.font='900 '+(i===2?88:74)+'px Studio';ctx.fillStyle=i===2?'#ffed70':'white'
        ctx.strokeText(row.join(' '),510,y,839);ctx.fillText(row.join(' '),510,y,839)
      })
-   }else if(p.captions&&word){
+   }else if(p.captions&&(track.captionCues?.length||word)){
      if(s.actor!=='None'&&estimatedFaceBottom>1240)throw Error('Caption may cover the actor. Change the framing.')
-     const label=word[0].replace(/[.,;:!?]+$/,'')
+     const cue=track.captionCues?.find(c=>u>=c.start-.015&&u<c.end-.015)
+     if(track.captionCues?.length&&!cue){/* gap between cues: draw nothing */}
+     else{
+     const label=cue?cue.label:word[0].replace(/[.,;:!?]+$/,'')
      ctx.textAlign='center';ctx.lineJoin='round';ctx.lineWidth=15;ctx.strokeStyle='#161223'
-     const CAP={x:510,y:1330,maxWidth:838,font:index===0?108:81} // fixed lower-third, mirrors caption_engine.py SPEC
+     const CAP=cue?{x:cue.x,y:cue.y,maxWidth:cue.max_width,font:cue.font_px}:{x:510,y:1330,maxWidth:838,font:index===0?108:81}
      ctx.font='900 '+CAP.font+'px Studio';ctx.fillStyle='#ffed70'
-     ctx.strokeText(label,CAP.x,CAP.y,CAP.maxWidth);ctx.fillText(label,CAP.x,CAP.y,CAP.maxWidth)
+     ctx.strokeText(label,CAP.x,CAP.y,CAP.maxWidth);ctx.fillText(label,CAP.x,CAP.y,CAP.maxWidth)}
    }
    ctx.restore()
    return index

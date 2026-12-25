@@ -115,6 +115,10 @@ class Handler(BaseHTTPRequestHandler):
         path=urlsplit(self.path).path
         if path=='/winter.json': return self.reply(json.loads((ROOT/'winter.json').read_text(encoding='utf-8-sig')))
         if path=='/demo.json': return self.reply(json.loads((ROOT/'demo.json').read_text(encoding='utf-8-sig')))
+        if re.fullmatch(r'/templates/(mechanism/[a-z-]+|starter/[a-z-]+)\.json',path):
+            f=ROOT/path[1:]
+            if f.is_file(): return self.reply(json.loads(f.read_text(encoding='utf-8-sig')))
+            return self.send_error(404)
         if path=='/options': return self.reply(dict(version="6.1",voices=voices,choices=choices,modes=modes,props=library["prop"],voiceEngines=list(ENGINES),voiceEngineDefault="kokoro"))
         if path.startswith('/job/'): return self.reply(jobs.get(path[5:],dict(error='Job expired')))
         if path=='/history': return self.reply(['/renders/'+f.name for f in sorted(OUT.glob('*.mp4'),key=lambda x:x.stat().st_mtime,reverse=True)])

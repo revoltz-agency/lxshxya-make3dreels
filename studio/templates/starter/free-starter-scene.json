@@ -1,0 +1,43 @@
+{
+  "title": "Free starter scene - ship ballast",
+  "voice": "af_heart",
+  "voiceEngine": "kokoro",
+  "speed": 1.05,
+  "music": true,
+  "talk": true,
+  "captions": true,
+  "scenes": [
+    {
+      "world": "Coast",
+      "actor": "Explorer",
+      "camera": "Push in",
+      "action": "Gasp",
+      "prop": "telescope",
+      "text": "This ship is sinking. The captain is smiling."
+    },
+    {
+      "world": "Coast",
+      "actor": "Explorer",
+      "camera": "Portrait",
+      "action": "Tell",
+      "prop": "none",
+      "text": "Empty, it floats too high. Wind pushes it sideways."
+    },
+    {
+      "world": "Coast",
+      "actor": "Explorer",
+      "camera": "Wide",
+      "action": "Wonder",
+      "prop": "none",
+      "text": "So seawater floods the bottom tanks. On purpose."
+    },
+    {
+      "world": "Coast",
+      "actor": "Explorer",
+      "camera": "Pull back",
+      "action": "Cheer",
+      "prop": "none",
+      "text": "Weight low. Ship steady. Sink a little, sail a lot."
+    }
+  ]
+}

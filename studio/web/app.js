@@ -21,7 +21,7 @@ function draft(){
  tracks=p.scenes.map(s=>{
   const words=s.text.trim().split(/\s+/).filter(Boolean)
   const d=.365/p.speed
-  return {duration:Math.max(1,words.length*d+.34),words:words.map((w,i)=>[w,i*d,(i+1)*d])}
+  const ws=words.map((w,i)=>[w,i*d,(i+1)*d]);return {duration:Math.max(1,words.length*d+.34),words:ws,captionCues:ws.map((w,i)=>({label:w[0].replace(/[.,;:!?]+$/,''),start:w[1],end:w[2],x:510,y:1330,max_width:838,font_px:i===0&&s===p.scenes[0]?108:81}))}
  })
  ready=false
  $('status').textContent='Visual draft · Preview voice to sync narration'
@@ -196,6 +196,15 @@ $('paste').onclick=()=>{
  }))
  area.focus()
 }
+$('loadMechanism').onclick=async()=>{
+ try{const t=await get('/templates/mechanism/'+$('mechanism').value+'.json')
+  const base=p.scenes[idx]
+  project({...p,direction:null,title:t.title,voiceEngine:'kokoro',captions:true,scenes:t.scenes.map((s,i)=>({...base,text:s.text,camera:choices.camera[i%choices.camera.length]}))})
+  $('status').textContent='Mechanism template loaded · Kokoro default · check QA gate before render'
+ }catch{$('status').textContent='Template load failed · restart Studio and retry'}}
+$('loadStarter').onclick=async()=>{
+ try{project(await get('/templates/starter/free-starter-scene.json'));$('status').textContent='Free starter scene loaded · Kokoro default'}
+ catch{$('status').textContent='Starter load failed · restart Studio and retry'}}
 $('projects').onclick=()=>{
  const b=modal('Projects')
  b.append(button('Open V6 demo · The July Snow',async()=>project(await get('/winter.json'))))

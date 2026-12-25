@@ -24,3 +24,13 @@ def validate_spec(spec=None):
     if not (1200<=s["y"]<=1500): issues.append("caption baseline outside lower-third safe band")
     if s["max_width"]>900: issues.append("caption wider than safe frame")
     return issues
+
+def attach_cues(timeline):
+    """Add captionCues to each track in-place; words kept for fallback/phones."""
+    for i,tr in enumerate(timeline):
+        words=tr.get("words") or []
+        # hook font only on very first cue overall
+        cs=cues(words)
+        if i and cs: cs[0]["font_px"]=SPEC["font_px"]
+        tr["captionCues"]=cs
+    return timeline

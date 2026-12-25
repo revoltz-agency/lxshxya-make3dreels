@@ -1,6 +1,7 @@
 """V6.1 dashboard direction. The old scratch preview is still available."""
 from reel_gate import *
 from sound import synth, DATA
+from caption_engine import attach_cues
 
 def prepare(project):
     options=project.get('direction') or {}
@@ -90,6 +91,7 @@ def direct(p,report,job):
     for token,a,b,_ in aligned:
         i=np.searchsorted(cuts,a+.0005,side='right')-1
         timeline[i]['words'].append([token,a-cuts[i],b-cuts[i]])
+    attach_cues(timeline)  # renderer consumes captionCues directly; words kept as fallback
     if p['music']:
         bed=np.zeros(len(v))
         for k,start in enumerate(range(0,len(v),16800)):
