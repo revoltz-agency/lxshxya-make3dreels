@@ -11,9 +11,7 @@
     "scene_visible_behind": true,
     "lines": [
       "COMMENT",
-      "REEL",
-      "Entire video made with just one prompt. Wanna know how?",
-      "Rs999 - Windows - Kokoro voice - no monthly tools"
+      "REEL"
     ]
   },
   "voiceEngine": "kokoro",
@@ -88,7 +86,7 @@
       "sign_only": false,
       "clipping": false,
       "character_scale": 0.4,
-      "duration": 3.0,
+      "duration": 2.5,
       "motion": "character acting + mechanism moving",
       "camera": "locked cutaway, tanks fill lower half, waterline readable without signs",
       "layers": [
@@ -201,7 +199,7 @@
     "camera": "shot list: hook medium sailor left-third, tank macro close-up fill/slosh, cargo wide crane, CTA medium pointing; subject fills frame, no empty foreground",
     "readable_without_signs": true,
     "acting": "sailor left-third never obscuring; Gasp/Wonder/Point/Cheer/Shake/Celebrate per phase; CTA Point grin sparkle",
-    "slosh": "strong surface tilt + water x-shift + ship roll from one driver"
+    "slosh": "strong surface tilt + volume-preserving water slope + ship roll from one driver"
   },
   "quality_gate": {
     "pass_score": 70,

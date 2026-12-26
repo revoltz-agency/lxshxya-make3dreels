@@ -57,6 +57,7 @@ def run(video=None,spec=None,frames=()):
     if spec:
         from quality_bar import score as quality_score
         quality=quality_score(spec,frame_issues=issues)
+        issues.extend(f for f in quality['hard_fails'] if f not in issues)
         if quality['score']<quality['pass_score']:
             issues.append(f"quality score {quality['score']} < {quality['pass_score']} (do not post)")
     return dict(passed=not issues,issues=issues,quality=quality)

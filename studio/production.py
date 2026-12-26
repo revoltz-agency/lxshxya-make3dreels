@@ -15,13 +15,28 @@ def prepare(project):
     scored,best=hooks(prompt)
     require(best['stakes']>=6 and best['clarity']>=5,'Add stakes or a short, concrete contradiction.')
     return dict(prompt=prompt,candidates=scored,winner=best)
+def ship_review(p):
+    scenes=p['scenes']
+    if not any(s.get('mechanism3d')=='ship-tank-cutaway' for s in scenes):
+        return None
+    review=p.get('direction') or {}
+    score=review.get('humanScore')
+    require(review.get('lakshyaApproved') is True and type(score) is int and 70<=score<=100,
+            'Ship held for Lakshya approval and a human score of 70–100.')
+    require(len(scenes)==6 and all(s.get('mechanism3d')=='ship-tank-cutaway' and not s.get('mechanismOverlay') for s in scenes),
+            'Use all six 3D ship shots with the overlay off.')
+    hook=scenes[0]['text']
+    return dict(prompt={},winner=dict(text=hook,clauses=[hook]),humanScore=score)
+
 def direct(p,report,job):
-    choice=prepare(p)
+    ship=ship_review(p)
+    choice=ship or prepare(p)
     opt=p['direction']
     require(opt.get('verified')==choice['winner']['text'],'Review the selected hook against frame zero before export.')
     require(opt.get('ending') in ['loop','cliffhanger'],'Specify a loop or cliffhanger.')
     series=read(ROOT/'series.json')
     scenes=p['scenes']
+    if ship: series['cta']='COMMENT REEL'
     n=len(scenes)
     require(n>=3,'Include a setup, a turn and an ending.')
     twist=int(opt['twist'])-1
@@ -34,7 +49,7 @@ def direct(p,report,job):
     p['direction'].update(choice['prompt'])
     lines=[]; groups=[]
     for i,s in enumerate(scenes):
-        chunks=choice['winner']['clauses'] if i==0 else split_lines(s['text'])
+        chunks=[s['text']] if ship else choice['winner']['clauses'] if i==0 else split_lines(s['text'])
         require(chunks and all(0<len(c.split())<=12 for c in chunks),'Split long narration.')
         groups.append(chunks)
         lines.extend(chunks)
@@ -63,7 +78,12 @@ def direct(p,report,job):
             part.append(clip)
         if not i:require(t<=2.5,'Opening exceeds 2.5 seconds. Shorten the hook.')
         hold=.6 if i+1==n-1 else .4 if i+1==twist else .07
-        length=max(2.5,math.ceil((t+hold)*30)/30)
+        if ship:
+            length=2 if i==0 and t<=2 else 2.5
+            hold=0
+            require(t<=length,'Shorten the ship line or increase voice speed.')
+        else:
+            length=max(2.5,math.ceil((t+hold)*30)/30)
         require(length<=3,'Shorten scene '+str(i+1)+' or split it into two shots.')
         pad=round(length*R)-sum(map(len,part))
         before=pad-round(hold*R) if hold>.1 and i else 0
@@ -77,11 +97,12 @@ def direct(p,report,job):
     # The CTA gets its own shot. Only its framing changes, never the lead.
     cta=dict(scenes[-1],camera='Wide' if scenes[-1]['camera']!='Wide' else 'Pull back',action='Wave',text=series['cta'])
     beats=[(s['world'],s['action'],s['prop'] if 'prop' in s else 'none',s['camera'],s['actor']) for s in scenes]
-    cuts.append(cuts[-1]+2.5)
+    cta_length=2 if ship else 2.5
+    cuts.append(cuts[-1]+cta_length)
     pacing(cuts,twist,beats+['CTA'])
     p['scenes']=[*scenes,cta]
-    arr.append(np.zeros(60000))
-    timeline.append(dict(duration=2.5,words=[],phones=[],cta=series['cta'],approximate=False))
+    arr.append(np.zeros(round(cta_length*R)))
+    timeline.append(dict(duration=cta_length,words=[],phones=[],cta=series['cta'],approximate=False))
     v=process_voice(np.concatenate(arr))
     dry=DATA/(job+'-dry.wav')
     sf.write(dry,v,R,subtype='FLOAT')

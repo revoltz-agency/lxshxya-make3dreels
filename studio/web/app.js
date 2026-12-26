@@ -199,7 +199,8 @@ $('paste').onclick=()=>{
 $('loadMechanism').onclick=async()=>{
  try{const t=await get('/templates/mechanism/'+$('mechanism').value+'.json')
   const base=p.scenes[idx]
-  project({...p,direction:null,title:t.title,voiceEngine:'kokoro',captions:true,scenes:t.scenes.map((s,i)=>({...base,text:s.text,mechanism3d:t.id,mechanismOverlay:false,camera:choices.camera[i%choices.camera.length]}))})
+  const ship=t.id==='ship-tank-cutaway'
+  project({...p,...(ship?{mode:'Cinematic',speed:1.22,talk:true}:{}),direction:null,title:t.title,voiceEngine:'kokoro',captions:true,scenes:t.scenes.map((s,i)=>({...base,...(ship?{actor:'Sailor',world:'Coast',prop:'none'}:{}),text:s.text,mechanism3d:t.id,mechanismOverlay:false,camera:choices.camera[i%choices.camera.length]}))})
   $('status').textContent='Mechanism template loaded (real 3D, overlay off) · Kokoro default · quality score 70+ before posting'
  }catch{$('status').textContent='Template load failed · restart Studio and retry'}}
 $('loadStarter').onclick=async()=>{
@@ -234,7 +235,7 @@ $('history').onclick=async()=>{
   b.append(row)
  }
 }
-async function run(kind){
+async function run(kind,request=p){
  if(busy)return
  stop();busy=true
  const frozen=document.querySelectorAll('aside,header,#listen,#play,#timeline,#seek')
@@ -242,7 +243,7 @@ async function run(kind){
  const status=$('status'),progress=$('progress')
  progress.hidden=false;progress.value=0;status.textContent='Starting local engine…'
  try{
-  let r=await (await fetch('/'+kind,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(p)})).json()
+  let r=await (await fetch('/'+kind,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(request)})).json()
   if(r.error)throw Error(r.error)
   const job=r.job
   do{
@@ -266,6 +267,30 @@ $('listen').onclick=()=>run('preview')
 $('render').onclick=async()=>{
  if(busy)return
  stop();select(0)
+ if(p.scenes.some(s=>s.mechanism3d==='ship-tank-cutaway')){
+   const panel=modal('Ship · human quality review')
+   const sheet=el('canvas')
+   sheet.width=4*144;sheet.height=2*256;sheet.style.width='100%'
+   const still=tiny,sample=thumbDraw
+   const shots=[...p.scenes,{...p.scenes.at(-1),text:'COMMENT REEL'}]
+   const timings=shots.map((s,i)=>({duration:2.5,words:[],cta:i===6?s.text:null}))
+   shots.forEach((s,i)=>{
+     sample({...p,scenes:shots},timings,i*2.5+(i===0?0:.76))
+     sheet.getContext('2d').drawImage(still,i%4*144,Math.floor(i/4)*256,144,256)
+   })
+   panel.append(sheet)
+   const score=el('input'),approval=el('input'),note=el('p','Review the contact sheet first. Automated scores cannot approve this render.')
+   score.type='number';score.min='70';score.max='100';score.placeholder='Human score / 100'
+   approval.type='checkbox'
+   const consent=el('label','Lakshya approved this cut and checked for visual defects.')
+   consent.prepend(approval)
+   panel.append(note,score,consent,button('Render approved ship',()=>{
+     if(!approval.checked||!score.value||!score.checkValidity()){note.textContent='Hold for Lakshya’s approval and a human score of 70–100.';return}
+     const direction={humanScore:Number(score.value),lakshyaApproved:true,verified:p.scenes[0].text,twist:6,ending:'loop'}
+     $('modal').close();run('render',{...p,direction})
+   }))
+   return
+ }
  const panel=modal('V6.1 · Hook review')
  const fields={}
  const directions=p.direction||{}
