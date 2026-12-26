@@ -279,14 +279,16 @@ $('render').onclick=async()=>{
      sheet.getContext('2d').drawImage(still,i%4*144,Math.floor(i/4)*256,144,256)
    })
    panel.append(sheet)
-   const score=el('input'),approval=el('input'),note=el('p','Review the contact sheet first. Automated scores cannot approve this render.')
-   score.type='number';score.min='80';score.max='100';score.placeholder='Human score / 100'
+   const score=el('input'),approval=el('input'),note=el('p','Review the contact sheet and all three silent motion tests first. Automated scores cannot approve this render.')
+   score.type='number';score.min='80';score.max='100';score.placeholder='Stills / 100'
+   const motion=score.cloneNode()
+   motion.placeholder='Motion / 100'
    approval.type='checkbox'
-   const consent=el('label','Lakshya approved this cut and checked for visual defects.')
+   const consent=el('label','Lakshya approved both stills and motion.')
    consent.prepend(approval)
-   panel.append(note,score,consent,button('Render approved ship',()=>{
-     if(!approval.checked||!score.value||!score.checkValidity()){note.textContent='Hold for Lakshya’s approval and a human score of 80–100.';return}
-     const direction={humanScore:Number(score.value),lakshyaApproved:true,verified:p.scenes[0].text,twist:6,ending:'loop'}
+   panel.append(note,score,motion,consent,button('Render approved ship',()=>{
+     if(!approval.checked||![score,motion].every(input=>input.value&&input.checkValidity())){note.textContent='Hold for Lakshya’s approval and two scores of 80–100.';return}
+     const direction={humanScore:Number(score.value),motionScore:Number(motion.value),lakshyaApproved:true,verified:p.scenes[0].text,twist:6,ending:'loop'}
      $('modal').close();run('render',{...p,direction})
    }))
    return

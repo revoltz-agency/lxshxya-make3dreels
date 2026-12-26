@@ -15,8 +15,8 @@
     "lines": [
       "COMMENT",
       "REEL",
-      "Entire video one prompt",
-      "Rs999  \u00b7  Windows  \u00b7  Kokoro"
+      "Entire video one prompt \u00b7 Rs999",
+      "Windows \u00b7 Kokoro voice."
     ]
   },
   "voiceEngine": "kokoro",

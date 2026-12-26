@@ -12,10 +12,10 @@ def test_ship_staging_camera_acting():
   assert k in actor,k
 def test_slosh_cargo_depth_lighting():
  f=read('studio/film.ts')
- for k in ["sin(u*6.4)*.34","cargo.position.y","cable.scale.y","jets","rim=new T.DirectionalLight","fill=new T.PointLight","sea(u,storm,ship)","level ticks"]: assert k in f,k
+ for k in ["sin(u*6.4)*.21","cargo.position.y","cable.scale.y","jets","rim=new T.DirectionalLight","fill=new T.PointLight","sea(u,storm,ship)","level ticks"]: assert k in f,k
 def test_ripple_surface_and_cargo():
  f=read('studio/film.ts')
- assert 'amplitude*crest' in f and 'tint.setXYZ' in f
+ assert 'waveHeight(x,z)' in f and 'standing+' in f and 'tint.setXYZ' in f
  assert 'surface=mesh(new T.BoxGeometry' not in f
  assert 'cargoPush' in f and 'CAP.x=540' in f
  assert 'Entire video one prompt' in f and 'Rs999' in f
@@ -31,17 +31,21 @@ def test_human_hold():
  spec=load('ship-tank-cutaway')
  assert all(2<=sc['duration']<=2.5 for sc in spec['scenes'])
  assert spec['ending']['lines'][:2]==['COMMENT','REEL']
- assert spec['ending']['lines'][2]=='Entire video one prompt'
- assert spec['ending']['lines'][3].split('  ')[::2]==['Rs999','Windows','Kokoro']
+ assert spec['ending']['lines'][2]=='Entire video one prompt \u00b7 Rs999'
+ assert spec['ending']['lines'][3]=='Windows \u00b7 Kokoro voice.'
  assert spec['captions']['x']==540 and spec['captions']['font_px']>=130
  scenes=[dict(sc,mechanism3d=spec['id']) for sc in spec['scenes']]
- def check(score,approved):
-  return ship_review(dict(scenes=scenes,direction=dict(humanScore=score,lakshyaApproved=approved)))
+ def check(score,approved,motion=80):
+  return ship_review(dict(scenes=scenes,direction=dict(humanScore=score,motionScore=motion,lakshyaApproved=approved)))
  for score,approved in [(None,True),(79,True),(101,True),(99,False),(100,'true')]:
   try: check(score,approved)
   except ValueError: continue
   raise AssertionError('Unsafe render approval')
- assert check(80,True)['humanScore']==80
+ for motion in [None,79,101,True,'80']:
+  try: check(100,True,motion)
+  except ValueError: continue
+  raise AssertionError('Invalid motion score passed')
+ assert check(80,True)['motionScore']==80
  from quality_bar import score
  assert score(spec)['pass_score']==80
  scenes[2]['mechanismOverlay']=True

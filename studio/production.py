@@ -21,12 +21,14 @@ def ship_review(p):
         return None
     review=p.get('direction') or {}
     score=review.get('humanScore')
-    require(review.get('lakshyaApproved') is True and type(score) is int and 80<=score<=100,
-            'Ship held for Lakshya approval and a human score of 80–100.')
+    motion=review.get('motionScore')
+    require(review.get('lakshyaApproved') is True and
+            all(type(v) is int and 80<=v<=100 for v in (score,motion)),
+            'Ship held for Lakshya approval and separate still and motion scores of 80–100.')
     require(len(scenes)==6 and all(s.get('mechanism3d')=='ship-tank-cutaway' and not s.get('mechanismOverlay') for s in scenes),
             'Use all six 3D ship shots with the overlay off.')
     hook=scenes[0]['text']
-    return dict(prompt={},winner=dict(text=hook,clauses=[hook]),humanScore=score)
+    return dict(prompt={},winner=dict(text=hook,clauses=[hook]),humanScore=score,motionScore=motion)
 
 def direct(p,report,job):
     ship=ship_review(p)

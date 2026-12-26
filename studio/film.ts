@@ -165,6 +165,23 @@ function world(name,mode,mechanism3d){
   mesh(new T.BoxGeometry(.075,2.9,.12),brass,-.36,1.45,0,crane)
   // depth layers: foreground buoy/waves (occluders), background island+distant ship
   sunMesh.position.set(1.09,3.95,-10);sunMesh.scale.setScalar(.43)
+  // Limb darkening and a soft scattering halo, occluded by the cloud bank.
+  sunMesh.material.dispose()
+  sunMesh.material=new T.ShaderMaterial({
+    vertexShader:`varying vec3 n; void main(){n=normalMatrix*normal;
+      gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+    fragmentShader:`varying vec3 n;void main(){
+      vec3 N=normalize(n);
+      float warmth=clamp(.65*N.z+.32*N.y+.13,0.,1.);
+      gl_FragColor=vec4(mix(vec3(1.,.28,.035),vec3(1.,.98,.77),warmth),1.);
+      #include <colorspace_fragment>
+    }`})
+  const glow=document.createElement('canvas');glow.width=glow.height=256
+  const hazeCtx=glow.getContext('2d'),falloff=hazeCtx.createRadialGradient(128,128,0,128,128,128)
+  falloff.addColorStop(0,'#ffe7a4');falloff.addColorStop(.24,'#ffcd7785');falloff.addColorStop(1,'#ffb55500')
+  hazeCtx.fillStyle=falloff;hazeCtx.fillRect(0,0,256,256)
+  const halo=new T.Sprite(new T.SpriteMaterial({map:new T.CanvasTexture(glow),blending:T.AdditiveBlending,depthWrite:false}))
+  halo.material.opacity=.62;halo.scale.set(10,10,1);sunMesh.add(halo)
   const cloud=mat('#ffebd7',1,0),cloudBank=new T.Group()
   scene.add(cloudBank)
   for(let i=0;i<39;i++){
@@ -226,7 +243,9 @@ function world(name,mode,mechanism3d){
     const led=new T.PointLight(0x70edff,1.28,1.7)
     led.position.set(x,.42,.04);ship.add(led)
     mesh(new T.BoxGeometry(.84,.028,.1),mat('#8be2ff',.25,.05,{emissive:0x50cbee}),x,.575,-.15)
-    tanks.push({water,tint,top:Array.from({length:water.geometry.attributes.position.count},(_,k)=>k).filter(k=>water.geometry.attributes.position.getY(k)>0)})
+    const inlet=mesh(new T.CylinderGeometry(.046,.032,1,14),mat('#32bbee',.17,.06,{transparent:true,opacity:.81}),x+.24,0,-.26)
+    inlet.castShadow=false
+    tanks.push({water,tint,inlet,top:Array.from({length:water.geometry.attributes.position.count},(_,k)=>k).filter(k=>water.geometry.attributes.position.getY(k)>0)})
     // intake pipe down to the sea + valve wheel (torus + spokes) on the front
     const pipe=mesh(new T.CylinderGeometry(.09,.09,1.1,12),steel,x,-1.05,.25)
     const valve=new T.Group();valve.position.set(x-.35,.87,.83);ship.add(valve)
@@ -284,7 +303,13 @@ function world(name,mode,mechanism3d){
     }
     // scene-phase driver: 0 tilt/empty 1 high 2 fill 3 full/steady 4 half slosh 5 drain
     const fill=index<=1?0:index===2?q:index===3?1:index===4?.5:index===5?.5-.36*q:.14
-    const slosh=index===4?sin(u*6.4)*.34:0 // stronger physical slosh, surface+roll+foam move together
+    const slosh=index===4?sin(u*6.4)*.21:0
+    // First standing mode has curved shoulders and zero slope at the walls.
+    const waveHeight=(x,z)=>{
+      const standing=slosh*sin(pi*x/1.52)
+      const swell=.57*sin(8*x+5*z+u*5)+.43*sin(14*z-10*x-u*7)
+      return standing+Math.min(.062,fill*.55,(1.07-fill*1.02)*.7)*swell
+    }
     ship.position.y=.45-.16*fill+.024*sin(u*1.7)
     // Reverse angles put the pier in the foreground and leave the cutaway to its right.
     const pierView=[0,3,6].includes(index)
@@ -292,16 +317,19 @@ function world(name,mode,mechanism3d){
     ship.position.x=pierView?.26:.68
     ship.rotation.z=(index===0?.29*cos(u*3.3):index===3?sin(u*2.4)*.045*(1-fill*.6):sin(u*1.9)*.05*(1-fill*.7))-.105*sin(u*6.4+.75)*(index===4?1:0)
     ship.rotation.x=slosh*.12
-    for(const{water,tint,top}of tanks){
+    for(const{water,tint,inlet,top}of tanks){
       const h=Math.max(.02,fill*1.02)
+      const gap=.63-h-waveHeight(.24,-.26)
+      inlet.visible=index===2&&gap>0
+      inlet.scale.set(1+.09*sin(u*27),Math.max(.001,gap),1)
+      inlet.position.y=.16-gap/2
       water.scale.y=h;water.position.y=-.47+h/2
-      const slope=Math.tan(slosh), vertices=water.geometry.attributes.position
-      const amplitude=Math.min(.052,h*.55,(1.07-h)*.7)
+      const vertices=water.geometry.attributes.position
       for(const k of top){
         const x=vertices.getX(k),z=vertices.getZ(k)
-        const crest=.62*sin(10*x+4*z+u*5)+.38*sin(17*z-6*x-u*7)
+        const rippleY=waveHeight(x,z),crest=rippleY*3
         const glitter=Math.pow(Math.max(0,sin(z*30+x*5+u*6+crest*3)),8)
-        vertices.setY(k,.5+(x*slope+amplitude*crest)/h)
+        vertices.setY(k,.5+rippleY/h)
         tint.setXYZ(k,.018+.44*glitter,.55+.19*crest+.22*glitter,.79+.17*crest)
       }
       vertices.needsUpdate=tint.needsUpdate=true
@@ -311,8 +339,8 @@ function world(name,mode,mechanism3d){
     valves.forEach((v,i)=>v.rotation.z=u*(index===2||index===5?2.4:.25)*(i?-1:1))
     prop.rotation.x=u*(index<=1?7:2.2)
     for(const{b,x,seed}of bubbles){
-      const rise=fill>.05?((u*.35+seed)%Math.max(.1,fill)) : 0
-      b.position.y=-.42+rise;b.position.x=x+.04*sin(u*3+seed*9);b.visible=fill>.05&&rise<fill-.06+(b.position.x-Math.sign(x)*1.05)*Math.tan(slosh)
+      const rise=(u*(.42+seed*.029)+seed)%1.04
+      b.position.y=-.42+rise;b.position.x=x+.04*sin(u*3+seed*9);b.visible=fill>.05&&rise<fill*1.02-.096+waveHeight(b.position.x-Math.sign(x)*1.05,b.position.z)
     }
     const drop=index===5?Math.min(1,q*1.25):index>5?1:0, easeDrop=drop*drop*(3-2*drop)
     cargo.position.y=3.04-1.67*easeDrop
@@ -326,7 +354,7 @@ function world(name,mode,mechanism3d){
     sea(u,storm,ship)
     return dock
   }
-  return {scene,shadow,animate:shipAnimate,dispose:()=>{clearSky.dispose();stormSky.dispose();hull.map.dispose()}}
+  return {scene,shadow,animate:shipAnimate,dispose:()=>{clearSky.dispose();stormSky.dispose();halo.material.map.dispose();hull.map.dispose()}}
  }
  return {scene,shadow,animate}
 }
@@ -467,9 +495,20 @@ export function make(canvas,initialWidth){
    if(marine&&dock.visible){
      const feet=dock.position.clone().project(camera)
      const actor=pose({...s,actor:'Sailor',prop:'none',action:track.cta?'Point':index===0?'Gasp':'Cheer'},u,q,p.talk,ph,word)
-     if(track.cta)Object.assign(actor,{armR:1.09+.06*sin(5*u),bendR:0,look:1,headRot:.22,lean:.04})
-     ctx.save();ctx.translate(Math.max(233,(1+feet.x)*540),(1-feet.y)*960-(index===3?70*sin(pi*q)**4:0))
-     const scale=track.cta?1.93:1.72
+     if(track.cta){
+       const reach=Math.min(1,u/.42),snap=1-(1-reach)**3+Math.sin(reach*pi)*.14
+       Object.assign(actor,{armR:.22+.85*snap+.055*sin(u*7),bendR:15*(1-reach),look:1,
+         headRot:.18+.08*sin(5*u),lean:.05*snap,eyes:u<.35?'dot':u>.94&&u<1.05?'shut':'sparkle',
+         mouth:u<.3?'smirk':'grin'})
+     }else if(index===0){
+       const recoil=Math.exp(-((u-.6)**2)/.071),blink=(u>.33&&u<.43)||(u>1.76&&u<1.86)
+       Object.assign(actor,{look:u<.55?1:u<1.2?-.1:.8,eyes:blink?'shut':u<.33?'ring':u<1.32?'ring':u<1.77?'wedge':'ring',
+         mouth:u<.33?'o':u<1?'open':u<1.86?'teeth':'o',brow:-.48-.5*recoil,
+         headRot:-.22+.25*sin(4*u),headDY:-14*recoil,lean:-.10*recoil+.06*sin(4*u),
+         armR:.66+1.74*recoil+.7*sin(3*u)**2,armL:.48+1.58*recoil+.4*sin(4*u)**2})
+     }
+     ctx.save();ctx.translate(track.cta?236:Math.max(270,(1+feet.x)*540),(1-feet.y)*960-(index===3?70*sin(pi*q)**4:0))
+     const scale=track.cta?1.89:1.64
      ctx.scale(scale,scale);ctx.translate(-128,-432)
      drawChar(ctx,{...costume('Sailor'),...actor})
      ctx.restore()
@@ -508,9 +547,9 @@ export function make(canvas,initialWidth){
      ctx.fillStyle='rgba(6,21,40,.9)'
      ctx.beginPath();ctx.roundRect(83,1380,914,190,34);ctx.fill()
      ctx.fillStyle='#ffffff';ctx.font='900 63px Studio'
-     ctx.fillText('Entire video one prompt',540,1458,850)
+     ctx.fillText('Entire video one prompt \u00b7 Rs999',540,1458,850)
      ctx.fillStyle='#ffda69';ctx.font='900 58px Studio'
-     ctx.fillText('Rs999  \u00b7  Windows  \u00b7  Kokoro',540,1534,850)
+     ctx.fillText('Windows \u00b7 Kokoro voice.',540,1534,850)
    }else if(track.cta){
      if(!marine&&s.actor!=='None'&&estimatedFaceBottom>1055)throw Error('CTA may cover the actor. Change the final framing.')
      const tokens=track.cta.split(' ')
