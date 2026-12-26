@@ -300,9 +300,12 @@ function world(name,mode,mechanism3d){
     color:0x180f08,transparent:true,opacity:.55,depthWrite:false}),.14,1.035,.55)
   bootShadow.rotation.x=-pi/2;bootShadow.scale.y=.58;bootShadow.castShadow=false
   const baseAnimate=animate
-  const shipAnimate=(u,q=0,index=0)=>{
+  const shipAnimate=(u,q=0,index=0,insert='')=>{
+    const loaded=insert==='tea'||insert==='payoff'
+    const bootX=.14+(insert==='slide'?.25*sin(4*u-.6):0)
+    bootShadow.position.x=bootX
     baseAnimate(u)
-    bootShadow.visible=[0,2,3].includes(index)
+    bootShadow.visible=[0,2,3].includes(index)&&!['inlet','fill','steady'].includes(insert)
     const storm=index===0
     const dock=stage(index)
     scene.background=storm?stormSky:clearSky
@@ -323,7 +326,7 @@ function world(name,mode,mechanism3d){
     // scene-phase driver: 0 tilt/empty 1 high 2 fill 3 full/steady 4 half slosh 5 drain
     const open=Math.min(1,Math.max(0,(q-.05)/.77))
     const turn=open*open*(3-2*open)
-    const fill=index<=1?0:index===2?Math.max(0,(q-.12)/.88):index===3?1:index===4?.5:index===5?.5-.36*q:.14
+    const fill=loaded?.14:insert==='valve'?.11*turn:insert==='inlet'?.11+.29*q:insert==='fill'?.4+.6*q:index<=1?0:index===2?Math.max(0,(q-.12)/.88):index===3?1:index===4?.5:index===5?.5-.36*q:.14
     const slosh=index===4?sin(u*6.4)*.21*Math.exp(-.24*u)+.046*sin(9.7*u):0
     // First standing mode has curved shoulders and zero slope at the walls.
     const waveHeight=(x,z)=>{
@@ -337,11 +340,15 @@ function world(name,mode,mechanism3d){
     ship.position.z=pierView?-5.98:-1.9
     ship.position.x=pierView?.13:.68
     ship.rotation.z=(index===0?.22*cos(2.65*u+.51*sin(2.37*u))+.085*cos(5.73*u+.35)-.038*sin(1.24*u):index===3?sin(u*2.4)*.045*(1-fill*.6):sin(u*1.9)*.05*(1-fill*.7))-.105*sin(u*6.4+.75)*(index===4?1:0)
+    if(insert==='right')ship.rotation.z=.23*cos(5*u)*Math.exp(-1.4*u)
+    if(insert==='prop')ship.position.y+=.04
+    if(insert==='steady')ship.rotation.z+=.20*Math.min(1,q*2.3)
+    if(insert==='heel')ship.rotation.z-=.13*sin(6.4*u)
     ship.rotation.x=slosh*.12
     for(const{water,tint,inlet,top}of tanks){
       const h=Math.max(.02,fill*1.02)
       const gap=.63-h-waveHeight(.24,-.26)
-      inlet.visible=index===2&&q>.09&&gap>0
+      inlet.visible=index===2&&(q>.09||insert==='inlet'||insert==='fill')&&gap>0
       inlet.scale.set(1+.09*sin(u*27),Math.max(.001,gap),1)
       inlet.position.y=.16-gap/2
       water.scale.y=h;water.position.y=-.47+h/2
@@ -357,11 +364,11 @@ function world(name,mode,mechanism3d){
       water.geometry.computeVertexNormals()
       water.visible=fill>.01
     }
-    const angle=1.12-turn*4.51
+    const angle=1.12-((insert==='inlet'||insert==='fill')?1:turn)*4.51
     valves.forEach((v,i)=>v.rotation.z=index===2?(i?angle:0):index===5?u*2.4:1.12)
     const deckPoint=(x,y)=>ship.localToWorld(new T.Vector3(x,y,.71))
     dock.userData.controls={
-      angle,boot:deckPoint(.14,1.04),axis:deckPoint(1.14,1.04),
+      angle,boot:deckPoint(bootX,1.04),axis:deckPoint(bootX+1,1.04),
       grip:valves[1].localToWorld(new T.Vector3(.21,0,.055))
     }
     prop.rotation.x=u*(index<=1?7:2.2)
@@ -369,11 +376,11 @@ function world(name,mode,mechanism3d){
       const rise=(u*(.42+seed*.029)+seed)%1.04
       b.position.y=-.42+rise;b.position.x=x+.04*sin(u*3+seed*9);b.visible=fill>.05&&rise<fill*1.02-.096+waveHeight(b.position.x-Math.sign(x)*1.05,b.position.z)
     }
-    const drop=index===5?Math.min(1,q*1.25):index>5?1:0, easeDrop=drop*drop*(3-2*drop)
+    const drop=index===5?Math.min(1,q*1.25):index>5||loaded?1:0, easeDrop=drop*drop*(3-2*drop)
     cargo.position.y=3.04-1.67*easeDrop
     cargo.rotation.z=index===5?sin(u*2.2)*.045*(1-easeDrop):0
     cable.scale.y=Math.max(.25,2.72-(cargo.position.y-.95+.36));cable.position.y=2.72-cable.scale.y/2
-    crane.visible=cargo.visible=index>=5
+    crane.visible=cargo.visible=index>=5||loaded
     cable.visible=index===5&&q<.86
     for(const child of drains)child.visible=index===5&&q>.08&&q<.92
     for(const{j,seed,side}of jets){const on=index===5&&q>.08&&q<.92;j.visible=on;if(on){const t=(u*1.4+seed)%1;j.position.set(side*(1.05+t*1.5),-.46+.32*t-.82*t*t,.8+t*.3);j.scale.setScalar(1-t*.5)}}
@@ -462,6 +469,9 @@ export function make(canvas,initialWidth){
    let index=0,u=time
    while(index<timeline.length-1 && u>=timeline[index].duration-1e-6){u-=timeline[index++].duration}
    const s=p.scenes[index],track=timeline[index],q=Math.min(1,u/track.duration)
+   // A long edit can revisit a V5 phase with a different lens and performance.
+   const insert=track.insert
+   if(s.mechanism3d==='ship-tank-cutaway'&&track.phase!=null)index=track.phase
    const key=s.world+mode+(s.mechanism3d||'')
    if(!registry.has(key)){
      if(registry.size>=2){
@@ -480,7 +490,8 @@ export function make(canvas,initialWidth){
    }
    const {scene,shadow,animate}=registry.get(key)
    const marine=s.mechanism3d==='ship-tank-cutaway'
-   const dock=animate(u,q,track.cta?6:index)
+   const progress=insert==='load'?q*.48:insert==='out'?.48+q*.52:q
+   const dock=animate(u,progress,track.cta?6:index,insert)
    const jump=altitude(s.action,q)
    shadow.material.opacity=.32-.42*jump
    shadow.scale.set(1-jump*.45,.45-jump*.22,1)
@@ -502,13 +513,28 @@ export function make(canvas,initialWidth){
      const target=shipShot.x+.72*cargoPush
      camera.position.set(target+radius*sin(a),shipShot.y+(dock.visible?1.35:.65)+.44*ease,-1.9+radius*cos(a))
      camera.lookAt(target,shipShot.y+.12*cargoPush,-1.9)
+     // [focus x, height, radius, azimuth, travel] in ship world space.
+     const reply=insert==='slide'&&u>=track.words[3][1]
+     const lensShot=reply?[.85,1.4,5.78,-.18,.85]:{
+       empty:[.62,.74,10.1,-.61,.56],captain:[.81,1.45,4.7,.2,.62],prop:[-1.27,.15,2.94,-1.12,.52],
+       inlet:[1.46,.48,2.65,.22,.37],fill:[1.34,.46,3.92,-.28,.61],
+       steady:[-1.22,.05,3.18,-1.1,.5],right:[.86,.89,10.7,.17,1.45],
+       half:[1.33,.53,4.55,-.35,.84],heel:[.79,.78,9.9,.18,2.32],
+       load:[.94,1.15,9.66,.14,2.35],out:[1.56,.48,5.94,.41,1.11],
+       tea:[.82,1.56,4.2,.15,.58],payoff:[.93,1.04,7.36,-.22,1.13]
+     }[insert]
+     if(lensShot){
+       const [x,y,r,yaw,travel]=lensShot,arc=yaw+.24*pan,range=r-travel*ease
+       camera.position.set(x+range*sin(arc),y+.48+.26*ease,-1.9+range*cos(arc))
+       camera.lookAt(x,y,-1.9)
+     }
    }else{
      const ty=s.camera==='Portrait'?1.23:1.29
      camera.position.set(d*sin(theta),s.camera==='Rise'?.72+1.4*ease:ty+.16+.07*sin(q*pi),d*cos(theta))
      camera.lookAt(0,ty,0)
    }
    shadow.position.x=['Windmill','Snowmill'].includes(s.world)?.57:0
-   if(marine&&mode==='Cinematic'&&index===4){
+   if(marine&&mode==='Cinematic'&&index===4&&insert!=='heel'){
      lens??=macroLens(width,h)
      lens(renderer,scene,camera,camera.position.distanceTo(new T.Vector3(1.35,.42,-1.9))-.56+.72*Math.min(1,q*2))
    }else renderer.render(scene,camera)
@@ -521,10 +547,10 @@ export function make(canvas,initialWidth){
    ctx.save();ctx.scale(width/1080,width/1080)
    if(!marine&&s.mechanismOverlay===true&&s.mechanism)drawMechanism(ctx,s.mechanism,q,u) // 2D overlay OFF by default (below quality floor); explicit debug opt-in only
    const estimatedFaceBottom=(1-pos.y)*960-190*(1920/(2*d*Math.tan(21*pi/180)*220))
-   if(marine&&index===2&&!track.cta){
+   if(marine&&index===2&&!track.cta&&(!insert||insert==='valve')){
      turnValve(ctx,camera,dock.userData.controls,u,q,actor=>drawChar(ctx,{...costume('Sailor'),...actor}))
    }
-   if(marine&&(dock.visible||index===0||index===3)){
+   if(marine&&insert!=='steady'&&(dock.visible||index===0||index===3)){
      const onDeck=!track.cta
      const feet=(onDeck?dock.userData.controls.boot:dock.position).clone().project(camera)
      const axis=dock.userData.controls.axis.clone().project(camera)
@@ -559,9 +585,18 @@ export function make(canvas,initialWidth){
          actor.armL=.33+.15*sin(4*u)
        }
      }
+     const captain=insert==='slide'&&u>=(track.words[3]?.[1]??1)
+     if(captain)Object.assign(actor,{eyes:'dot',mouth:ph?'open':'smirk',armR:1.37+.1*sin(6*u),armL:.25,lean:.03,headRot:.05,brow:.14})
+     if(insert==='captain')Object.assign(actor,{eyes:'ring',armR:2.42+.23*sin(6*u),bendR:48,armL:.45+.43*sin(q*pi),bendL:42,lean:-.14+.12*sin(4*u),headRot:-.15,mouth:word?(ph==='u'?'o':'open'):'teeth'})
+     if(insert==='tea'||insert==='payoff'){
+       const sip=insert==='tea'?sin(pi*q)**2:0
+       Object.assign(actor,{propR:'mug',handFront:true,armR:1.58+.52*sip+.08*sin(u*5),bendR:38,
+         armL:.34+(insert==='payoff'?1.65*sin(pi*q):0),headRot:.15+.17*sip,look:1.1,
+         eyes:sip>.83?'arc':'dot',mouth:sip>.83?'o':'grin',lean:.07*sin(3*u)})
+     }
      ctx.save();ctx.translate(footX,footY);if(onDeck)ctx.rotate(Math.atan2(ay,ax))
      ctx.scale(scale,scale);ctx.translate(-128,-432)
-     drawChar(ctx,{...costume('Sailor'),...actor})
+     drawChar(ctx,{...costume(captain?'Keeper':'Sailor'),...actor})
      ctx.restore()
    }
    if(!marine&&s.actor!=='None'){

@@ -83,18 +83,25 @@ def _synth(project, report, qwen=None):
     a=np.concatenate(parts)
     a=.13*a/max(.001,np.sqrt(np.mean(a*a)))
     if project['music']:
-        background=np.zeros(len(a))
-        offset=0
-        for j,part in enumerate(parts):
-            for k,start in enumerate(range(offset,offset+len(part)-3600,16800)):
-                u=np.arange(min(R*2,len(a)-start))/R
-                midi=[[50,57,62,66],[47,54,59,62],[43,50,59,62],[45,52,57,64]][j%4][k%4]
-                phase=2*np.pi*440*2**((midi-69)/12)*u
-                background[start:start+len(u)]+=(np.sin(phase)+.24*np.sin(phase*2.01))*np.exp(-2.7*u)*(1-np.exp(-100*u))
-            offset+=len(part)
+        background=score_bed(parts)
         env=np.sqrt(np.mean(a.reshape(-1,800)**2,axis=1))
         duck=np.interp(np.arange(len(a)),np.arange(len(env))*800,np.clip(1-env*4,.36,1))
         a+=.058*background*duck
     a[-7200:]*=np.linspace(1,0,7200)
     return a,timeline
 
+
+
+def score_bed(parts):
+    import numpy as np
+    R=24000
+    background=np.zeros(sum(map(len, parts)))
+    offset=0
+    for j,part in enumerate(parts):
+        for k,start in enumerate(range(offset,offset+len(part)-3600,16800)):
+            u=np.arange(min(R*2,len(background)-start))/R
+            midi=[[50,57,62,66],[47,54,59,62],[43,50,59,62],[45,52,57,64]][j%4][k%4]
+            phase=2*np.pi*440*2**((midi-69)/12)*u
+            background[start:start+len(u)]+=(np.sin(phase)+.24*np.sin(phase*2.01))*np.exp(-2.7*u)*(1-np.exp(-100*u))
+        offset+=len(part)
+    return background

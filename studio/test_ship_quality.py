@@ -60,6 +60,20 @@ def test_human_hold():
  try: check(100,True)
  except ValueError: return
  raise AssertionError('Overlay passed')
+
+def test_full_ship_timing():
+ from ship_reel import SHOTS
+ from sound import score_bed
+ import numpy as np
+ assert {shot[0] for shot in SHOTS}==set(range(6))
+ assert all(60<=shot[2]<=75 for shot in SHOTS)
+ assert 35*30<=sum(shot[2] for shot in SHOTS)+60<=40*30
+ assert SHOTS[0][-1].startswith("We are sinking!")
+ assert SHOTS[-1][-1]=="Sink a little. Sail a lot."
+ parts=[np.zeros(24000),np.zeros(16000)]
+ bed=score_bed(parts)
+ assert len(bed)==40000 and np.isfinite(bed).all() and np.max(abs(bed))>0
+
 if __name__=='__main__':
  for n,f in sorted(globals().items()):
   if n.startswith('test_'): f(); print('ok',n)
