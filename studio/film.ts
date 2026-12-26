@@ -11,7 +11,7 @@ const worlds={...palettes,
  Coast:['#247ac3','#ffdab0','#fff1b7','#ead39b','#177d9f'],
  City:['#222558','#bd5881','#ffab79','#5e507f','#2d3157']
 }
-function world(name,mode){
+function world(name,mode,mechanism3d){
  const low=mode==='Draft'||mode==='Performance',cinema=mode==='Cinematic'
  const scene=new T.Scene(), [sky,haze,sun,ground,dark]=worlds[name]
  let seed=5
@@ -105,11 +105,95 @@ function world(name,mode){
  const shadow=shape(new T.CircleGeometry(.59,32),'#181630',0,.003,0,false)
  shadow.material.transparent=true;shadow.material.opacity=.32;shadow.rotation.x=-pi/2;shadow.scale.y=.45
  const animate=decorate({scene,name,shape,box,rock,rand,low,cinema,dark,ground})
+ if(mechanism3d==='ship-tank-cutaway'){
+  // REAL 3D mechanism (not a 2D overlay): hull cutaway built from Three.js
+  // geometry inside the scene, so camera parallax/depth/lighting apply.
+  // One driver (fill 0..1) moves water, settle, roll, valves, bubbles --
+  // parts are never independently keyframed. Original geometry/materials.
+  const ship=new T.Group();ship.position.set(0,.55,-1.9);scene.add(ship)
+  const mat=(c,r=.75,m=.15,extra={})=>new T.MeshStandardMaterial({color:c,roughness:r,metalness:m,flatShading:true,...extra})
+  const mesh=(geo,material,x,y,z,parent=ship)=>{const o=new T.Mesh(geo,material);o.position.set(x,y,z);o.castShadow=o.receiveShadow=true;parent.add(o);return o}
+  const hull=mat('#334155',.55,.45),hullIn=mat('#1e293b',.8,.2),deck=mat('#8a5a33',.9,0),
+        steel=mat('#94a3b8',.35,.8),brass=mat('#c9973f',.35,.85),
+        glass=mat('#bfe9ff',.1,.1,{transparent:true,opacity:.28}),
+        waterM=mat('#1d7fb8',.25,.05,{transparent:true,opacity:.88}),
+        foam=mat('#e8f6ff',.6,0)
+  // hull: back panel, bottom, angled bow/stern, deck -- front left OPEN (cutaway)
+  mesh(new T.BoxGeometry(4.4,1.5,.14),hullIn,0,.1,-.62)
+  mesh(new T.BoxGeometry(4.4,.22,1.35),hull,0,-.62,0)
+  mesh(new T.BoxGeometry(4.6,.18,1.45),deck,0,.92,0)
+  for(const side of[-1,1]){
+    const end=mesh(new T.BoxGeometry(.9,1.55,1.35),hull,side*2.35,.12,0);end.rotation.z=-side*.42
+    mesh(new T.BoxGeometry(.14,1.5,1.35),hull,side*2.12,.1,0) // side walls (depth)
+  }
+  mesh(new T.BoxGeometry(4.4,.12,.12),brass,0,.78,.68) // front rim rail, in-world
+  mesh(new T.BoxGeometry(4.4,.12,.12),hull,0,-.48,.68)
+  // cabin, mast, container (matte, no emissive/glow planes)
+  mesh(new T.BoxGeometry(1.05,.85,.95),mat('#f2e8d5',.85,0),-.9,1.42,-.1)
+  mesh(new T.BoxGeometry(1.15,.12,1.05),mat('#bd3737',.7,.1),-.9,1.9,-.1)
+  mesh(new T.CylinderGeometry(.045,.045,1.7,10),deck,.55,1.8,-.2)
+  mesh(new T.BoxGeometry(1.25,.72,.95),mat('#2e7d5b',.65,.3),1.35,1.37,-.05)
+  for(let i=0;i<5;i++)mesh(new T.BoxGeometry(.07,.66,.03),mat('#256a4c',.65,.3),.88+i*.24,1.37,.44)
+  // two ballast tanks: glass front, steel frame, water VOLUME inside
+  const tanks=[],valves=[],bubbles=[]
+  for(const x of[-1.05,1.05]){
+    mesh(new T.BoxGeometry(1.7,1.15,.1),hullIn,x,.08,-.5)
+    for(const side of[-1,1])mesh(new T.BoxGeometry(.1,1.15,1.05),steel,x+side*.82,.08,0)
+    mesh(new T.BoxGeometry(1.74,.1,1.1),steel,x,.68,0)
+    mesh(new T.BoxGeometry(1.74,.1,1.1),steel,x,-.52,0)
+    mesh(new T.BoxGeometry(1.62,1.08,.05),glass,x,.08,.54)
+    const water=mesh(new T.BoxGeometry(1.52,1,.92),waterM,x,-.45,0)
+    const surface=mesh(new T.BoxGeometry(1.52,.05,.92),foam,x,-.45,0)
+    tanks.push({water,surface})
+    // intake pipe down to the sea + valve wheel (torus + spokes) on the front
+    const pipe=mesh(new T.CylinderGeometry(.09,.09,1.1,12),steel,x,-1.05,.25)
+    const valve=new T.Group();valve.position.set(x,.95,.62);ship.add(valve)
+    mesh(new T.TorusGeometry(.21,.045,10,24),brass,0,0,0,valve)
+    for(let k=0;k<3;k++){const spoke=mesh(new T.CylinderGeometry(.032,.032,.4,8),brass,0,0,0,valve);spoke.rotation.z=k*pi/3}
+    valves.push(valve)
+    for(let i=0;i<14;i++){
+      const b=mesh(new T.SphereGeometry(.035+(i%3)*.014,10,8),foam,x-.65+(i*37%130)/100,-.4,(i%5-2)*.16)
+      bubbles.push({b,x:b.position.x,seed:i*.37})
+    }
+  }
+  // propeller at the stern, in the water plane, spins on x
+  const prop=new T.Group();prop.position.set(-2.85,-.55,0);ship.add(prop)
+  for(let k=0;k<3;k++){const blade=mesh(new T.BoxGeometry(.05,.62,.2),brass,0,.3,0,prop);const holder=new T.Group();holder.rotation.x=k*2*pi/3;prop.add(holder);holder.add(blade);blade.position.set(0,.3,0)}
+  mesh(new T.SphereGeometry(.13,14,10),steel,0,0,0,prop)
+  // sea surface the hull settles into (3D plane + foam strips)
+  mesh(new T.BoxGeometry(9,.1,4.5),mat('#14506e',.35,.05),0,-1.18,.4,scene).position.z=-1.5
+  const baseAnimate=animate
+  const shipAnimate=(u,q=0,index=0)=>{
+    baseAnimate(u)
+    // scene-phase driver: 0 tilt/empty 1 high 2 fill 3 full/steady 4 half slosh 5 drain
+    const fill=index<=1?0:index===2?q:index===3?1:index===4?.5:index===5?1-.55*q:1
+    const slosh=index===4?sin(u*5.2)*.16:0
+    ship.position.y=.55-.34*fill+.05*sin(u*1.7)
+    ship.rotation.z=(index===0?.16*(1-q*.5):index===3?sin(u*2.4)*.045*(1-fill*.6):sin(u*1.9)*.05*(1-fill*.7))+slosh*.35
+    ship.rotation.x=slosh*.5
+    for(const{water,surface}of tanks){
+      const h=Math.max(.02,fill*1.02)
+      water.scale.y=h;water.position.y=-.47+h/2
+      surface.position.y=-.47+h;surface.rotation.z=slosh
+      water.visible=surface.visible=fill>.01
+    }
+    valves.forEach((v,i)=>v.rotation.z=u*(index===2||index===5?2.4:.25)*(i?-1:1))
+    prop.rotation.x=u*(index<=1?7:2.2)
+    for(const{b,x,seed}of bubbles){
+      const rise=fill>.05?((u*.35+seed)%Math.max(.1,fill)) : 0
+      b.position.y=-.42+rise;b.position.x=x+.04*sin(u*3+seed*9);b.visible=fill>.05
+    }
+  }
+  return {scene,shadow,animate:shipAnimate}
+ }
  return {scene,shadow,animate}
 }
 
-// Mechanism scene builders (original): readable without signs, no glow planes.
-// Drawn in 1080x1920 space after 3D pass; q = scene progress 0..1.
+// LEGACY 2D mechanism overlay (original): BELOW the quality floor -- the
+// Windows test showed it reads cheap/flat vs the lighthouse benchmark.
+// Disabled by default; only drawn when a scene explicitly sets
+// mechanismOverlay:true (debug). Production mechanism = real 3D geometry
+// in world() above (mechanism3d). Kept so old projects still open.
 export function mechanismState(id,q){
  const clamp=v=>Math.max(0,Math.min(1,v))
  if(id==='ship-tank-cutaway')return {water:clamp(q*1.15),settle:clamp(q)*36,bubbles:Math.round(clamp(q)*18)}
@@ -178,17 +262,17 @@ export function make(canvas,initialWidth){
    let index=0,u=time
    while(index<timeline.length-1 && u>=timeline[index].duration-1e-6){u-=timeline[index++].duration}
    const s=p.scenes[index],track=timeline[index],q=Math.min(1,u/track.duration)
-   const key=s.world+mode
+   const key=s.world+mode+(s.mechanism3d||'')
    if(!registry.has(key)){
      if(registry.size>=2){
        const [old,{scene}]=registry.entries().next().value
        scene.traverse(o=>{o.geometry?.dispose();o.material?.dispose();o.shadow?.dispose()})
        scene.background.dispose();registry.delete(old)
      }
-     registry.set(key,world(s.world,mode))
+     registry.set(key,world(s.world,mode,s.mechanism3d))
    }
    const {scene,shadow,animate}=registry.get(key)
-   animate(u)
+   animate(u,q,index)
    const jump=altitude(s.action,q)
    shadow.material.opacity=.32-.42*jump
    shadow.scale.set(1-jump*.45,.45-jump*.22,1)
@@ -207,7 +291,7 @@ export function make(canvas,initialWidth){
    const px=mill?.57:0
    const pos=new T.Vector3(px,jump,0).project(camera)
    ctx.save();ctx.scale(width/1080,width/1080)
-   if(s.mechanism)drawMechanism(ctx,s.mechanism,q,u)
+   if(s.mechanismOverlay===true&&s.mechanism)drawMechanism(ctx,s.mechanism,q,u) // 2D overlay OFF by default (below quality floor); explicit debug opt-in only
    const estimatedFaceBottom=(1-pos.y)*960-190*(1920/(2*d*Math.tan(21*pi/180)*220))
    if(s.actor!=='None'){
      ctx.save();ctx.translate((1+pos.x)*540,(1-pos.y)*960)

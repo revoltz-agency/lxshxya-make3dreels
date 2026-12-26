@@ -7,11 +7,12 @@ def test_builders_in_renderer():
     f=read('studio/film.ts')
     for k in ['drawMechanism','ship-tank-cutaway','town-coffin','mechanismState','waterline','soil']:
         assert k in f,k
-    assert 's.mechanism' in f and 'emissive' not in f.lower().split('drawmechanism')[1][:200]
+    # 2D overlay OFF by default; real 3D mechanism in scene instead
+    assert 's.mechanismOverlay===true' in f and "mechanism3d==='ship-tank-cutaway'" in f
 def test_qa_export_and_queue_wired():
     assert 'check_export' in read('studio/studio.py') and '/queue' in read('studio/studio.py')
     assert 'queueStatus' in read('studio/web/index.html') and 'pollQueue' in read('studio/web/app.js')
-    assert "mechanism:t.id" in read('studio/web/app.js')
+    assert "mechanism3d:t.id" in read('studio/web/app.js') and "mechanismOverlay:false" in read('studio/web/app.js')
     assert 'kokoro' in read('studio/web/app.js')  # default intact
 def test_qa_export_on_synthetic_video():
     from qa_gate import check_export

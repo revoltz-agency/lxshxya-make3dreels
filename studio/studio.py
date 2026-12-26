@@ -74,9 +74,16 @@ def encode(job,project,timeline,audio,report,plan):
     require(stats['frames']==frames,'Incomplete video')
     report('QA gate: glow, foreground, static, captions',99)
     spec=None
-    if any(sc.get('mechanism') for sc in project['scenes']):
-        spec=dict(scenes=[dict(character_scale=.5,mechanism=sc.get('mechanism'),mechanism_visible=True,duration=2,motion=True) for sc in project['scenes']],
-                  captions=dict(font_px=81,position='lower-third-fixed'),ending=dict(keyword='REEL',hold_s=2))
+    if any(sc.get('mechanism3d') or sc.get('mechanism') for sc in project['scenes']):
+        spec=dict(mechanismOverlay=any(sc.get('mechanismOverlay') for sc in project['scenes']),
+                  voiceEngine=project.get('voiceEngine','kokoro'),
+                  scenes=[dict(character_scale=.5,mechanism3d=sc.get('mechanism3d'),mechanism=sc.get('mechanism'),
+                               mechanism_visible=True,render_mode='real-3d' if sc.get('mechanism3d') else None,
+                               mechanismOverlay=bool(sc.get('mechanismOverlay')),
+                               layers=['fg','mg','bg'],camera=sc.get('camera','Push in'),
+                               duration=2,motion=True) for sc in project['scenes']],
+                  captions=dict(font_px=81,position='lower-third-fixed'),
+                  ending=dict(keyword='REEL',hold_s=2,characters_pointing=True))
     try: qa=check_export(temp,OUT,spec)
     except Exception as e: qa=dict(passed=False,issues=['QA gate error: '+str(e)[:200]])
     save(OUT/(job+'-production.json'),dict(**plan,quality=stats,qa=qa))

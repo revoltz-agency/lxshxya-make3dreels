@@ -33,7 +33,8 @@ def check_spec(spec):
     issues=[]
     for i,sc in enumerate(spec.get('scenes',[])):
         if sc.get('character_scale',1)<0.35: issues.append(f"scene {i}: character too small")
-        if sc.get('mechanism') and not sc.get('mechanism_visible'): issues.append(f"scene {i}: mechanism not readable without signs")
+        if sc.get('mechanismOverlay'): issues.append(f"scene {i}: 2D mechanism overlay on (below quality floor; real 3D only)")
+        if (sc.get('mechanism') or sc.get('mechanism3d')) and not sc.get('mechanism_visible'): issues.append(f"scene {i}: mechanism not readable without signs")
         if sc.get('sign_only'): issues.append(f"scene {i}: sign explains instead of visual")
         if sc.get('clipping'): issues.append(f"scene {i}: clipping flagged")
         if sc.get('duration',0)>2 and not sc.get('motion'): issues.append(f"scene {i}: static >2s")
@@ -49,11 +50,16 @@ def contact_sheet(video,out):
     return Path(out)
 
 def run(video=None,spec=None,frames=()):
-    issues=[]
+    issues=[]; quality=None
     if spec: issues+=check_spec(spec)
     if frames:
         f,_=check_frames(list(frames)); issues+=f
-    return dict(passed=not issues,issues=issues)
+    if spec:
+        from quality_bar import score as quality_score
+        quality=quality_score(spec,frame_issues=issues)
+        if quality['score']<quality['pass_score']:
+            issues.append(f"quality score {quality['score']} < {quality['pass_score']} (do not post)")
+    return dict(passed=not issues,issues=issues,quality=quality)
 if __name__=='__main__':
     import sys; print(json.dumps(run(spec=json.loads(Path(sys.argv[1]).read_text())),indent=2))
 

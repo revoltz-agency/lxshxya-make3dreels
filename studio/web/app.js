@@ -199,8 +199,8 @@ $('paste').onclick=()=>{
 $('loadMechanism').onclick=async()=>{
  try{const t=await get('/templates/mechanism/'+$('mechanism').value+'.json')
   const base=p.scenes[idx]
-  project({...p,direction:null,title:t.title,voiceEngine:'kokoro',captions:true,scenes:t.scenes.map((s,i)=>({...base,text:s.text,mechanism:t.id,camera:choices.camera[i%choices.camera.length]}))})
-  $('status').textContent='Mechanism template loaded · Kokoro default · check QA gate before render'
+  project({...p,direction:null,title:t.title,voiceEngine:'kokoro',captions:true,scenes:t.scenes.map((s,i)=>({...base,text:s.text,mechanism3d:t.id,mechanismOverlay:false,camera:choices.camera[i%choices.camera.length]}))})
+  $('status').textContent='Mechanism template loaded (real 3D, overlay off) · Kokoro default · quality score 70+ before posting'
  }catch{$('status').textContent='Template load failed · restart Studio and retry'}}
 $('loadStarter').onclick=async()=>{
  try{project(await get('/templates/starter/free-starter-scene.json'));$('status').textContent='Free starter scene loaded · Kokoro default'}

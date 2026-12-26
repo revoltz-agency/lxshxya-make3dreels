@@ -22,7 +22,8 @@
     "flat-glow-plane",
     "sign-only-explanation",
     "empty-foreground",
-    "clipping"
+    "clipping",
+    "2d-mechanism-overlay"
   ],
   "id": "ship-tank-cutaway",
   "title": "Ship ballast tank cutaway (fixed spec)",
@@ -51,7 +52,10 @@
       "safe_frame": {
         "signs_inside": true,
         "subject_margin_px": 80
-      }
+      },
+      "mechanism3d": "ship-tank-cutaway",
+      "render_mode": "real-3d",
+      "mechanismOverlay": false
     },
     {
       "text": "Empty, it floats too high.",
@@ -72,7 +76,10 @@
       "safe_frame": {
         "signs_inside": true,
         "subject_margin_px": 80
-      }
+      },
+      "mechanism3d": "ship-tank-cutaway",
+      "render_mode": "real-3d",
+      "mechanismOverlay": false
     },
     {
       "text": "So seawater floods the bottom tanks.",
@@ -93,7 +100,10 @@
       "safe_frame": {
         "signs_inside": true,
         "subject_margin_px": 80
-      }
+      },
+      "mechanism3d": "ship-tank-cutaway",
+      "render_mode": "real-3d",
+      "mechanismOverlay": false
     },
     {
       "text": "Weight low. Ship steady.",
@@ -114,7 +124,10 @@
       "safe_frame": {
         "signs_inside": true,
         "subject_margin_px": 80
-      }
+      },
+      "mechanism3d": "ship-tank-cutaway",
+      "render_mode": "real-3d",
+      "mechanismOverlay": false
     },
     {
       "text": "Half-full tanks slosh. Never half.",
@@ -135,7 +148,10 @@
       "safe_frame": {
         "signs_inside": true,
         "subject_margin_px": 80
-      }
+      },
+      "mechanism3d": "ship-tank-cutaway",
+      "render_mode": "real-3d",
+      "mechanismOverlay": false
     },
     {
       "text": "Cargo on, water out. Perfect level.",
@@ -156,7 +172,36 @@
       "safe_frame": {
         "signs_inside": true,
         "subject_margin_px": 80
-      }
+      },
+      "mechanism3d": "ship-tank-cutaway",
+      "render_mode": "real-3d",
+      "mechanismOverlay": false
     }
-  ]
+  ],
+  "render_mode": "real-3d",
+  "mechanismOverlay": false,
+  "mechanism3d": {
+    "id": "ship-tank-cutaway",
+    "builder": "studio/film.ts world() ship group (Three.js geometry in-scene)",
+    "not_overlay": true,
+    "driver": "one fill parameter 0..1 per scene phase: 0 tilt/empty, 1 high/propeller, 2 fill, 3 full/steady, 4 half slosh, 5 drain",
+    "geometry": [
+      "hull back/bottom/angled bow-stern/deck, front open cutaway",
+      "two tanks: steel frame, glass front, water volume + foam surface rising",
+      "intake pipes to sea, brass valve wheels rotating with fill",
+      "bubbles rising inside tanks",
+      "cabin/mast/container matte materials",
+      "stern propeller spinning, faster when empty/high",
+      "3D sea plane hull settles into"
+    ],
+    "materials": "MeshStandard roughness/metalness differentiated: hull steel, brass valves/propeller, wood deck, glass tank fronts, translucent water; no emissive/glow planes",
+    "camera": "existing diorama cameras; ship at z=-1.9 behind actor for parallax, subject fills frame",
+    "readable_without_signs": true
+  },
+  "quality_gate": {
+    "pass_score": 70,
+    "scorecard": "studio/quality_bar.py",
+    "human_1fps_review_required": true,
+    "benchmark": "lighthouse atlantic diorama depth/acting; hook <3s, shot change ~2-2.5s, 3 depth layers, loop/CTA ending"
+  }
 }

@@ -16,5 +16,11 @@ def validate(spec):
             issues.append(f"scene {i}: emissive material forbidden")
         if not sc.get("safe_frame",{}).get("signs_inside"): issues.append(f"scene {i}: signs must stay in safe frame")
     if spec.get("voiceEngine","kokoro") not in ("kokoro","qwen"): issues.append("voiceEngine must be kokoro or qwen")
+    if spec.get("mechanismOverlay"): issues.append("2D mechanism overlay forbidden by default")
+    if spec.get("id")=="ship-tank-cutaway":
+        if spec.get("render_mode")!="real-3d": issues.append("ship tank must render as real 3D, not overlay")
+        from quality_bar import score
+        q=score(spec)
+        if not q["passed"]: issues.append(f"quality score {q['score']} < {q['pass_score']} or hard fails {q['hard_fails']}")
     return issues
 def validate_all(): return {n:validate(load(n)) for n in NAMES}
