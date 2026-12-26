@@ -13,6 +13,13 @@ def test_ship_staging_camera_acting():
 def test_slosh_cargo_depth_lighting():
  f=read('studio/film.ts')
  for k in ["sin(u*6.4)*.34","cargo.position.y","cable.scale.y","jets","rim=new T.DirectionalLight","fill=new T.PointLight","sea(u,storm,ship)","level ticks"]: assert k in f,k
+def test_ripple_surface_and_cargo():
+ f=read('studio/film.ts')
+ assert 'amplitude*crest' in f and 'tint.setXYZ' in f
+ assert 'surface=mesh(new T.BoxGeometry' not in f
+ assert 'cargoPush' in f and 'CAP.x=540' in f
+ assert 'Entire video one prompt' in f and 'Rs999' in f
+
 def test_kokoro_and_overlay_off():
  from voice_config import resolve_engine
  import sys; sys.path.insert(0,os.path.join(ROOT,'studio'))
@@ -23,7 +30,10 @@ def test_human_hold():
  from mechanism_templates import load
  spec=load('ship-tank-cutaway')
  assert all(2<=sc['duration']<=2.5 for sc in spec['scenes'])
- assert spec['ending']['lines']==['COMMENT','REEL']
+ assert spec['ending']['lines'][:2]==['COMMENT','REEL']
+ assert spec['ending']['lines'][2]=='Entire video one prompt'
+ assert spec['ending']['lines'][3].split('  ')[::2]==['Rs999','Windows','Kokoro']
+ assert spec['captions']['x']==540 and spec['captions']['font_px']>=130
  scenes=[dict(sc,mechanism3d=spec['id']) for sc in spec['scenes']]
  def check(score,approved):
   return ship_review(dict(scenes=scenes,direction=dict(humanScore=score,lakshyaApproved=approved)))

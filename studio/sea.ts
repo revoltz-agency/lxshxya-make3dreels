@@ -54,15 +54,20 @@ export function createSea(scene,low){
 export function weatheredSteel(rand){
  const c=document.createElement('canvas');c.width=c.height=512
  const g=c.getContext('2d')
- g.fillStyle='#6a8597';g.fillRect(0,0,512,512)
+ g.fillStyle='#496373';g.fillRect(0,0,512,512)
  for(let i=0;i<4;i++){
   const y=i*128
   g.fillStyle='#344658';g.fillRect(0,y,512,4)
   for(let x=14;x<512;x+=38){
-   const drip=rand()**3*93
+   const drip=rand()**2*113
    const rust=g.createLinearGradient(x,y,x,y+drip+12)
-   rust.addColorStop(0,'#bb4611');rust.addColorStop(1,'#9a482000')
-   g.fillStyle=rust;g.fillRect(x-6,y,13,drip+12)
+   rust.addColorStop(0,'#b64e22');rust.addColorStop(.36,'#9c421acc');rust.addColorStop(1,'#9a482000')
+   g.fillStyle=rust;g.fillRect(x-7,y,15,drip+12)
+   for(let k=0;k<36;k++){
+    const v=rand()
+    g.fillStyle=k%3?'#c3612990':'#5a2d1d99'
+    g.fillRect(x+(rand()-.5)*(35-25*v),y+drip*v,rand()*5,rand()*14)
+   }
    g.fillStyle='#303440';g.beginPath();g.arc(x,y+13,6,0,Math.PI*2);g.fill()
    g.fillStyle='#bcc2ba';g.beginPath();g.arc(x,y+11,4,0,Math.PI*2);g.fill()
   }
@@ -71,8 +76,8 @@ export function weatheredSteel(rand){
   g.fillStyle=rand()>.5?'#eac69230':'#1a181c24'
   g.fillRect(rand()*512,rand()*512,rand()*6,2)
  }
- const map=new T.CanvasTexture(c);map.colorSpace=T.SRGBColorSpace
- return new T.MeshStandardMaterial({map,bumpMap:map,bumpScale:.018,metalness:.37,roughness:.65})
+ const map=new T.CanvasTexture(c);map.colorSpace=T.SRGBColorSpace;map.anisotropy=4
+ return new T.MeshStandardMaterial({map,bumpMap:map,bumpScale:.046,metalness:.28,roughness:.65})
 }
 
 // Macro insert only. Pull the focal plane from the valve to the water inside.

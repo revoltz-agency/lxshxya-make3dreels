@@ -140,7 +140,13 @@ function world(name,mode,mechanism3d){
   mesh(new T.BoxGeometry(1.05,.85,.95),mat('#f2e8d5',.85,0),-.9,1.42,-.1)
   mesh(new T.BoxGeometry(1.15,.12,1.05),mat('#bd3737',.7,.1),-.9,1.9,-.1)
   mesh(new T.CylinderGeometry(.045,.045,1.7,10),deck,.55,1.8,-.2)
-  for(let j=0;j<3;j++)mesh(new T.BoxGeometry(.23,.28,.06),mat('#153149'),-1.21+j*.31,1.55,.39)
+  for(let j=0;j<3;j++){
+    const x=-1.21+j*.31
+    mesh(new T.BoxGeometry(.265,.31,.06),steel,x,1.55,.39)
+    mesh(new T.BoxGeometry(.213,.25,.04),mat('#0c3948',.26,.28),x,1.55,.43)
+    mesh(new T.BoxGeometry(.18,.024,.015),mat('#87ced5'),x,1.63,.455)
+  }
+  for(let j=0;j<2;j++)mesh(new T.BoxGeometry(.05,.25,.27),mat('#153149'),-1.43,1.55,-.28+j*.38)
   for(let j=0;j<9;j++)mesh(new T.BoxGeometry(.038,.34,.038),steel,-2+j*.5,1.17,-.64)
   mesh(new T.BoxGeometry(4.1,.04,.04),steel,0,1.33,-.64)
   // cargo crane: tower/jib/trolley/cable, container lowers in drain phase
@@ -158,12 +164,14 @@ function world(name,mode,mechanism3d){
   }
   mesh(new T.BoxGeometry(.075,2.9,.12),brass,-.36,1.45,0,crane)
   // depth layers: foreground buoy/waves (occluders), background island+distant ship
-  sunMesh.position.set(1.78,3.71,-10);sunMesh.scale.setScalar(.43)
+  sunMesh.position.set(1.09,3.95,-10);sunMesh.scale.setScalar(.43)
   const cloud=mat('#ffebd7',1,0),cloudBank=new T.Group()
   scene.add(cloudBank)
-  for(let i=0;i<56;i++){
-    const puff=mesh(new T.SphereGeometry(1,18,12),cloud,(i%8-4)*2+rand()*1.8,1.65+rand()*1.3,-10-rand()*3,cloudBank)
-    puff.scale.set(.6+rand(),.22+rand()*.74,.86);puff.castShadow=false
+  for(let i=0;i<39;i++){
+    const puff=mesh(new T.SphereGeometry(1,18,12),cloud,(i%8-4)*2+rand()*1.8,1.72+rand()*.9,-10-rand()*3,cloudBank)
+    const tuft=mesh(new T.SphereGeometry(1,16,10),cloud,.22,.47,0,puff)
+    tuft.scale.set(.54,.88,.81);tuft.castShadow=false
+    puff.scale.set(.4+rand()*.62,.15+rand()*.38,.55);puff.castShadow=false
   }
   const skyCanvas=document.createElement('canvas');skyCanvas.width=2;skyCanvas.height=256
   const skyCtx=skyCanvas.getContext('2d'),bank=skyCtx.createLinearGradient(0,0,0,256)
@@ -196,6 +204,7 @@ function world(name,mode,mechanism3d){
   for(let i=0;i<12;i++)mesh(new T.SphereGeometry(.035,8,6),brass,-2.05+i*.37,-.48,.7)
   // two ballast tanks: glass front, steel frame, water VOLUME inside
   const tanks=[],valves=[],bubbles=[]
+  const ripple=new T.MeshBasicMaterial({vertexColors:true,transparent:true,opacity:.78,depthWrite:false,side:T.DoubleSide})
   for(const x of[-1.05,1.05]){
     mesh(new T.BoxGeometry(1.7,1.15,.1),hullIn,x,.08,-.5)
     for(const side of[-1,1])mesh(new T.BoxGeometry(.1,1.15,1.05),steel,x+side*.82,.08,0)
@@ -203,8 +212,13 @@ function world(name,mode,mechanism3d){
     mesh(new T.BoxGeometry(1.74,.1,1.1),hull,x,-.52,0)
     mesh(new T.BoxGeometry(1.62,1.08,.05),glass,x,.08,.54).castShadow=false
     for(let i=0;i<5;i++)mesh(new T.BoxGeometry(i%2?.16:.26,.035,.03),foam,x+.68,-.38+i*.23,.58)
-    const water=mesh(new T.BoxGeometry(1.52,1,.92),waterM,x,-.45,0)
-    const surface=mesh(new T.BoxGeometry(1.52,.05,.92),foam,x,-.45,0)
+    // The top and four sides share edge heights. No separate foam plate.
+    const liquid=new T.BoxGeometry(1.52,1,.92,low?14:40,1,low?8:20)
+    const vertices=liquid.attributes.position
+    const tint=new T.BufferAttribute(new Float32Array(vertices.count*3),3)
+    liquid.setAttribute('color',tint)
+    const water=mesh(liquid,[waterM,waterM,ripple,waterM,waterM,waterM],x,-.45,0)
+    water.castShadow=false
     const copper=mat('#dd7035',.37,.57)
     const run=new T.CatmullRomCurve3([[-.6,-.44],[-.6,.29],[-.43,.46],[.1,.46],[.24,.31],[.24,.16]].map(([dx,y])=>new T.Vector3(x+dx,y,-.26)))
     mesh(new T.TubeGeometry(run,28,.059,12,false),copper,0,0,0)
@@ -212,7 +226,7 @@ function world(name,mode,mechanism3d){
     const led=new T.PointLight(0x70edff,1.28,1.7)
     led.position.set(x,.42,.04);ship.add(led)
     mesh(new T.BoxGeometry(.84,.028,.1),mat('#8be2ff',.25,.05,{emissive:0x50cbee}),x,.575,-.15)
-    tanks.push({water,surface,top:Array.from({length:water.geometry.attributes.position.count},(_,k)=>k).filter(k=>water.geometry.attributes.position.getY(k)>0)})
+    tanks.push({water,tint,top:Array.from({length:water.geometry.attributes.position.count},(_,k)=>k).filter(k=>water.geometry.attributes.position.getY(k)>0)})
     // intake pipe down to the sea + valve wheel (torus + spokes) on the front
     const pipe=mesh(new T.CylinderGeometry(.09,.09,1.1,12),steel,x,-1.05,.25)
     const valve=new T.Group();valve.position.set(x-.35,.87,.83);ship.add(valve)
@@ -275,21 +289,24 @@ function world(name,mode,mechanism3d){
     // Reverse angles put the pier in the foreground and leave the cutaway to its right.
     const pierView=[0,3,6].includes(index)
     ship.position.z=pierView?-7.1:-1.9
-    ship.position.x=pierView?.48:.68
+    ship.position.x=pierView?.26:.68
     ship.rotation.z=(index===0?.29*cos(u*3.3):index===3?sin(u*2.4)*.045*(1-fill*.6):sin(u*1.9)*.05*(1-fill*.7))-.105*sin(u*6.4+.75)*(index===4?1:0)
     ship.rotation.x=slosh*.12
-    for(const{water,surface,top}of tanks){
+    for(const{water,tint,top}of tanks){
       const h=Math.max(.02,fill*1.02)
       water.scale.y=h;water.position.y=-.47+h/2
-      // Opposite edge heights conserve volume. Keep the bottom level and the foam on the liquid.
       const slope=Math.tan(slosh), vertices=water.geometry.attributes.position
+      const amplitude=Math.min(.052,h*.55,(1.07-h)*.7)
       for(const k of top){
-        vertices.setY(k,.5+vertices.getX(k)*slope/h)
+        const x=vertices.getX(k),z=vertices.getZ(k)
+        const crest=.62*sin(10*x+4*z+u*5)+.38*sin(17*z-6*x-u*7)
+        const glitter=Math.pow(Math.max(0,sin(z*30+x*5+u*6+crest*3)),8)
+        vertices.setY(k,.5+(x*slope+amplitude*crest)/h)
+        tint.setXYZ(k,.018+.44*glitter,.55+.19*crest+.22*glitter,.79+.17*crest)
       }
-      vertices.needsUpdate=true
+      vertices.needsUpdate=tint.needsUpdate=true
       water.geometry.computeVertexNormals()
-      surface.position.y=-.47+h;surface.rotation.z=slosh;surface.scale.x=1/cos(slosh)
-      water.visible=surface.visible=fill>.01
+      water.visible=fill>.01
     }
     valves.forEach((v,i)=>v.rotation.z=u*(index===2||index===5?2.4:.25)*(i?-1:1))
     prop.rotation.x=u*(index<=1?7:2.2)
@@ -392,7 +409,14 @@ export function make(canvas,initialWidth){
    if(!registry.has(key)){
      if(registry.size>=2){
        const [old,{scene,dispose}]=registry.entries().next().value
-       dispose?.();scene.traverse(o=>{if(o.isReflector)o.dispose();o.geometry?.dispose();o.material?.dispose();o.shadow?.dispose()})
+       dispose?.()
+       scene.traverse(o=>{
+         if(o.isReflector)o.dispose()
+         o.geometry?.dispose()
+         if(Array.isArray(o.material))new Set(o.material).forEach(m=>m.dispose())
+         else o.material?.dispose()
+         o.shadow?.dispose()
+       })
        scene.background.dispose();registry.delete(old)
      }
      registry.set(key,world(s.world,mode,s.mechanism3d))
@@ -409,14 +433,18 @@ export function make(canvas,initialWidth){
    const theta=pan*(s.camera==='Arc left'?-.58:s.camera==='Arc right'?.58:s.camera==='Drift'?.36:.14)
    // ship shot list: tank macro close-ups (fill/slosh), cargo wide, CTA medium
    const shipShot=marine?[
-     {d:7.3,x:-.105,y:.58},{d:5.8,x:-.08,y:.53},{d:3.55,x:1.35,y:.46},
-     {d:7.8,x:-.22,y:.66},{d:3.45,x:1.35,y:.42},{d:10.95,x:.68,y:.96},
-     {d:7.55,x:-.24,y:.46}
+     {d:7.55,x:.04,y:.52},{d:10.65,x:.48,y:.54},{d:3.55,x:1.35,y:.46},
+     {d:8.1,x:.04,y:.65},{d:3.45,x:1.35,y:.42},{d:11.2,x:.68,y:.94},
+     {d:8.1,x:.04,y:.58}
    ][track.cta?6:index]:null
    if(shipShot){
-     const a=index===1?-.85+.38*ease:pan*([0,3,6].includes(index)?-.035:index%2?.36:-.28),dist=shipShot.d-.27*ease
-     camera.position.set(shipShot.x+dist*sin(a),shipShot.y+(dock.visible?(index===0?2.12:1.62):.65)+.44*ease,-1.9+dist*cos(a))
-     camera.lookAt(shipShot.x,shipShot.y,-1.9)
+     const a=index===1?-.74+.43*ease:pan*([0,3,6].includes(index)?-.035:index%2?.36:-.28),dist=shipShot.d-.27*ease
+     const cargoPhase=index===5?Math.min(1,Math.max(0,(q-.29)*3.6)):0
+     const cargoPush=cargoPhase*cargoPhase*(3-2*cargoPhase)
+     const radius=dist-6.1*cargoPush
+     const target=shipShot.x+.72*cargoPush
+     camera.position.set(target+radius*sin(a),shipShot.y+(dock.visible?(index===0?1.89:1.47):.65)+.44*ease,-1.9+radius*cos(a))
+     camera.lookAt(target,shipShot.y+.12*cargoPush,-1.9)
    }else{
      const ty=s.camera==='Portrait'?1.23:1.29
      camera.position.set(d*sin(theta),s.camera==='Rise'?.72+1.4*ease:ty+.16+.07*sin(q*pi),d*cos(theta))
@@ -439,9 +467,9 @@ export function make(canvas,initialWidth){
    if(marine&&dock.visible){
      const feet=dock.position.clone().project(camera)
      const actor=pose({...s,actor:'Sailor',prop:'none',action:track.cta?'Point':index===0?'Gasp':'Cheer'},u,q,p.talk,ph,word)
-     if(track.cta)Object.assign(actor,{armR:1.02,look:1,headRot:.18})
-     ctx.save();ctx.translate(Math.max(239,(1+feet.x)*540),(1-feet.y)*960-(index===3?70*sin(pi*q)**4:0))
-     const scale=track.cta?2.12:1.86
+     if(track.cta)Object.assign(actor,{armR:1.09+.06*sin(5*u),bendR:0,look:1,headRot:.22,lean:.04})
+     ctx.save();ctx.translate(Math.max(233,(1+feet.x)*540),(1-feet.y)*960-(index===3?70*sin(pi*q)**4:0))
+     const scale=track.cta?1.93:1.72
      ctx.scale(scale,scale);ctx.translate(-128,-432)
      drawChar(ctx,{...costume('Sailor'),...actor})
      ctx.restore()
@@ -473,10 +501,16 @@ export function make(canvas,initialWidth){
    }
    if(track.cta&&marine){
      ctx.textAlign='center';ctx.lineJoin='round';ctx.lineWidth=16;ctx.strokeStyle='#142338'
-     for(const [label,y,size,color] of [['COMMENT',1360,95,'#ffffff'],['REEL',1515,164,'#ffce36']] as const){
+     for(const [label,y,size,color] of [['COMMENT',1160,102,'#ffffff'],['REEL',1325,181,'#ffce36']] as const){
        ctx.font='900 '+size+'px Studio';ctx.fillStyle=color
-       ctx.strokeText(label,755,y,500);ctx.fillText(label,755,y,500)
+       ctx.strokeText(label,747,y,500);ctx.fillText(label,747,y,500)
      }
+     ctx.fillStyle='rgba(6,21,40,.9)'
+     ctx.beginPath();ctx.roundRect(83,1380,914,190,34);ctx.fill()
+     ctx.fillStyle='#ffffff';ctx.font='900 63px Studio'
+     ctx.fillText('Entire video one prompt',540,1458,850)
+     ctx.fillStyle='#ffda69';ctx.font='900 58px Studio'
+     ctx.fillText('Rs999  \u00b7  Windows  \u00b7  Kokoro',540,1534,850)
    }else if(track.cta){
      if(!marine&&s.actor!=='None'&&estimatedFaceBottom>1055)throw Error('CTA may cover the actor. Change the final framing.')
      const tokens=track.cta.split(' ')
@@ -496,7 +530,7 @@ export function make(canvas,initialWidth){
      const label=cue?cue.label:word[0].replace(/[.,;:!?]+$/,'')
      ctx.textAlign='center';ctx.lineJoin='round';ctx.lineWidth=15;ctx.strokeStyle='#161223'
      const CAP=cue?{x:cue.x,y:cue.y,maxWidth:cue.max_width,font:cue.font_px}:{x:510,y:1330,maxWidth:838,font:index===0?108:81}
-     if(marine){CAP.font=index===0?134:108;CAP.y=1370;if(dock.visible){CAP.x=678;CAP.maxWidth=530}}
+     if(marine){CAP.font=index===0?158:134;CAP.y=1490;CAP.x=540;CAP.maxWidth=dock.visible?510:880}
      ctx.font='900 '+CAP.font+'px Studio';ctx.fillStyle='#ffed70'
      ctx.strokeText(label,CAP.x,CAP.y,CAP.maxWidth);ctx.fillText(label,CAP.x,CAP.y,CAP.maxWidth)}
    }
