@@ -189,7 +189,7 @@
     "not_overlay": true,
     "driver": "one fill parameter 0..1 per scene phase: 0 tilt/empty, 1 high/propeller, 2 fill, 3 full/steady, 4 half slosh, 5 drain",
     "geometry": [
-      "hull back/bottom/angled bow-stern/deck, front open cutaway",
+      "lofted flared bow, rounded transom, curved rails and an open ballast bay",
       "two tanks: steel frame, glass front, water volume with a rippling translucent surface",
       "intake pipes to sea, brass valve wheels rotating with fill",
       "bubbles rising inside tanks",
@@ -203,8 +203,8 @@
     "materials": "MeshStandard roughness/metalness differentiated: hull steel, brass valves/propeller, wood deck, glass tank fronts, translucent water; no emissive/glow planes",
     "camera": "shot list: hook medium sailor left-third, tank macro close-up fill/slosh, cargo wide to landing close-up crane, CTA medium pointing; storm wide and reflected sea, macro focus pull",
     "readable_without_signs": true,
-    "acting": "sailor left-third never obscuring; 2D sailor on the pier, Gasp/Cheer/Point, clear mechanism inserts",
-    "slosh": "strong surface tilt + volume-preserving water slope + ship roll from one driver"
+    "acting": "sailor left-third never obscuring; 2D sailor on the pier, shock, gaze and pointing toward the projected tank, clear mechanism inserts",
+    "slosh": "damped standing wave with secondary swell and out-of-phase roll"
   },
   "quality_gate": {
     "pass_score": 80,

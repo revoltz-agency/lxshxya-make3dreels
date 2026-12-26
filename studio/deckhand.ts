@@ -4,7 +4,7 @@ import * as T from '../references/source/node_modules/three/build/three.module.j
 export function pier(scene,mesh,mat){
  const dock=new T.Group()
  scene.add(dock)
- dock.position.set(-.56,.09,1)
+ dock.position.set(-.385,.09,1)
  dock.scale.setScalar(.62)
  const ink=mat('#15192c'),white=mat('#fff6db'),red=mat('#ee5420'),wood=mat('#9c5630')
  function oval(parent,m,x,y,z,w,h=w,d=w){
@@ -24,8 +24,9 @@ export function pier(scene,mesh,mat){
  const shade=mesh(new T.CircleGeometry(.32,28),new T.MeshBasicMaterial({color:0x23192d,transparent:true,opacity:.4}),0,.003,0,dock)
  shade.rotation.x=-Math.PI/2;shade.scale.y=.52
  return index=>{
+  dock.position.x=index===6?-.435:-.385
   dock.visible=[0,3,6].includes(index)
-  ring.position.x=index===6?-.42:.6
+  ring.position.x=index===6?-.51:.68
   return dock
  }
 }

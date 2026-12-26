@@ -13,7 +13,7 @@ export function createSea(scene,low){
    void main(){
     vec3 p=position;
     float wave=.5*sin(p.y*4.+time*2.+sin(p.x*2.))+.3*sin(p.x*6.+p.y*7.-time*3.)+.2*sin(p.y*13.+time*4.);
-    p.z+=wave*(.063+.14*storm);
+    p.z+=wave*(.043+.155*storm);
     water=vec3(p.x,-p.y,wave);
     mirror=textureMatrix*vec4(p,1.);
     gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);
@@ -32,9 +32,11 @@ export function createSea(scene,low){
     float crest=water.z+.105*r;
     vec3 tint=mix(vec3(.005,.075,.16),vec3(.016,.41,.45),.5+.5*crest);
     vec3 col=mix(tint,reflection,.31+.14*water.z)*(1.-.42*storm);
-    float wake=length((p-hull)*vec2(.49,1.74));
-    float froth=smoothstep(.69-.18*storm,.97,crest)+
-      (1.-smoothstep(.0,.32,abs(wake-.96+.08*r)))*smoothstep(-.3,.6,crest);
+    float wake=length((p-hull)*vec2(.45,1.74));
+    float froth=.78*smoothstep(.57-.08*storm,.94,crest)+
+      (1.-smoothstep(.0,.32,abs(wake-.96+.08*r)))*smoothstep(-.6,.48,crest);
+    float lace=sin(16.*p.y+2.7*sin(7.*p.x+time)+time*2.)+.38*r;
+    froth+=.43*smoothstep(.79,1.28,lace)*smoothstep(.14,.72,crest);
     col+=vec3(1.,.74,.38)*smoothstep(.9,1.3,r)*exp(-abs(p.x-.7)*2.)*(1.-storm);
     gl_FragColor=vec4(mix(col,vec3(.76,.94,1.),clamp(froth,0.,.91)),1.);
     #include <tonemapping_fragment>
@@ -106,5 +108,49 @@ export function macroLens(width,height){
   lens.uniforms.focus.value=focus
   renderer.setRenderTarget(target);renderer.render(scene,camera)
   renderer.setRenderTarget(null);renderer.render(quad,ortho)
+ }
+}
+// Loft the fore and aft sections around the open ballast bay.
+// Each station runs from the keel to the gunwale on each side.
+export function hullEnds(mesh,hull,deck,brass,steel){
+ const paint=new T.MeshStandardMaterial({color:0xb83e21,roughness:.63})
+ for(const side of [-1,1]){
+  const bow=side>0
+  function point(t,v,face=1){
+   const beam=bow?.69*(1-.98*t**2):.69*(1-.28*t**3)
+   const length=bow?1.03+.62*v: .52+.58*Math.sin(v*1.77)
+   const rise=bow?.39*t**3:.11*t*t
+   const floor=-.73+(bow?.42:.68)*t*t
+   return new T.Vector3(side*(2.04+t*length),floor+(1.01+rise-floor)*v,
+     face*beam*(.38+.62*Math.sin(v*1.57)**.48))
+  }
+  function patch(sample,material){
+   const xyz=[],uv=[],indices=[],n=24
+   for(let j=0;j<=n;j++)for(let i=0;i<=n;i++){
+    const a=i/n,b=j/n
+    xyz.push(...sample(a,b).toArray());uv.push(a,b)
+    const k=j*(n+1)+i
+    if(i<n&&j<n)indices.push(k,k+1,k+n+1,k+1,k+n+2,k+n+1)
+   }
+   const geo=new T.BufferGeometry()
+   geo.setAttribute('position',new T.Float32BufferAttribute(xyz,3))
+   geo.setAttribute('uv',new T.Float32BufferAttribute(uv,2))
+   geo.setIndex(indices);geo.computeVertexNormals()
+   material.side=T.DoubleSide
+   mesh(geo,material,0,0,0)
+  }
+  for(const face of [-1,1]){
+   patch((t,v)=>point(t,v,face),hull)
+   const rail=Array.from({length:25},(_,i)=>point(i/24,1,face))
+   mesh(new T.TubeGeometry(new T.CatmullRomCurve3(rail),24,.037,8,false),brass,0,0,0)
+   patch((t,v)=>point(t,.18+.084*v,face).add(new T.Vector3(0,0,face*.009)),paint)
+  }
+  patch((t,v)=>point(t,1,2*v-1),deck)
+  patch((t,v)=>point(t,0,2*v-1),hull)
+  patch((t,v)=>point(1,v,2*t-1),hull)
+  for(let i=0;i<7;i++){
+   const p=point(.08+i*.13,.78)
+   mesh(new T.SphereGeometry(.032,10,8),steel,p.x,p.y,p.z)
+  }
  }
 }

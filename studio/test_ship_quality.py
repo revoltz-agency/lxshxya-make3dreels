@@ -8,11 +8,19 @@ def test_ship_staging_camera_acting():
  actor=f
  assert 'macroLens' in f and 'weatheredSteel' in f and 'rain.visible=storm' in f
  assert 'texture2D(tDiffuse' in read('studio/sea.ts')
- for k in ["drawChar(ctx,{...costume('Sailor')","'Gasp'","'Cheer'","'Point'","dock.visible"]:
+ for k in ["drawChar(ctx,{...costume('Sailor')","'Gasp'","dock.userData.tank.clone().project(camera)","'Point'","dock.visible"]:
   assert k in actor,k
 def test_slosh_cargo_depth_lighting():
  f=read('studio/film.ts')
  for k in ["sin(u*6.4)*.21","cargo.position.y","cable.scale.y","jets","rim=new T.DirectionalLight","fill=new T.PointLight","sea(u,storm,ship)","level ticks"]: assert k in f,k
+def test_loft_and_tank_tracking():
+ sea=read('studio/sea.ts')
+ film=read('studio/film.ts')
+ assert 'hullEnds(mesh,hull,deck,brass,steel)' in film
+ assert 'geo.setIndex(indices)' in sea and 'point(t,v,face' in sea
+ assert 'Math.atan2(dx,dy)' in film and 'waveHeight(x,z)' in film
+ assert 'glow,x+side' in film and 'Math.exp(-.24*u)' in film
+
 def test_ripple_surface_and_cargo():
  f=read('studio/film.ts')
  assert 'waveHeight(x,z)' in f and 'standing+' in f and 'tint.setXYZ' in f

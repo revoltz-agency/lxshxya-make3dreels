@@ -1,4 +1,4 @@
-import {createSea,weatheredSteel,macroLens} from './sea'
+import {hullEnds,createSea,weatheredSteel,macroLens} from './sea'
 import {pier} from './deckhand'
 import * as T from '../references/source/node_modules/three/build/three.module.js'
 import {drawChar,setLook} from '../references/source/src/draw'
@@ -126,20 +126,28 @@ function world(name,mode,mechanism3d){
         glass=mat('#bfe9ff',.1,.1,{transparent:true,opacity:.13,depthWrite:false}),
         waterM=mat('#0799cf',.21,.03,{transparent:true,opacity:.77,emissive:0x003858,depthWrite:false}),
         foam=mat('#e8f6ff',.6,0)
-  // hull: back panel, bottom, angled bow/stern, deck -- front left OPEN (cutaway)
-  mesh(new T.BoxGeometry(4.4,1.5,.14),hullIn,0,.1,-.62)
-  mesh(new T.BoxGeometry(4.4,.22,1.35),hull,0,-.62,0)
-  mesh(new T.BoxGeometry(4.6,.18,1.45),deck,0,.92,0)
-  for(const side of[-1,1]){
-    const end=mesh(new T.BoxGeometry(.9,1.55,1.35),hull,side*2.35,.12,0);end.rotation.z=-side*.42
-    mesh(new T.BoxGeometry(.14,1.5,1.35),hull,side*2.12,.1,0) // side walls (depth)
-  }
+  hullEnds(mesh,hull,deck,brass,steel)
+  mesh(new T.BoxGeometry(4.12,1.5,.14),hullIn,0,.1,-.62)
+  mesh(new T.BoxGeometry(4.12,.22,1.35),hull,0,-.62,0)
+  mesh(new T.BoxGeometry(4.12,.18,1.45),deck,0,.92,0)
+  for(const side of [-1,1])mesh(new T.BoxGeometry(.14,1.5,1.35),hull,side*2.04,.1,0)
   mesh(new T.BoxGeometry(4.4,.12,.12),brass,0,.78,.68) // front rim rail, in-world
   mesh(new T.BoxGeometry(4.4,.12,.12),hull,0,-.48,.68)
   // cabin, mast, container (matte, no emissive/glow planes)
   mesh(new T.BoxGeometry(1.05,.85,.95),mat('#f2e8d5',.85,0),-.9,1.42,-.1)
   mesh(new T.BoxGeometry(1.15,.12,1.05),mat('#bd3737',.7,.1),-.9,1.9,-.1)
   mesh(new T.CylinderGeometry(.045,.045,1.7,10),deck,.55,1.8,-.2)
+  const cord=mat('#3e4447',.93,0)
+  for(const x of [-1.87,1.94]){
+    const stay=new T.CatmullRomCurve3([new T.Vector3(.55,2.51,-.23),new T.Vector3((x+.55)/2,1.62,-.42),new T.Vector3(x,1.04,-.61)])
+    mesh(new T.TubeGeometry(stay,16,.012,6,false),cord,0,0,0)
+  }
+  mesh(new T.BoxGeometry(.64,.05,.06),steel,.55,2.28,-.2)
+  mesh(new T.SphereGeometry(.064,12,8),mat('#ffd799',.3,.28,{emissive:0xff9620}),.55,2.67,-.2)
+  const exhaust=mat('#b33922',.65,.25)
+  mesh(new T.CylinderGeometry(.14,.18,.82,20),exhaust,-1.77,1.43,-.22)
+  mesh(new T.CylinderGeometry(.16,.16,.16,20),cord,-1.77,1.8,-.22)
+  mesh(new T.CylinderGeometry(.16,.16,.085,20),foam,-1.77,1.62,-.22)
   for(let j=0;j<3;j++){
     const x=-1.21+j*.31
     mesh(new T.BoxGeometry(.265,.31,.06),steel,x,1.55,.39)
@@ -164,7 +172,7 @@ function world(name,mode,mechanism3d){
   }
   mesh(new T.BoxGeometry(.075,2.9,.12),brass,-.36,1.45,0,crane)
   // depth layers: foreground buoy/waves (occluders), background island+distant ship
-  sunMesh.position.set(1.09,3.95,-10);sunMesh.scale.setScalar(.43)
+  sunMesh.position.set(1.09,3.95,-10);sunMesh.scale.setScalar(.235)
   // Limb darkening and a soft scattering halo, occluded by the cloud bank.
   sunMesh.material.dispose()
   sunMesh.material=new T.ShaderMaterial({
@@ -181,14 +189,14 @@ function world(name,mode,mechanism3d){
   falloff.addColorStop(0,'#ffe7a4');falloff.addColorStop(.24,'#ffcd7785');falloff.addColorStop(1,'#ffb55500')
   hazeCtx.fillStyle=falloff;hazeCtx.fillRect(0,0,256,256)
   const halo=new T.Sprite(new T.SpriteMaterial({map:new T.CanvasTexture(glow),blending:T.AdditiveBlending,depthWrite:false}))
-  halo.material.opacity=.62;halo.scale.set(10,10,1);sunMesh.add(halo)
+  halo.material.opacity=.71;halo.scale.set(12,12,1);sunMesh.add(halo)
   const cloud=mat('#ffebd7',1,0),cloudBank=new T.Group()
   scene.add(cloudBank)
-  for(let i=0;i<39;i++){
+  for(let i=0;i<31;i++){
     const puff=mesh(new T.SphereGeometry(1,18,12),cloud,(i%8-4)*2+rand()*1.8,1.72+rand()*.9,-10-rand()*3,cloudBank)
     const tuft=mesh(new T.SphereGeometry(1,16,10),cloud,.22,.47,0,puff)
     tuft.scale.set(.54,.88,.81);tuft.castShadow=false
-    puff.scale.set(.4+rand()*.62,.15+rand()*.38,.55);puff.castShadow=false
+    puff.scale.set(.4+rand()*.62,.09+rand()*.19,.45);puff.castShadow=false
   }
   const skyCanvas=document.createElement('canvas');skyCanvas.width=2;skyCanvas.height=256
   const skyCtx=skyCanvas.getContext('2d'),bank=skyCtx.createLinearGradient(0,0,0,256)
@@ -240,9 +248,13 @@ function world(name,mode,mechanism3d){
     const run=new T.CatmullRomCurve3([[-.6,-.44],[-.6,.29],[-.43,.46],[.1,.46],[.24,.31],[.24,.16]].map(([dx,y])=>new T.Vector3(x+dx,y,-.26)))
     mesh(new T.TubeGeometry(run,28,.059,12,false),copper,0,0,0)
     for(const y of [-.28,.07,.24])mesh(new T.CylinderGeometry(.086,.086,.065,16),brass,x-.6,y,-.26)
-    const led=new T.PointLight(0x70edff,1.28,1.7)
-    led.position.set(x,.42,.04);ship.add(led)
+    const led=new T.PointLight(0x64e7ff,2.05,1.9)
+    led.position.set(x,.43,.17);ship.add(led)
     mesh(new T.BoxGeometry(.84,.028,.1),mat('#8be2ff',.25,.05,{emissive:0x50cbee}),x,.575,-.15)
+    const ribs=mat('#355972',.45,.52)
+    for(let j=0;j<5;j++)mesh(new T.BoxGeometry(.034,1.04,.056),ribs,x-.68+j*.34,.08,-.406)
+    const glow=mat('#62e4ff',.24,.09,{emissive:0x22cded})
+    for(const side of [-1,1])mesh(new T.BoxGeometry(.024,.91,.035),glow,x+side*.742,.08,-.36)
     const inlet=mesh(new T.CylinderGeometry(.046,.032,1,14),mat('#32bbee',.17,.06,{transparent:true,opacity:.81}),x+.24,0,-.26)
     inlet.castShadow=false
     tanks.push({water,tint,inlet,top:Array.from({length:water.geometry.attributes.position.count},(_,k)=>k).filter(k=>water.geometry.attributes.position.getY(k)>0)})
@@ -276,11 +288,6 @@ function world(name,mode,mechanism3d){
     const port=mesh(new T.CylinderGeometry(.11,.11,.06,20),brass,-1.86+j*.92,.82,.73)
     port.rotation.x=pi/2
   }
-  for(const side of [-1,1]){
-    const seam=mesh(new T.BoxGeometry(.76,.105,.05),mat('#d15c30',.72,.26),side*2.35,-.2,.69)
-    seam.rotation.z=-side*.42
-    for(let i=0;i<5;i++)mesh(new T.SphereGeometry(.032,10,8),steel,side*(2.23+i*.113),-.42+i*.24,.687)
-  }
   const baseAnimate=animate
   const shipAnimate=(u,q=0,index=0)=>{
     baseAnimate(u)
@@ -303,19 +310,19 @@ function world(name,mode,mechanism3d){
     }
     // scene-phase driver: 0 tilt/empty 1 high 2 fill 3 full/steady 4 half slosh 5 drain
     const fill=index<=1?0:index===2?q:index===3?1:index===4?.5:index===5?.5-.36*q:.14
-    const slosh=index===4?sin(u*6.4)*.21:0
+    const slosh=index===4?sin(u*6.4)*.21*Math.exp(-.24*u)+.046*sin(9.7*u):0
     // First standing mode has curved shoulders and zero slope at the walls.
     const waveHeight=(x,z)=>{
       const standing=slosh*sin(pi*x/1.52)
       const swell=.57*sin(8*x+5*z+u*5)+.43*sin(14*z-10*x-u*7)
       return standing+Math.min(.062,fill*.55,(1.07-fill*1.02)*.7)*swell
     }
-    ship.position.y=.45-.16*fill+.024*sin(u*1.7)
+    ship.position.y=.387-.115*fill+.024*sin(u*1.7)+(storm?.085*sin(u*4.1+.4):0)
     // Reverse angles put the pier in the foreground and leave the cutaway to its right.
     const pierView=[0,3,6].includes(index)
-    ship.position.z=pierView?-7.1:-1.9
-    ship.position.x=pierView?.26:.68
-    ship.rotation.z=(index===0?.29*cos(u*3.3):index===3?sin(u*2.4)*.045*(1-fill*.6):sin(u*1.9)*.05*(1-fill*.7))-.105*sin(u*6.4+.75)*(index===4?1:0)
+    ship.position.z=pierView?-6.42:-1.9
+    ship.position.x=pierView?.13:.68
+    ship.rotation.z=(index===0?.24*cos(u*3.3)+.06*cos(u*5.4):index===3?sin(u*2.4)*.045*(1-fill*.6):sin(u*1.9)*.05*(1-fill*.7))-.105*sin(u*6.4+.75)*(index===4?1:0)
     ship.rotation.x=slosh*.12
     for(const{water,tint,inlet,top}of tanks){
       const h=Math.max(.02,fill*1.02)
@@ -352,6 +359,7 @@ function world(name,mode,mechanism3d){
     for(const{j,seed,side}of jets){const on=index===5&&q>.08&&q<.92;j.visible=on;if(on){const t=(u*1.4+seed)%1;j.position.set(side*(1.05+t*1.5),-.46+.32*t-.82*t*t,.8+t*.3);j.scale.setScalar(1-t*.5)}}
     buoy.rotation.z=.16*sin(u*3);buoy.position.y=.04+.045*sin(u*3)
     sea(u,storm,ship)
+    dock.userData.tank=ship.localToWorld(new T.Vector3(1.05,.1,.52))
     return dock
   }
   return {scene,shadow,animate:shipAnimate,dispose:()=>{clearSky.dispose();stormSky.dispose();halo.material.map.dispose();hull.map.dispose()}}
@@ -461,9 +469,9 @@ export function make(canvas,initialWidth){
    const theta=pan*(s.camera==='Arc left'?-.58:s.camera==='Arc right'?.58:s.camera==='Drift'?.36:.14)
    // ship shot list: tank macro close-ups (fill/slosh), cargo wide, CTA medium
    const shipShot=marine?[
-     {d:7.55,x:.04,y:.52},{d:10.65,x:.48,y:.54},{d:3.55,x:1.35,y:.46},
-     {d:8.1,x:.04,y:.65},{d:3.45,x:1.35,y:.42},{d:11.2,x:.68,y:.94},
-     {d:8.1,x:.04,y:.58}
+     {d:7.75,x:.14,y:.42},{d:10.72,x:.46,y:.46},{d:3.55,x:1.35,y:.46},
+     {d:7.9,x:.18,y:.51},{d:3.45,x:1.35,y:.42},{d:11.65,x:.83,y:.86},
+     {d:8.04,x:.19,y:.55}
    ][track.cta?6:index]:null
    if(shipShot){
      const a=index===1?-.74+.43*ease:pan*([0,3,6].includes(index)?-.035:index%2?.36:-.28),dist=shipShot.d-.27*ease
@@ -494,7 +502,7 @@ export function make(canvas,initialWidth){
    const estimatedFaceBottom=(1-pos.y)*960-190*(1920/(2*d*Math.tan(21*pi/180)*220))
    if(marine&&dock.visible){
      const feet=dock.position.clone().project(camera)
-     const actor=pose({...s,actor:'Sailor',prop:'none',action:track.cta?'Point':index===0?'Gasp':'Cheer'},u,q,p.talk,ph,word)
+     const actor=pose({...s,actor:'Sailor',prop:'none',action:index===0?'Gasp':'Point'},u,q,p.talk,ph,word)
      if(track.cta){
        const reach=Math.min(1,u/.42),snap=1-(1-reach)**3+Math.sin(reach*pi)*.14
        Object.assign(actor,{armR:.22+.85*snap+.055*sin(u*7),bendR:15*(1-reach),look:1,
@@ -507,8 +515,24 @@ export function make(canvas,initialWidth){
          headRot:-.22+.25*sin(4*u),headDY:-14*recoil,lean:-.10*recoil+.06*sin(4*u),
          armR:.66+1.74*recoil+.7*sin(3*u)**2,armL:.48+1.58*recoil+.4*sin(4*u)**2})
      }
-     ctx.save();ctx.translate(track.cta?236:Math.max(270,(1+feet.x)*540),(1-feet.y)*960-(index===3?70*sin(pi*q)**4:0))
-     const scale=track.cta?1.89:1.64
+     const footX=(1+feet.x)*540,footY=(1-feet.y)*960
+     const scale=track.cta?1.86:1.59
+     if(!track.cta&&(index===3||u>1.22)){
+       const target=dock.userData.tank.clone().project(camera)
+       const dx=(1+target.x)*540-footX-38*scale,dy=(1-target.y)*960-footY+212*scale
+       const reach=Math.min(1,Math.max(0,(index===3?u:u-1.22)/.38))
+       const weight=reach*reach*(3-2*reach)
+       actor.armR+=(Math.atan2(dx,dy)-actor.armR)*weight
+       actor.bendR=(actor.bendR||0)*(1-weight)
+       actor.lean*=1-weight;actor.headRot+=(Math.atan2(dy,dx)*.34-actor.headRot)*weight
+       actor.look=1.55
+       if(weight>.5){
+         actor.eyes=u>1.78&&u<1.87?'shut':'ring'
+         actor.mouth=index===3?'grin':'o'
+         actor.armL=.33+.15*sin(4*u)
+       }
+     }
+     ctx.save();ctx.translate(footX,footY)
      ctx.scale(scale,scale);ctx.translate(-128,-432)
      drawChar(ctx,{...costume('Sailor'),...actor})
      ctx.restore()
