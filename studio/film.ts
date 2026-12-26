@@ -1,5 +1,5 @@
 import {hullEnds,createSea,weatheredSteel,macroLens} from './sea'
-import {pier} from './deckhand'
+import {pier,turnValve} from './deckhand'
 import * as T from '../references/source/node_modules/three/build/three.module.js'
 import {drawChar,setLook} from '../references/source/src/draw'
 import {palettes, decorate} from './landscapes'
@@ -136,14 +136,14 @@ function world(name,mode,mechanism3d){
   // cabin, mast, container (matte, no emissive/glow planes)
   mesh(new T.BoxGeometry(1.05,.85,.95),mat('#f2e8d5',.85,0),-.9,1.42,-.1)
   mesh(new T.BoxGeometry(1.15,.12,1.05),mat('#bd3737',.7,.1),-.9,1.9,-.1)
-  mesh(new T.CylinderGeometry(.045,.045,1.7,10),deck,.55,1.8,-.2)
+  mesh(new T.CylinderGeometry(.045,.045,1.7,10),deck,1.16,1.8,-.56)
   const cord=mat('#3e4447',.93,0)
   for(const x of [-1.87,1.94]){
-    const stay=new T.CatmullRomCurve3([new T.Vector3(.55,2.51,-.23),new T.Vector3((x+.55)/2,1.62,-.42),new T.Vector3(x,1.04,-.61)])
+    const stay=new T.CatmullRomCurve3([new T.Vector3(1.16,2.51,-.56),new T.Vector3((x+1.16)/2,1.62,-.42),new T.Vector3(x,1.04,-.61)])
     mesh(new T.TubeGeometry(stay,16,.012,6,false),cord,0,0,0)
   }
-  mesh(new T.BoxGeometry(.64,.05,.06),steel,.55,2.28,-.2)
-  mesh(new T.SphereGeometry(.064,12,8),mat('#ffd799',.3,.28,{emissive:0xff9620}),.55,2.67,-.2)
+  mesh(new T.BoxGeometry(.64,.05,.06),steel,1.16,2.28,-.56)
+  mesh(new T.SphereGeometry(.064,12,8),mat('#ffd799',.3,.28,{emissive:0xff9620}),1.16,2.67,-.56)
   const exhaust=mat('#b33922',.65,.25)
   mesh(new T.CylinderGeometry(.14,.18,.82,20),exhaust,-1.77,1.43,-.22)
   mesh(new T.CylinderGeometry(.16,.16,.16,20),cord,-1.77,1.8,-.22)
@@ -190,9 +190,9 @@ function world(name,mode,mechanism3d){
   hazeCtx.fillStyle=falloff;hazeCtx.fillRect(0,0,256,256)
   const halo=new T.Sprite(new T.SpriteMaterial({map:new T.CanvasTexture(glow),blending:T.AdditiveBlending,depthWrite:false}))
   halo.material.opacity=.71;halo.scale.set(12,12,1);sunMesh.add(halo)
-  const cloud=mat('#ffebd7',1,0),cloudBank=new T.Group()
+  const cloud=mat('#e5f0f3',1,0),cloudBank=new T.Group()
   scene.add(cloudBank)
-  for(let i=0;i<31;i++){
+  for(let i=0;i<17;i++){
     const puff=mesh(new T.SphereGeometry(1,18,12),cloud,(i%8-4)*2+rand()*1.8,1.72+rand()*.9,-10-rand()*3,cloudBank)
     const tuft=mesh(new T.SphereGeometry(1,16,10),cloud,.22,.47,0,puff)
     tuft.scale.set(.54,.88,.81);tuft.castShadow=false
@@ -222,8 +222,8 @@ function world(name,mode,mechanism3d){
   const buoy=mesh(new T.CylinderGeometry(.13,.21,.58,18),mat('#db3e1a',.45,.12),1.15,.04,1.45,scene)
   mesh(new T.CylinderGeometry(.155,.17,.1,18),foam,0,.1,0,buoy)
   mesh(new T.ConeGeometry(1.5,1.1,7),mat('#2e5d4b',.9,0),-3.6,.15,-6.5,scene)
-  mesh(new T.BoxGeometry(1.6,.35,.5),mat('#475569',.7,.3),3.4,.05,-6,scene)
-  mesh(new T.BoxGeometry(.5,.55,.45),mat('#e2e8f0',.85,0),3.2,.48,-6,scene)
+  mesh(new T.BoxGeometry(1.6,.35,.5),mat('#475569',.7,.3),5.4,.05,-9,scene)
+  mesh(new T.BoxGeometry(.5,.55,.45),mat('#e2e8f0',.85,0),5.2,.48,-9,scene)
   // hull detail: deck planks, rivet stripe, tank level ticks (materials/depth)
   for(let i=0;i<9;i++)mesh(new T.BoxGeometry(.04,.03,1.4),mat('#6d4525',.95,0),-2+i*.5,1.02,0)
   for(let i=0;i<12;i++)mesh(new T.SphereGeometry(.035,8,6),brass,-2.05+i*.37,-.48,.7)
@@ -260,10 +260,18 @@ function world(name,mode,mechanism3d){
     tanks.push({water,tint,inlet,top:Array.from({length:water.geometry.attributes.position.count},(_,k)=>k).filter(k=>water.geometry.attributes.position.getY(k)>0)})
     // intake pipe down to the sea + valve wheel (torus + spokes) on the front
     const pipe=mesh(new T.CylinderGeometry(.09,.09,1.1,12),steel,x,-1.05,.25)
-    const valve=new T.Group();valve.position.set(x-.35,.87,.83);ship.add(valve)
+    const valve=new T.Group()
+    const valveHeight=x>0?1.69:.87
+    valve.position.set(x-.35,valveHeight,.76);ship.add(valve)
+    if(x>0){
+      mesh(new T.CylinderGeometry(.074,.085,.7,16),steel,x-.35,1.37,.48)
+      mesh(new T.CylinderGeometry(.15,.15,.09,16),brass,x-.35,1.06,.48)
+      mesh(new T.CylinderGeometry(.12,.12,.28,18),steel,x-.35,valveHeight,.58).rotation.x=pi/2
+      mesh(new T.SphereGeometry(.062,14,10),mat('#f84c14',.38,.2),.21,0,.055,valve)
+    }
     mesh(new T.TorusGeometry(.21,.045,10,24),brass,0,0,0,valve)
     for(let k=0;k<3;k++){const spoke=mesh(new T.CylinderGeometry(.032,.032,.4,8),brass,0,0,0,valve);spoke.rotation.z=k*pi/3}
-    mesh(new T.CylinderGeometry(.075,.075,.32,12),steel,x-.35,.87,.7).rotation.x=pi/2
+    mesh(new T.CylinderGeometry(.075,.075,.32,12),steel,x-.35,valveHeight,.7).rotation.x=pi/2
     valves.push(valve)
     for(let i=0;i<14;i++){
       const b=mesh(new T.SphereGeometry(.035+(i%3)*.014,10,8),foam,x-.65+(i*37%130)/100,-.4,(i%5-2)*.16)
@@ -288,15 +296,19 @@ function world(name,mode,mechanism3d){
     const port=mesh(new T.CylinderGeometry(.11,.11,.06,20),brass,-1.86+j*.92,.82,.73)
     port.rotation.x=pi/2
   }
+  const bootShadow=mesh(new T.CircleGeometry(.25,24),new T.MeshBasicMaterial({
+    color:0x180f08,transparent:true,opacity:.55,depthWrite:false}),.14,1.035,.55)
+  bootShadow.rotation.x=-pi/2;bootShadow.scale.y=.58;bootShadow.castShadow=false
   const baseAnimate=animate
   const shipAnimate=(u,q=0,index=0)=>{
     baseAnimate(u)
+    bootShadow.visible=[0,2,3].includes(index)
     const storm=index===0
     const dock=stage(index)
     scene.background=storm?stormSky:clearSky
     scene.fog.color.set(storm?'#62768a':haze)
     sunMesh.visible=!storm&&index!==2&&index!==4
-    cloud.color.set(storm?'#59667d':'#ffe8ce')
+    cloud.color.set(storm?'#59667d':'#e5f0f3')
     cloudBank.position.set(.18*u,storm?.92:-.28,0)
     light.intensity=storm?1.55:2.45
     rain.visible=storm
@@ -309,7 +321,9 @@ function world(name,mode,mechanism3d){
       pos.needsUpdate=true
     }
     // scene-phase driver: 0 tilt/empty 1 high 2 fill 3 full/steady 4 half slosh 5 drain
-    const fill=index<=1?0:index===2?q:index===3?1:index===4?.5:index===5?.5-.36*q:.14
+    const open=Math.min(1,Math.max(0,(q-.05)/.77))
+    const turn=open*open*(3-2*open)
+    const fill=index<=1?0:index===2?Math.max(0,(q-.12)/.88):index===3?1:index===4?.5:index===5?.5-.36*q:.14
     const slosh=index===4?sin(u*6.4)*.21*Math.exp(-.24*u)+.046*sin(9.7*u):0
     // First standing mode has curved shoulders and zero slope at the walls.
     const waveHeight=(x,z)=>{
@@ -319,15 +333,15 @@ function world(name,mode,mechanism3d){
     }
     ship.position.y=.387-.115*fill+.024*sin(u*1.7)+(storm?.085*sin(u*4.1+.4):0)
     // Reverse angles put the pier in the foreground and leave the cutaway to its right.
-    const pierView=[0,3,6].includes(index)
-    ship.position.z=pierView?-6.42:-1.9
+    const pierView=index===6
+    ship.position.z=pierView?-5.98:-1.9
     ship.position.x=pierView?.13:.68
-    ship.rotation.z=(index===0?.24*cos(u*3.3)+.06*cos(u*5.4):index===3?sin(u*2.4)*.045*(1-fill*.6):sin(u*1.9)*.05*(1-fill*.7))-.105*sin(u*6.4+.75)*(index===4?1:0)
+    ship.rotation.z=(index===0?.22*cos(2.65*u+.51*sin(2.37*u))+.085*cos(5.73*u+.35)-.038*sin(1.24*u):index===3?sin(u*2.4)*.045*(1-fill*.6):sin(u*1.9)*.05*(1-fill*.7))-.105*sin(u*6.4+.75)*(index===4?1:0)
     ship.rotation.x=slosh*.12
     for(const{water,tint,inlet,top}of tanks){
       const h=Math.max(.02,fill*1.02)
       const gap=.63-h-waveHeight(.24,-.26)
-      inlet.visible=index===2&&gap>0
+      inlet.visible=index===2&&q>.09&&gap>0
       inlet.scale.set(1+.09*sin(u*27),Math.max(.001,gap),1)
       inlet.position.y=.16-gap/2
       water.scale.y=h;water.position.y=-.47+h/2
@@ -343,7 +357,13 @@ function world(name,mode,mechanism3d){
       water.geometry.computeVertexNormals()
       water.visible=fill>.01
     }
-    valves.forEach((v,i)=>v.rotation.z=u*(index===2||index===5?2.4:.25)*(i?-1:1))
+    const angle=1.12-turn*4.51
+    valves.forEach((v,i)=>v.rotation.z=index===2?(i?angle:0):index===5?u*2.4:1.12)
+    const deckPoint=(x,y)=>ship.localToWorld(new T.Vector3(x,y,.71))
+    dock.userData.controls={
+      angle,boot:deckPoint(.14,1.04),axis:deckPoint(1.14,1.04),
+      grip:valves[1].localToWorld(new T.Vector3(.21,0,.055))
+    }
     prop.rotation.x=u*(index<=1?7:2.2)
     for(const{b,x,seed}of bubbles){
       const rise=(u*(.42+seed*.029)+seed)%1.04
@@ -357,6 +377,7 @@ function world(name,mode,mechanism3d){
     cable.visible=index===5&&q<.86
     for(const child of drains)child.visible=index===5&&q>.08&&q<.92
     for(const{j,seed,side}of jets){const on=index===5&&q>.08&&q<.92;j.visible=on;if(on){const t=(u*1.4+seed)%1;j.position.set(side*(1.05+t*1.5),-.46+.32*t-.82*t*t,.8+t*.3);j.scale.setScalar(1-t*.5)}}
+    buoy.position.x=index===0?2.03:1.15
     buoy.rotation.z=.16*sin(u*3);buoy.position.y=.04+.045*sin(u*3)
     sea(u,storm,ship)
     dock.userData.tank=ship.localToWorld(new T.Vector3(1.05,.1,.52))
@@ -469,17 +490,17 @@ export function make(canvas,initialWidth){
    const theta=pan*(s.camera==='Arc left'?-.58:s.camera==='Arc right'?.58:s.camera==='Drift'?.36:.14)
    // ship shot list: tank macro close-ups (fill/slosh), cargo wide, CTA medium
    const shipShot=marine?[
-     {d:7.75,x:.14,y:.42},{d:10.72,x:.46,y:.46},{d:3.55,x:1.35,y:.46},
-     {d:7.9,x:.18,y:.51},{d:3.45,x:1.35,y:.42},{d:11.65,x:.83,y:.86},
-     {d:8.04,x:.19,y:.55}
+     {d:11.22,x:.82,y:.92},{d:10.12,x:.52,y:.71},{d:5.12,x:1.04,y:.75},
+     {d:7.36,x:.91,y:.64},{d:3.45,x:1.35,y:.42},{d:11.12,x:.83,y:.94},
+     {d:8.04,x:.19,y:.46}
    ][track.cta?6:index]:null
    if(shipShot){
      const a=index===1?-.74+.43*ease:pan*([0,3,6].includes(index)?-.035:index%2?.36:-.28),dist=shipShot.d-.27*ease
      const cargoPhase=index===5?Math.min(1,Math.max(0,(q-.29)*3.6)):0
      const cargoPush=cargoPhase*cargoPhase*(3-2*cargoPhase)
-     const radius=dist-6.1*cargoPush
+     const radius=dist-5.6*cargoPush-(index===0?5.5*ease:index===2?.29*ease:index===3?1.25*ease:0)
      const target=shipShot.x+.72*cargoPush
-     camera.position.set(target+radius*sin(a),shipShot.y+(dock.visible?(index===0?1.89:1.47):.65)+.44*ease,-1.9+radius*cos(a))
+     camera.position.set(target+radius*sin(a),shipShot.y+(dock.visible?1.35:.65)+.44*ease,-1.9+radius*cos(a))
      camera.lookAt(target,shipShot.y+.12*cargoPush,-1.9)
    }else{
      const ty=s.camera==='Portrait'?1.23:1.29
@@ -487,7 +508,7 @@ export function make(canvas,initialWidth){
      camera.lookAt(0,ty,0)
    }
    shadow.position.x=['Windmill','Snowmill'].includes(s.world)?.57:0
-   if(marine&&mode==='Cinematic'&&(index===2||index===4)){
+   if(marine&&mode==='Cinematic'&&index===4){
      lens??=macroLens(width,h)
      lens(renderer,scene,camera,camera.position.distanceTo(new T.Vector3(1.35,.42,-1.9))-.56+.72*Math.min(1,q*2))
    }else renderer.render(scene,camera)
@@ -500,8 +521,14 @@ export function make(canvas,initialWidth){
    ctx.save();ctx.scale(width/1080,width/1080)
    if(!marine&&s.mechanismOverlay===true&&s.mechanism)drawMechanism(ctx,s.mechanism,q,u) // 2D overlay OFF by default (below quality floor); explicit debug opt-in only
    const estimatedFaceBottom=(1-pos.y)*960-190*(1920/(2*d*Math.tan(21*pi/180)*220))
-   if(marine&&dock.visible){
-     const feet=dock.position.clone().project(camera)
+   if(marine&&index===2&&!track.cta){
+     turnValve(ctx,camera,dock.userData.controls,u,q,actor=>drawChar(ctx,{...costume('Sailor'),...actor}))
+   }
+   if(marine&&(dock.visible||index===0||index===3)){
+     const onDeck=!track.cta
+     const feet=(onDeck?dock.userData.controls.boot:dock.position).clone().project(camera)
+     const axis=dock.userData.controls.axis.clone().project(camera)
+     const ax=(axis.x-feet.x)*540,ay=(feet.y-axis.y)*960
      const actor=pose({...s,actor:'Sailor',prop:'none',action:index===0?'Gasp':'Point'},u,q,p.talk,ph,word)
      if(track.cta){
        const reach=Math.min(1,u/.42),snap=1-(1-reach)**3+Math.sin(reach*pi)*.14
@@ -516,7 +543,7 @@ export function make(canvas,initialWidth){
          armR:.66+1.74*recoil+.7*sin(3*u)**2,armL:.48+1.58*recoil+.4*sin(4*u)**2})
      }
      const footX=(1+feet.x)*540,footY=(1-feet.y)*960
-     const scale=track.cta?1.86:1.59
+     const scale=track.cta?1.86:Math.hypot(ax,ay)/227
      if(!track.cta&&(index===3||u>1.22)){
        const target=dock.userData.tank.clone().project(camera)
        const dx=(1+target.x)*540-footX-38*scale,dy=(1-target.y)*960-footY+212*scale
@@ -532,7 +559,7 @@ export function make(canvas,initialWidth){
          actor.armL=.33+.15*sin(4*u)
        }
      }
-     ctx.save();ctx.translate(footX,footY)
+     ctx.save();ctx.translate(footX,footY);if(onDeck)ctx.rotate(Math.atan2(ay,ax))
      ctx.scale(scale,scale);ctx.translate(-128,-432)
      drawChar(ctx,{...costume('Sailor'),...actor})
      ctx.restore()
@@ -564,16 +591,18 @@ export function make(canvas,initialWidth){
    }
    if(track.cta&&marine){
      ctx.textAlign='center';ctx.lineJoin='round';ctx.lineWidth=16;ctx.strokeStyle='#142338'
-     for(const [label,y,size,color] of [['COMMENT',1160,102,'#ffffff'],['REEL',1325,181,'#ffce36']] as const){
+     for(const [label,y,size,color] of [['COMMENT',1090,105,'#ffffff'],['REEL',1255,181,'#ffce36']] as const){
        ctx.font='900 '+size+'px Studio';ctx.fillStyle=color
        ctx.strokeText(label,747,y,500);ctx.fillText(label,747,y,500)
      }
      ctx.fillStyle='rgba(6,21,40,.9)'
-     ctx.beginPath();ctx.roundRect(83,1380,914,190,34);ctx.fill()
-     ctx.fillStyle='#ffffff';ctx.font='900 63px Studio'
-     ctx.fillText('Entire video one prompt \u00b7 Rs999',540,1458,850)
-     ctx.fillStyle='#ffda69';ctx.font='900 58px Studio'
-     ctx.fillText('Windows \u00b7 Kokoro voice.',540,1534,850)
+     ctx.beginPath();ctx.roundRect(74,1310,932,284,34);ctx.fill()
+     ctx.fillStyle='#ffffff';ctx.font='900 64px Studio'
+     ctx.fillText('Entire video one prompt',540,1383,842)
+     ctx.fillStyle='#ffda69';ctx.font='900 116px Studio'
+     ctx.fillText('Rs999',540,1495,830)
+     ctx.fillStyle='#ffffff';ctx.font='900 62px Studio'
+     ctx.fillText('Windows \u00b7 Kokoro voice.',540,1564,832)
    }else if(track.cta){
      if(!marine&&s.actor!=='None'&&estimatedFaceBottom>1055)throw Error('CTA may cover the actor. Change the final framing.')
      const tokens=track.cta.split(' ')
@@ -593,7 +622,7 @@ export function make(canvas,initialWidth){
      const label=cue?cue.label:word[0].replace(/[.,;:!?]+$/,'')
      ctx.textAlign='center';ctx.lineJoin='round';ctx.lineWidth=15;ctx.strokeStyle='#161223'
      const CAP=cue?{x:cue.x,y:cue.y,maxWidth:cue.max_width,font:cue.font_px}:{x:510,y:1330,maxWidth:838,font:index===0?108:81}
-     if(marine){CAP.font=index===0?158:134;CAP.y=1490;CAP.x=540;CAP.maxWidth=dock.visible?510:880}
+     if(marine){CAP.font=index===0?158:134;CAP.y=1490;CAP.x=540;CAP.maxWidth=880}
      ctx.font='900 '+CAP.font+'px Studio';ctx.fillStyle='#ffed70'
      ctx.strokeText(label,CAP.x,CAP.y,CAP.maxWidth);ctx.fillText(label,CAP.x,CAP.y,CAP.maxWidth)}
    }

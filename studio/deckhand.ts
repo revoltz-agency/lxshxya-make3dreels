@@ -25,8 +25,35 @@ export function pier(scene,mesh,mat){
  shade.rotation.x=-Math.PI/2;shade.scale.y=.52
  return index=>{
   dock.position.x=index===6?-.435:-.385
-  dock.visible=[0,3,6].includes(index)
+  dock.visible=index===6
   ring.position.x=index===6?-.51:.68
   return dock
  }
+}
+
+// Projected deck coordinates, in the 1080 x 1920 composition.
+export function turnValve(ctx,camera,anchors,u,q,paint){
+ const screen=v=>{
+  const p=v.clone().project(camera)
+  return new T.Vector2((1+p.x)*540,(1-p.y)*960)
+ }
+ const foot=screen(anchors.boot),axis=screen(anchors.axis).sub(foot)
+ const roll=axis.angle(),scale=axis.length()/254
+ const target=screen(anchors.grip).sub(foot).rotateAround(new T.Vector2(),-roll).divideScalar(scale)
+ const lean=.12+.085*Math.sin(anchors.angle),dip=5-6*Math.cos(anchors.angle)
+ // Undo the rig's hip transform before solving the right arm in local space.
+ const hand=new T.Vector2(target.x,target.y+132-dip).rotateAround(new T.Vector2(),-lean)
+ const dx=hand.x-38,dy=hand.y+80,reach=Math.hypot(dx,dy)
+ const pose={
+  lean,bodyY:dip,armR:Math.atan2(dx,dy),reachR:reach,
+  bendR:Math.min(44,Math.sqrt(Math.max(0,138**2-reach**2))*.45),
+  armL:.6+.32*Math.sin(anchors.angle+.4)+.06*Math.sin(u*6),bendL:38,
+  look:1.45,headRot:.24+.07*Math.sin(anchors.angle),
+  mouth:q<.64?'teeth':'grin',eyes:Math.abs(q-.61)<.025?'shut':'ring',
+  brow:.35-.65*q,handFront:true
+ }
+ ctx.save();ctx.translate(foot.x,foot.y);ctx.rotate(roll)
+ ctx.scale(scale,scale);ctx.translate(-128,-432)
+ paint(pose)
+ ctx.restore()
 }

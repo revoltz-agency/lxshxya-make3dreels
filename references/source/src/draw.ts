@@ -38,7 +38,7 @@ export type CharSpec = {
   // the camouflage tree: wrapped puttees (colour), tall marching boots, a bullet hole in the helmet, beans on the face, a dark smudge
   puttees?: string; boots?: boolean; dent?: boolean; beans?: number; mud?: boolean; turn?: number; back?: boolean; dizzy?: number; blush?: boolean; hatLift?: number;
   // the auction: a numbered bid paddle, a gold bow tie, hair tufts
-  bendL?: number; bendR?: number; legBend?: number; handFront?: boolean;
+  bendL?: number; bendR?: number; reachR?: number; legBend?: number; handFront?: boolean;
   // whole-body acting: lean (rad, about the hips; - = toward screen-left), hip shift/dip (px), squash (+ = stretch),
   // head roll about the neck (rad) and head offset (px)
   lean?: number; bodyX?: number; bodyY?: number; sq?: number; headRot?: number; headDX?: number; headDY?: number;
@@ -806,7 +806,7 @@ function drawCharInner(g: CanvasRenderingContext2D, s: CharSpec) {
     [lx, ly, rx, ry] = [50, 124, 206, 124];
   } else {
     [lx, ly] = limb(g, 90, 220, -s.armL, 80, -(s.bendL ?? (LOOK === 'locked' ? 20 : 8)));
-    [rx, ry] = limb(g, 166, 220, s.armR, 80, s.bendR ?? (LOOK === 'locked' ? 20 : 8));
+    [rx, ry] = limb(g, 166, 220, s.armR, s.reachR ?? 80, s.bendR ?? (LOOK === 'locked' ? 20 : 8));
   }
   if (s.pack) {
     g.fillStyle = s.pack; g.strokeStyle = LINE; g.lineWidth = 7;
@@ -1294,7 +1294,7 @@ function drawCharInner(g: CanvasRenderingContext2D, s: CharSpec) {
   g.restore();
   if (s.handFront && !s.back) {
     g.strokeStyle = LINE; g.lineWidth = LOOK === 'locked' ? 8.5 : 7;
-    const [hx2, hy2] = limb(g, 166, 220, s.armR, 80, s.bendR ?? 20);
+    const [hx2, hy2] = limb(g, 166, 220, s.armR, s.reachR ?? 80, s.bendR ?? 20);
     if (s.propR && s.propR !== 'none') drawProp(g, s.propR, hx2, hy2, 1);
     g.fillStyle = LINE; g.beginPath(); g.arc(hx2, hy2, 11, 0, Math.PI * 2); g.fill();
   }

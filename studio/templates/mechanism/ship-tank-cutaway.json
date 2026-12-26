@@ -15,7 +15,8 @@
     "lines": [
       "COMMENT",
       "REEL",
-      "Entire video one prompt \u00b7 Rs999",
+      "Entire video one prompt",
+      "Rs999",
       "Windows \u00b7 Kokoro voice."
     ]
   },
@@ -38,7 +39,7 @@
   "scenes": [
     {
       "text": "The ship is sinking. I ordered it.",
-      "mechanism": "storm tilt, sailor slides, captain calm",
+      "mechanism": "storm roll, startled sailor bracing on deck",
       "mechanism_visible": true,
       "sign_only": false,
       "clipping": false,
@@ -110,7 +111,7 @@
     },
     {
       "text": "Weight low. Ship steady.",
-      "mechanism": "wave hits, ship rolls and rights itself, tea stays level",
+      "mechanism": "wave hits, ship rolls and rights itself",
       "mechanism_visible": true,
       "sign_only": false,
       "clipping": false,
@@ -134,7 +135,7 @@
     },
     {
       "text": "Half-full tanks slosh. Never half.",
-      "mechanism": "tank interior waves sloshing side to side, sailor surfing, then tank fills completely and calms",
+      "mechanism": "tank interior waves sloshing side to side",
       "mechanism_visible": true,
       "sign_only": false,
       "clipping": false,
@@ -201,9 +202,9 @@
       "deck planks, rivets, tank level ticks"
     ],
     "materials": "MeshStandard roughness/metalness differentiated: hull steel, brass valves/propeller, wood deck, glass tank fronts, translucent water; no emissive/glow planes",
-    "camera": "shot list: hook medium sailor left-third, tank macro close-up fill/slosh, cargo wide to landing close-up crane, CTA medium pointing; storm wide and reflected sea, macro focus pull",
+    "camera": "shot list: storm push-in, deck valve and tank fill, macro slosh, cargo wide to landing close-up crane, CTA medium pointing; storm wide and reflected sea, macro focus pull",
     "readable_without_signs": true,
-    "acting": "sailor left-third never obscuring; 2D sailor on the pier, shock, gaze and pointing toward the projected tank, clear mechanism inserts",
+    "acting": "2D sailor on deck, shock, turning the valve to fill the tank, pointing toward the projected tank, pier for CTA",
     "slosh": "damped standing wave with secondary swell and out-of-phase roll"
   },
   "quality_gate": {

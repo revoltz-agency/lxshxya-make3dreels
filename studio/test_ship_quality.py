@@ -4,7 +4,7 @@ ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 def read(p): return open(os.path.join(ROOT,p)).read()
 def test_ship_staging_camera_acting():
  f=read('studio/film.ts')
- for k in ["pier(scene,mesh,mat)","shipShot","d:3.55","d:3.45","!marine&&s.actor"]: assert k in f,k
+ for k in ["pier(scene,mesh,mat)","shipShot","turnValve(ctx,camera","d:3.45","!marine&&s.actor"]: assert k in f,k
  actor=f
  assert 'macroLens' in f and 'weatheredSteel' in f and 'rain.visible=storm' in f
  assert 'texture2D(tDiffuse' in read('studio/sea.ts')
@@ -39,8 +39,8 @@ def test_human_hold():
  spec=load('ship-tank-cutaway')
  assert all(2<=sc['duration']<=2.5 for sc in spec['scenes'])
  assert spec['ending']['lines'][:2]==['COMMENT','REEL']
- assert spec['ending']['lines'][2]=='Entire video one prompt \u00b7 Rs999'
- assert spec['ending']['lines'][3]=='Windows \u00b7 Kokoro voice.'
+ assert spec['ending']['lines'][2:4]==['Entire video one prompt','Rs999']
+ assert spec['ending']['lines'][4]=='Windows \u00b7 Kokoro voice.'
  assert spec['captions']['x']==540 and spec['captions']['font_px']>=130
  scenes=[dict(sc,mechanism3d=spec['id']) for sc in spec['scenes']]
  def check(score,approved,motion=80):
