@@ -21,8 +21,8 @@ def ship_review(p):
         return None
     review=p.get('direction') or {}
     score=review.get('humanScore')
-    require(review.get('lakshyaApproved') is True and type(score) is int and 70<=score<=100,
-            'Ship held for Lakshya approval and a human score of 70–100.')
+    require(review.get('lakshyaApproved') is True and type(score) is int and 80<=score<=100,
+            'Ship held for Lakshya approval and a human score of 80–100.')
     require(len(scenes)==6 and all(s.get('mechanism3d')=='ship-tank-cutaway' and not s.get('mechanismOverlay') for s in scenes),
             'Use all six 3D ship shots with the overlay off.')
     hook=scenes[0]['text']

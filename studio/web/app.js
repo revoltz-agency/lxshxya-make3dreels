@@ -201,7 +201,7 @@ $('loadMechanism').onclick=async()=>{
   const base=p.scenes[idx]
   const ship=t.id==='ship-tank-cutaway'
   project({...p,...(ship?{mode:'Cinematic',speed:1.22,talk:true}:{}),direction:null,title:t.title,voiceEngine:'kokoro',captions:true,scenes:t.scenes.map((s,i)=>({...base,...(ship?{actor:'Sailor',world:'Coast',prop:'none'}:{}),text:s.text,mechanism3d:t.id,mechanismOverlay:false,camera:choices.camera[i%choices.camera.length]}))})
-  $('status').textContent='Mechanism template loaded (real 3D, overlay off) · Kokoro default · quality score 70+ before posting'
+  $('status').textContent='Mechanism template loaded (real 3D, overlay off) · Kokoro default · quality score '+(ship?80:70)+'+ required'
  }catch{$('status').textContent='Template load failed · restart Studio and retry'}}
 $('loadStarter').onclick=async()=>{
  try{project(await get('/templates/starter/free-starter-scene.json'));$('status').textContent='Free starter scene loaded · Kokoro default'}
@@ -280,12 +280,12 @@ $('render').onclick=async()=>{
    })
    panel.append(sheet)
    const score=el('input'),approval=el('input'),note=el('p','Review the contact sheet first. Automated scores cannot approve this render.')
-   score.type='number';score.min='70';score.max='100';score.placeholder='Human score / 100'
+   score.type='number';score.min='80';score.max='100';score.placeholder='Human score / 100'
    approval.type='checkbox'
    const consent=el('label','Lakshya approved this cut and checked for visual defects.')
    consent.prepend(approval)
    panel.append(note,score,consent,button('Render approved ship',()=>{
-     if(!approval.checked||!score.value||!score.checkValidity()){note.textContent='Hold for Lakshya’s approval and a human score of 70–100.';return}
+     if(!approval.checked||!score.value||!score.checkValidity()){note.textContent='Hold for Lakshya’s approval and a human score of 80–100.';return}
      const direction={humanScore:Number(score.value),lakshyaApproved:true,verified:p.scenes[0].text,twist:6,ending:'loop'}
      $('modal').close();run('render',{...p,direction})
    }))

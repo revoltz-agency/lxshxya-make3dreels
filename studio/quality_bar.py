@@ -65,8 +65,11 @@ def score(spec, frame_issues=()):
     parts = dict(hook=hook, mechanism=mechanism, depth=depth, acting=acting,
                  camera=camera, captions_voice=captions_voice, ending=ending)
     total = round(sum(parts.values()), 1)
-    return dict(score=total, pass_score=PASS_SCORE,
-                passed=total >= PASS_SCORE and not hard,
+    ship = spec.get("id") == "ship-tank-cutaway" or any(
+        s.get("mechanism3d") == "ship-tank-cutaway" for s in scenes)
+    threshold = 80 if ship else PASS_SCORE
+    return dict(score=total, pass_score=threshold,
+                passed=total >= threshold and not hard,
                 hard_fails=hard,
                 parts={k: round(v, 1) for k, v in parts.items()},
                 weights=dict(WEIGHTS))

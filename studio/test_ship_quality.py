@@ -4,13 +4,15 @@ ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 def read(p): return open(os.path.join(ROOT,p)).read()
 def test_ship_staging_camera_acting():
  f=read('studio/film.ts')
- for k in ["deckhand(scene,mesh,mat)","shipShot","d:3.55","d:3.45","!marine&&s.actor"]: assert k in f,k
- actor=read('studio/deckhand.ts')
- for k in ['finger.visible','brow.rotation','eye.scale','mouth.scale','body.rotation','jump','cta']:
+ for k in ["pier(scene,mesh,mat)","shipShot","d:3.55","d:3.45","!marine&&s.actor"]: assert k in f,k
+ actor=f
+ assert 'macroLens' in f and 'weatheredSteel' in f and 'rain.visible=storm' in f
+ assert 'texture2D(tDiffuse' in read('studio/sea.ts')
+ for k in ["drawChar(ctx,{...costume('Sailor')","'Gasp'","'Cheer'","'Point'","dock.visible"]:
   assert k in actor,k
 def test_slosh_cargo_depth_lighting():
  f=read('studio/film.ts')
- for k in ["sin(u*6.4)*.34","cargo.position.y","cable.scale.y","jets","rim=new T.DirectionalLight","fill=new T.PointLight","fg.forEach","level ticks"]: assert k in f,k
+ for k in ["sin(u*6.4)*.34","cargo.position.y","cable.scale.y","jets","rim=new T.DirectionalLight","fill=new T.PointLight","sea(u,storm,ship)","level ticks"]: assert k in f,k
 def test_kokoro_and_overlay_off():
  from voice_config import resolve_engine
  import sys; sys.path.insert(0,os.path.join(ROOT,'studio'))
@@ -25,11 +27,13 @@ def test_human_hold():
  scenes=[dict(sc,mechanism3d=spec['id']) for sc in spec['scenes']]
  def check(score,approved):
   return ship_review(dict(scenes=scenes,direction=dict(humanScore=score,lakshyaApproved=approved)))
- for score,approved in [(None,True),(69,True),(101,True),(99,False),(100,'true')]:
+ for score,approved in [(None,True),(79,True),(101,True),(99,False),(100,'true')]:
   try: check(score,approved)
   except ValueError: continue
   raise AssertionError('Unsafe render approval')
- assert check(70,True)['humanScore']==70
+ assert check(80,True)['humanScore']==80
+ from quality_bar import score
+ assert score(spec)['pass_score']==80
  scenes[2]['mechanismOverlay']=True
  try: check(100,True)
  except ValueError: return
