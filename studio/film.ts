@@ -110,7 +110,9 @@ function world(name,mode,mechanism3d){
   // geometry inside the scene, so camera parallax/depth/lighting apply.
   // One driver (fill 0..1) moves water, settle, roll, valves, bubbles --
   // parts are never independently keyframed. Original geometry/materials.
-  const ship=new T.Group();ship.position.set(0,.55,-1.9);scene.add(ship)
+  const ship=new T.Group();ship.position.set(.35,.55,-1.9);scene.add(ship)
+  const rim=new T.DirectionalLight(0x9fd8ff,1.15);rim.position.set(5,4,-4);scene.add(rim)
+  const fill=new T.PointLight(0xffe2b0,18,14);fill.position.set(-3,3,2);scene.add(fill)
   const mat=(c,r=.75,m=.15,extra={})=>new T.MeshStandardMaterial({color:c,roughness:r,metalness:m,flatShading:true,...extra})
   const mesh=(geo,material,x,y,z,parent=ship)=>{const o=new T.Mesh(geo,material);o.position.set(x,y,z);o.castShadow=o.receiveShadow=true;parent.add(o);return o}
   const hull=mat('#334155',.55,.45),hullIn=mat('#1e293b',.8,.2),deck=mat('#8a5a33',.9,0),
@@ -134,6 +136,25 @@ function world(name,mode,mechanism3d){
   mesh(new T.CylinderGeometry(.045,.045,1.7,10),deck,.55,1.8,-.2)
   mesh(new T.BoxGeometry(1.25,.72,.95),mat('#2e7d5b',.65,.3),1.35,1.37,-.05)
   for(let i=0;i<5;i++)mesh(new T.BoxGeometry(.07,.66,.03),mat('#256a4c',.65,.3),.88+i*.24,1.37,.44)
+  // cargo crane: tower/jib/trolley/cable, container lowers in drain phase
+  const crane=new T.Group();crane.position.set(2.55,.95,-.25);ship.add(crane)
+  mesh(new T.BoxGeometry(.16,2.9,.16),steel,0,1.45,0,crane)
+  mesh(new T.BoxGeometry(2.5,.14,.14),steel,-1.05,2.88,0,crane)
+  mesh(new T.BoxGeometry(.34,.24,.3),brass,-1.2,2.72,0,crane)
+  const cable=mesh(new T.CylinderGeometry(.025,.025,1,8),hullIn,-1.2,2.2,0,crane)
+  const cargo=new T.Group();cargo.position.set(1.35,3.55,-.05);ship.add(cargo)
+  mesh(new T.BoxGeometry(1.25,.72,.95),mat('#c65a2e',.6,.35),0,0,0,cargo)
+  for(let i=0;i<5;i++)mesh(new T.BoxGeometry(.07,.66,.03),mat('#a84a24',.6,.35),-.47+i*.24,0,.49,cargo)
+  // depth layers: foreground buoy/waves (occluders), background island+distant ship
+  const fg=[]
+  for(let i=0;i<7;i++){const w=mesh(new T.BoxGeometry(1.15,.09,.22),mat(i%2?'#1b6f92':'#2a93b8',.4,.05),-3.2+i*1.05,-.72,1.35,scene);fg.push(w)}
+  mesh(new T.CylinderGeometry(.16,.22,.55,12),mat('#bd3737',.6,.2),-2.55,-.45,1.15,scene)
+  mesh(new T.ConeGeometry(1.5,1.1,7),mat('#2e5d4b',.9,0),-3.6,.15,-6.5,scene)
+  mesh(new T.BoxGeometry(1.6,.35,.5),mat('#475569',.7,.3),3.4,.05,-6,scene)
+  mesh(new T.BoxGeometry(.5,.55,.45),mat('#e2e8f0',.85,0),3.2,.48,-6,scene)
+  // hull detail: deck planks, rivet stripe, tank level ticks (materials/depth)
+  for(let i=0;i<9;i++)mesh(new T.BoxGeometry(.04,.03,1.4),mat('#6d4525',.95,0),-2+i*.5,1.02,0)
+  for(let i=0;i<12;i++)mesh(new T.SphereGeometry(.035,8,6),brass,-2.05+i*.37,-.48,.7)
   // two ballast tanks: glass front, steel frame, water VOLUME inside
   const tanks=[],valves=[],bubbles=[]
   for(const x of[-1.05,1.05]){
@@ -142,6 +163,7 @@ function world(name,mode,mechanism3d){
     mesh(new T.BoxGeometry(1.74,.1,1.1),steel,x,.68,0)
     mesh(new T.BoxGeometry(1.74,.1,1.1),steel,x,-.52,0)
     mesh(new T.BoxGeometry(1.62,1.08,.05),glass,x,.08,.54)
+    for(let i=0;i<5;i++)mesh(new T.BoxGeometry(i%2?.16:.26,.035,.03),foam,x+.68,-.38+i*.23,.58)
     const water=mesh(new T.BoxGeometry(1.52,1,.92),waterM,x,-.45,0)
     const surface=mesh(new T.BoxGeometry(1.52,.05,.92),foam,x,-.45,0)
     tanks.push({water,surface})
@@ -160,6 +182,8 @@ function world(name,mode,mechanism3d){
   const prop=new T.Group();prop.position.set(-2.85,-.55,0);ship.add(prop)
   for(let k=0;k<3;k++){const blade=mesh(new T.BoxGeometry(.05,.62,.2),brass,0,.3,0,prop);const holder=new T.Group();holder.rotation.x=k*2*pi/3;prop.add(holder);holder.add(blade);blade.position.set(0,.3,0)}
   mesh(new T.SphereGeometry(.13,14,10),steel,0,0,0,prop)
+  const jets=[]
+  for(let i=0;i<18;i++){const j=mesh(new T.SphereGeometry(.05+(i%3)*.02,8,6),foam,0,0,.8);jets.push({j,seed:i*.53,side:i%2?1:-1})}
   // sea surface the hull settles into (3D plane + foam strips)
   mesh(new T.BoxGeometry(9,.1,4.5),mat('#14506e',.35,.05),0,-1.18,.4,scene).position.z=-1.5
   const baseAnimate=animate
@@ -167,14 +191,15 @@ function world(name,mode,mechanism3d){
     baseAnimate(u)
     // scene-phase driver: 0 tilt/empty 1 high 2 fill 3 full/steady 4 half slosh 5 drain
     const fill=index<=1?0:index===2?q:index===3?1:index===4?.5:index===5?1-.55*q:1
-    const slosh=index===4?sin(u*5.2)*.16:0
-    ship.position.y=.55-.34*fill+.05*sin(u*1.7)
+    const slosh=index===4?sin(u*6.4)*.34:0 // stronger physical slosh, surface+roll+foam move together
+    ship.position.y=.55-.34*fill+.05*sin(u*1.7);ship.position.x=.35
     ship.rotation.z=(index===0?.16*(1-q*.5):index===3?sin(u*2.4)*.045*(1-fill*.6):sin(u*1.9)*.05*(1-fill*.7))+slosh*.35
     ship.rotation.x=slosh*.5
     for(const{water,surface}of tanks){
       const h=Math.max(.02,fill*1.02)
       water.scale.y=h;water.position.y=-.47+h/2
       surface.position.y=-.47+h;surface.rotation.z=slosh
+      water.position.x=(water===tanks[0].water?-1.05:1.05)+slosh*.22;surface.position.x=water.position.x
       water.visible=surface.visible=fill>.01
     }
     valves.forEach((v,i)=>v.rotation.z=u*(index===2||index===5?2.4:.25)*(i?-1:1))
@@ -183,6 +208,13 @@ function world(name,mode,mechanism3d){
       const rise=fill>.05?((u*.35+seed)%Math.max(.1,fill)) : 0
       b.position.y=-.42+rise;b.position.x=x+.04*sin(u*3+seed*9);b.visible=fill>.05
     }
+    const drop=index===5?Math.min(1,q*1.25):0, easeDrop=drop*drop*(3-2*drop)
+    cargo.position.y=index<5?3.55:3.55-2.18*easeDrop
+    cargo.rotation.z=index===5?sin(u*2.2)*.045*(1-easeDrop):0
+    cable.scale.y=Math.max(.25,2.72-(cargo.position.y-.95+.36));cable.position.y=2.72-cable.scale.y/2
+    crane.visible=cargo.visible=index>=4
+    for(const{j,seed,side}of jets){const on=index===5&&q>.08;j.visible=on;if(on){const t=(u*1.4+seed)%1;j.position.set(side*(1.05+t*1.5),-.55-t*t*1.1,.8+t*.3);j.scale.setScalar(1-t*.5)}}
+    fg.forEach((w,i)=>{w.position.y=-.72+.07*sin(u*2.1+i*1.3);w.position.x=-3.2+i*1.05+.12*sin(u*.9+i)})
   }
   return {scene,shadow,animate:shipAnimate}
  }
@@ -278,17 +310,22 @@ export function make(canvas,initialWidth){
    shadow.scale.set(1-jump*.45,.45-jump*.22,1)
    shadow.visible=s.actor!=='None'
    const ease=q*q*(3-2*q),pan=ease-.5
-   const d=({Wide:6.4,Portrait:3.93,'Push in':5.95-1.38*ease,'Pull back':4.5+1.32*ease,Rise:5.55,Drift:5.5})[s.camera]||5.35
+   let d=({Wide:6.4,Portrait:3.93,'Push in':5.95-1.38*ease,'Pull back':4.5+1.32*ease,Rise:5.55,Drift:5.5})[s.camera]||5.35
    const theta=pan*(s.camera==='Arc left'?-.58:s.camera==='Arc right'?.58:s.camera==='Drift'?.36:.14)
-   camera.position.set(d*sin(theta),s.camera==='Rise'?.72+1.4*ease:1.42+.07*sin(q*pi),d*cos(theta))
-   camera.lookAt(0,s.camera==='Portrait'?1.23:1.29,0)
+   // ship shot list: tank macro close-ups (fill/slosh), cargo wide, CTA medium
+   const shipShot=s.mechanism3d==='ship-tank-cutaway'?[{d:5.1,x:.35,y:1.25},{d:5.4,x:.35,y:1.05},{d:3.55,x:.75,y:.72},{d:4.7,x:.35,y:1.2},{d:3.45,x:.75,y:.72},{d:5.6,x:.55,y:1.45}][Math.min(index,5)]:null
+   if(track.cta&&s.mechanism3d)d=5.0
+   if(shipShot&&!track.cta)d=shipShot.d
+   const tx=shipShot?shipShot.x:0,ty=track.cta?1.25:shipShot?shipShot.y:s.camera==='Portrait'?1.23:1.29
+   camera.position.set(tx+d*sin(theta),s.camera==='Rise'?.72+1.4*ease:ty+.16+.07*sin(q*pi),d*cos(theta))
+   camera.lookAt(tx,ty,0)
    shadow.position.x=['Windmill','Snowmill'].includes(s.world)?.57:0
    renderer.render(scene,camera)
    ctx.drawImage(renderer.domElement,0,0)
    const word=track.words.find(w=>u>=w[1]-.015&&u<w[2]-.015)
    const ph=track.phones?.find(x=>u>=x[1]&&u<x[2])?.[0]
    const mill=s.world==='Windmill'||s.world==='Snowmill'
-   const px=mill?.57:0
+   const px=mill?.57:s.mechanism3d==='ship-tank-cutaway'?-1.28:0 // sailor left-third, never obscures ship/tanks
    const pos=new T.Vector3(px,jump,0).project(camera)
    ctx.save();ctx.scale(width/1080,width/1080)
    if(s.mechanismOverlay===true&&s.mechanism)drawMechanism(ctx,s.mechanism,q,u) // 2D overlay OFF by default (below quality floor); explicit debug opt-in only
@@ -297,7 +334,7 @@ export function make(canvas,initialWidth){
      ctx.save();ctx.translate((1+pos.x)*540,(1-pos.y)*960)
      const scale=1920/(2*d*Math.tan(21*pi/180)*220)
      ctx.scale(scale,scale);ctx.translate(-128,-432)
-     drawChar(ctx,{...costume(s.actor),...pose(s,u,q,p.talk,ph,word)})
+     drawChar(ctx,{...costume(s.actor),...pose(track.cta?{...s,action:'Point'}:s.mechanism3d==='ship-tank-cutaway'?{...s,action:['Gasp','Wonder','Point','Cheer','Shake','Celebrate'][Math.min(index,5)]}:s,u,q,p.talk,ph,word)}) // CTA pointing + per-phase expressions
      ctx.restore()
    }
    if(s.world==='Snowmill'){

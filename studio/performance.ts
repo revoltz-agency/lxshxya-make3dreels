@@ -26,7 +26,7 @@ export function pose(s,u,q,talk,ph,word){
  case 'Cheer':set({armR:2.35+.16*bob,armL:2.35+.16*bob,eyes:'arc',mouth:'grin'});break
  case 'Nod':set({headDY:10*bob*beat,headRot:.09*bob,eyes:'arc'});break
  case 'Shake':set({headDX:9*sin(10*u)*beat,headRot:.19*sin(10*u),mouth:'line'});break
- case 'Point':set({armR:.4+1.62*Math.min(1,q*6),bendR:4,look:.8,lean:.09});break
+ case 'Point':set({armR:.4+1.62*Math.min(1,q*6),bendR:4,look:.85,lean:.09,mouth:'grin',eyes:'sparkle',brow:-.35,headRot:.1*sin(4*u)});break
  case 'Bow':set({lean:.35*beat,headDY:12*beat,eyes:beat>.44?'shut':'dot',armR:.18});break
  case 'Shrug':set({armL:.4+.96*beat,armR:.4+.96*beat,bendL:70,bendR:70,headRot:-.23*beat,mouth:'squiggle'});break
  case 'Laugh':set({eyes:'arc',mouth:'laughHold',headDY:6*sin(14*u),lean:-.11+.04*bob,armR:1});break

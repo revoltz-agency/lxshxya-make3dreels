@@ -192,11 +192,16 @@
       "bubbles rising inside tanks",
       "cabin/mast/container matte materials",
       "stern propeller spinning, faster when empty/high",
-      "3D sea plane hull settles into"
+      "3D sea plane hull settles into",
+      "cargo crane tower/jib/trolley/cable, container lowers in drain phase, discharge jets",
+      "foreground waves+buoy occluders, background island+distant ship, rim+fill lighting",
+      "deck planks, rivets, tank level ticks"
     ],
     "materials": "MeshStandard roughness/metalness differentiated: hull steel, brass valves/propeller, wood deck, glass tank fronts, translucent water; no emissive/glow planes",
-    "camera": "existing diorama cameras; ship at z=-1.9 behind actor for parallax, subject fills frame",
-    "readable_without_signs": true
+    "camera": "shot list: hook medium sailor left-third, tank macro close-up fill/slosh, cargo wide crane, CTA medium pointing; subject fills frame, no empty foreground",
+    "readable_without_signs": true,
+    "acting": "sailor left-third never obscuring; Gasp/Wonder/Point/Cheer/Shake/Celebrate per phase; CTA Point grin sparkle",
+    "slosh": "strong surface tilt + water x-shift + ship roll from one driver"
   },
   "quality_gate": {
     "pass_score": 70,
