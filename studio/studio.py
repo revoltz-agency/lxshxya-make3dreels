@@ -6,6 +6,7 @@ from sound import ROOT,DATA,MODELS,synth
 from voice_config import ENGINES,resolve_engine
 from voice.nano_tts import available as nano_available, controls as nano_controls
 from production import prepare,direct
+from script_render import workflow,script_direct
 from reel_gate import review,require,save
 from qa_gate import check_export
 import numpy as np, soundfile as sf
@@ -42,7 +43,7 @@ def validate(p):
     if not isinstance(p['title'],str) or len(p['title'])>100: raise ValueError('Invalid title')
     if p.get('series')=='What-If Town':
         raise ValueError('Use the locked What-If Town renderer in upward/v2.')
-    return dict(direction=p.get('direction') or {},mode=mode,title=p['title'],speed=speed,voice=p['voice'],voiceEngine=resolve_engine(p),scenes=scenes,
+    return dict(direction=p.get('direction') or {},mode=mode,title=p['title'],speed=speed,voice=p['voice'],voiceEngine=resolve_engine(p),renderWorkflow=workflow(p),scenes=scenes,
                 music=bool(p.get('music')),captions=bool(p.get('captions')),talk=bool(p.get('talk')))
 
 def encode(job,project,timeline,audio,report,plan):
@@ -91,7 +92,7 @@ def encode(job,project,timeline,audio,report,plan):
     except Exception as e: qa=dict(passed=False,issues=['QA gate error: '+str(e)[:200]])
     save(OUT/(job+'-production.json'),dict(**plan,quality=stats,qa=qa))
     encode.qa=qa
-    project['scenes']=project['scenes'][:-1]
+    if plan.get('appended_cta',True): project['scenes']=project['scenes'][:-1]
     temp.replace(dest)
     dest.with_suffix('.json').write_text(json.dumps(project,indent=2),encoding='utf8')
     return '/renders/'+dest.name
@@ -100,7 +101,7 @@ def work(job,p,kind):
     def report(label,percent): jobs[job]=dict(label=label,percent=percent)
     try:
         if kind=='render':
-            audio,timeline,plan=direct(p,report,job)
+            audio,timeline,plan=(script_direct if workflow(p)=='script' else direct)(p,report,job)
         else:
             a,timeline=synth(p,report)
             audio=DATA/(job+'.wav')

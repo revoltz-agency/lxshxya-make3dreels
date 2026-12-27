@@ -111,6 +111,8 @@ function load(){
  if(!Object.hasOwn(modes,p.mode))p.mode='Standard'
  resolution()
  if(!['kokoro','qwen','nano'].includes(p.voiceEngine))p.voiceEngine='kokoro'
+ if(!['directed','script'].includes(p.renderWorkflow))p.renderWorkflow='directed'
+ $('renderWorkflow').value=p.renderWorkflow
  $('title').value=p.title;$('voice').value=p.voice;$('voiceEngine').value=p.voiceEngine;$('speed').value=p.speed;$('rate').textContent=p.speed.toFixed(2)+'×'
  for(const id of ['music','talk','captions'])$(id).checked=p[id]
  syncVoiceControls()
@@ -151,6 +153,7 @@ function syncVoiceControls(){
  $('nanoHelp').textContent=nanoAvailable?'Built-in English voice. Kokoro narrator selection does not apply.':'Nano needs the optional local setup in voice/V7.md. Choose Kokoro until installed.'
 }
 $('voiceEngine').onchange=()=>{p.voiceEngine=$('voiceEngine').value;syncVoiceControls();refresh()}
+$('renderWorkflow').onchange=()=>{p.renderWorkflow=$('renderWorkflow').value;save()}
 $('nanoDelivery').onchange=()=>{p.scenes[idx].nanoDelivery=$('nanoDelivery').value;refresh()}
 $('nanoPace').onchange=()=>{p.scenes[idx].nanoPace=Number($('nanoPace').value);refresh()}
 $('speed').oninput=()=>{p.speed=+$('speed').value;$('rate').textContent=p.speed.toFixed(2)+'×';refresh()}
@@ -186,6 +189,8 @@ $('paste').onclick=()=>{
   const lines=raw.split(/\n+/).filter(x=>x.trim())
   const rows=lines.length>1?lines:raw.split(/(?<=[.!?])\s+/)
   if(!raw||rows.length>60||rows.some(s=>s.length>1200)){alert('Use 1–60 scenes of up to 1200 characters each.');return}
+  const {mechanism,mechanism3d,mechanismOverlay,...baseScene}=p.scenes[idx]
+  const {series,...baseProject}=p
   const scenes=rows.map((text,i)=>{
    const rules=[
      ['Snowmill',/snowy mill/],['Windmill',/windmill|mill|flour/],['Aurora',/aurora|northern lights/],
@@ -199,9 +204,9 @@ $('paste').onclick=()=>{
       ['Wave',/waved|hello/],['Think',/thought|think/],['Dance',/danc/],['Sleep',/asleep|slept/],['Gasp',/shock|gasp/],
       ['Wonder',/[?]/],['Cheer',/!/]],'Tell')
    const prop=props.find(x=>x!=='none'&&text.toLowerCase().split(/[^a-z]+/).includes(x.toLowerCase()))||'none'
-   return {...p.scenes[idx],text,world,action,prop,camera:choices.camera[i%choices.camera.length]}
+   return {...baseScene,text,world,action,prop,nanoDelivery:'neutral',nanoPace:1,camera:choices.camera[i%choices.camera.length]}
   })
-  project({...p,direction:null,title:raw.split(/\s+/).slice(0,5).join(' ').slice(0,75),scenes})
+  project({...baseProject,renderWorkflow:'script',captions:true,direction:null,title:raw.split(/\s+/).slice(0,5).join(' ').slice(0,75),scenes})
  }))
  area.focus()
 }
@@ -209,7 +214,7 @@ $('loadMechanism').onclick=async()=>{
  try{const t=await get('/templates/mechanism/'+$('mechanism').value+'.json')
   const base=p.scenes[idx]
   const ship=t.id==='ship-tank-cutaway'
-  project({...p,...(ship?{mode:'Cinematic',speed:1.22,talk:true}:{}),direction:null,title:t.title,voiceEngine:'kokoro',captions:true,scenes:t.scenes.map((s,i)=>({...base,...(ship?{actor:'Sailor',world:'Coast',prop:'none'}:{}),text:s.text,mechanism3d:t.id,mechanismOverlay:false,camera:choices.camera[i%choices.camera.length]}))})
+  project({...p,...(ship?{mode:'Cinematic',speed:1.22,talk:true}:{}),renderWorkflow:'directed',direction:null,title:t.title,voiceEngine:'kokoro',captions:true,scenes:t.scenes.map((s,i)=>({...base,...(ship?{actor:'Sailor',world:'Coast',prop:'none'}:{}),text:s.text,mechanism3d:t.id,mechanismOverlay:false,camera:choices.camera[i%choices.camera.length]}))})
   $('status').textContent='Mechanism template loaded (real 3D, overlay off) · Kokoro default · quality score '+(ship?80:70)+'+ required'
  }catch{$('status').textContent='Template load failed · restart Studio and retry'}}
 $('loadStarter').onclick=async()=>{
@@ -262,7 +267,7 @@ async function run(kind,request=p){
    progress.value=r.percent;status.textContent=r.label+' · '+r.percent+'%'
   }while(!r.timeline)
   if(r.video){
-   status.replaceChildren(download(r.video,'Download MP4'),' · ',download(r.log,'Production log'))
+   status.replaceChildren(r.qa?.passed===false?'Review draft · QA issues. ':'',download(r.video,'Download MP4'),' · ',download(r.log,'Production log'))
    return
   }
   tracks=r.timeline;ready=true;audio.src=r.audio;cards();select(0)
@@ -276,6 +281,12 @@ $('listen').onclick=()=>run('preview')
 $('render').onclick=async()=>{
  if(busy)return
  stop();select(0)
+ if(p.renderWorkflow==='script'){
+   if(p.scenes.some(s=>s.mechanism3d||s.mechanism||s.mechanismOverlay)){ $('status').textContent='Choose Directed review for mechanism templates.';return }
+   const panel=modal('Render your script')
+   panel.append(el('p','Your narration stays exactly as entered. No rewritten hook or automatic ending. Existing quality checks still run.'),button('Render MP4',()=>{ $('modal').close();run('render') }))
+   return
+ }
  if(p.scenes.some(s=>s.mechanism3d==='ship-tank-cutaway')){
    const panel=modal('Ship · human quality review')
    const sheet=el('canvas')

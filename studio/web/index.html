@@ -27,6 +27,7 @@
 <label class="toggle">Background score<input id="music" type="checkbox"></label>
 <label class="toggle">Speaking character<input id="talk" type="checkbox"></label>
 <label class="toggle">Word captions<input id="captions" type="checkbox"></label>
+<label>Render workflow<select id="renderWorkflow"><option value="directed">Directed review · existing hook & ending</option><option value="script">Keep my script · no added ending</option></select></label>
 <label>Voice engine<select id="voiceEngine"><option value="kokoro" selected>Kokoro (default, light)</option><option value="qwen">Qwen3-TTS (optional, heavy)</option><option value="nano">Chatterbox Nano (expressive, optional)</option></select></label>
 <p id="nanoHelp" hidden>Built-in English voice. Kokoro narrator selection does not apply.</p>
 <div id="nanoDirection" hidden><label>Scene delivery<select id="nanoDelivery"><option value="neutral">Neutral</option><option value="chuckle">Chuckle</option><option value="laugh">Laugh</option><option value="cough">Cough</option></select></label><label>Scene pace<select id="nanoPace"><option value="0.85">Slower</option><option value="1">Normal</option><option value="1.15">Faster</option></select></label></div>
