@@ -4,6 +4,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 from sound import ROOT,DATA,MODELS,synth
 from voice_config import ENGINES,resolve_engine
+from voice.nano_tts import available as nano_available, controls as nano_controls
 from production import prepare,direct
 from reel_gate import review,require,save
 from qa_gate import check_export
@@ -36,6 +37,8 @@ def validate(p):
         if s.get('prop','none') not in library['prop']: raise ValueError('Unknown prop')
         for k,opts in choices.items():
             if s[k] not in opts: raise ValueError('Invalid '+k)
+    if resolve_engine(p) == 'nano':
+        for s in scenes: nano_controls(s, speed)
     if not isinstance(p['title'],str) or len(p['title'])>100: raise ValueError('Invalid title')
     if p.get('series')=='What-If Town':
         raise ValueError('Use the locked What-If Town renderer in upward/v2.')
@@ -135,7 +138,7 @@ class Handler(BaseHTTPRequestHandler):
             f=ROOT/path[1:]
             if f.is_file(): return self.reply(json.loads(f.read_text(encoding='utf-8-sig')))
             return self.send_error(404)
-        if path=='/options': return self.reply(dict(version="6.1",voices=voices,choices=choices,modes=modes,props=library["prop"],voiceEngines=list(ENGINES),voiceEngineDefault="kokoro"))
+        if path=='/options': return self.reply(dict(version="6.1",voices=voices,choices=choices,modes=modes,props=library["prop"],voiceEngines=list(ENGINES),voiceEngineDefault="kokoro",nanoAvailable=nano_available()))
         if path.startswith('/job/'): return self.reply(jobs.get(path[5:],dict(error='Job expired')))
         if path=='/queue': return self.reply(dict(running=lock.locked(),jobs=[dict(id=k,label=v.get('label','Error' if 'error' in v else ''),percent=v.get('percent',0),error=v.get('error'),video=v.get('video'),qa_passed=(v.get('qa') or {}).get('passed')) for k,v in list(jobs.items())[-10:]]))
         if path=='/history': return self.reply(['/renders/'+f.name for f in sorted(OUT.glob('*.mp4'),key=lambda x:x.stat().st_mtime,reverse=True)])
@@ -180,7 +183,9 @@ if __name__=='__main__':
     args=parser.parse_args()
     server=ThreadingHTTPServer(('127.0.0.1',0 if args.render else args.port),Handler)
     URL='http://127.0.0.1:'+str(server.server_port)
-    subprocess.run(['node',str(SOURCE/'node_modules/esbuild/bin/esbuild'),'film.ts','--bundle','--minify','--outfile=web/film.js'],cwd=ROOT,check=True)
+    # esbuild's bin can be a native executable on Linux, not JavaScript.
+    subprocess.run(['node','-e','require(process.argv[1]).buildSync({entryPoints:["film.ts"],bundle:true,minify:true,outfile:"web/film.js"})',
+                    str(SOURCE/'node_modules/esbuild')],cwd=ROOT,check=True)
     print(URL,flush=True)
     if args.render:
         threading.Thread(target=server.serve_forever,daemon=True).start()

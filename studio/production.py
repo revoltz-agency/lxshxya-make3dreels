@@ -49,13 +49,16 @@ def direct(p,report,job):
     require(p['captions'],'Enable word captions before export.')
     p['scenes'][0]['text']=choice['winner']['text']
     p['direction'].update(choice['prompt'])
-    lines=[]; groups=[]
+    lines=[]; groups=[]; voice_scenes=[]
     for i,s in enumerate(scenes):
         chunks=[s['text']] if ship else choice['winner']['clauses'] if i==0 else split_lines(s['text'])
         require(chunks and all(0<len(c.split())<=12 for c in chunks),'Split long narration.')
         groups.append(chunks)
         lines.extend(chunks)
-    temp=dict(p,music=False,scenes=[dict(text=x) for x in lines])
+        for j, chunk in enumerate(chunks):
+            voice_scenes.append(dict(text=chunk, nanoDelivery=s.get("nanoDelivery","neutral") if j==0 else "neutral",
+                                     nanoPace=s.get("nanoPace",1.0)))
+    temp=dict(p,music=False,scenes=voice_scenes if p.get('voiceEngine')=='nano' else [dict(text=x) for x in lines])
     raw,tracks=synth(temp,report)
     R=24000
     cursor=0;clips=[]

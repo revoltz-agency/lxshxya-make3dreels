@@ -1,7 +1,7 @@
 const $=id=>document.getElementById(id), el=(tag,text)=>{const e=document.createElement(tag);if(text!=null)e.textContent=text;return e}
 const button=(text,fn)=>{const b=el('button',text);b.onclick=fn;return b}
 const get=async path=>(await fetch(path)).json()
-const {voices,choices,modes,props}=await get('/options')
+const {voices,choices,modes,props,nanoAvailable}=await get('/options')
 if(!modes)throw Error('Restart the local studio to load V6')
 const demo=await get('/demo.json')
 const stored=JSON.parse(localStorage.getItem('lx-projects')||'{}')
@@ -55,6 +55,7 @@ function cards(){
 }
 function inspector(){
  const s=p.scenes[idx]
+ $('nanoDelivery').value=s.nanoDelivery||'neutral';$('nanoPace').value=String(s.nanoPace||1)
  $('prop').value=s.prop||'none';$('text').value=s.text;$('words').textContent=(s.text.trim().match(/\S+/g)||[]).length+' words'
  $('num').textContent=pad(idx+1)
  for(const id of ['actor','camera','action'])$(id).value=s[id]
@@ -109,9 +110,10 @@ $('mode').onchange=()=>{
 function load(){
  if(!Object.hasOwn(modes,p.mode))p.mode='Standard'
  resolution()
- if(!['kokoro','qwen'].includes(p.voiceEngine))p.voiceEngine='kokoro'
+ if(!['kokoro','qwen','nano'].includes(p.voiceEngine))p.voiceEngine='kokoro'
  $('title').value=p.title;$('voice').value=p.voice;$('voiceEngine').value=p.voiceEngine;$('speed').value=p.speed;$('rate').textContent=p.speed.toFixed(2)+'×'
  for(const id of ['music','talk','captions'])$(id).checked=p[id]
+ syncVoiceControls()
  idx=0;refresh()
 }
 function project(data,id=crypto.randomUUID()){
@@ -143,7 +145,14 @@ for(const voice of voices){
  const name=voice.slice(3);$('voice').add(new Option(name[0].toUpperCase()+name.slice(1)+' · '+(voice[0]==='a'?'US':'UK')+' '+voice[1].toUpperCase(),voice))
 }
 $('voice').onchange=()=>{p.voice=$('voice').value;refresh()}
-$('voiceEngine').onchange=()=>{p.voiceEngine=$('voiceEngine').value;$('status').textContent='Voice engine: '+p.voiceEngine+(p.voiceEngine==='qwen'?' (heavy, falls back to Kokoro)':' (default, light)');refresh()}
+function syncVoiceControls(){
+ const nano=p.voiceEngine==='nano'
+ $('voice').disabled=nano;$('nanoHelp').hidden=!nano;$('nanoDirection').hidden=!nano
+ $('nanoHelp').textContent=nanoAvailable?'Built-in English voice. Kokoro narrator selection does not apply.':'Nano needs the optional local setup in voice/V7.md. Choose Kokoro until installed.'
+}
+$('voiceEngine').onchange=()=>{p.voiceEngine=$('voiceEngine').value;syncVoiceControls();refresh()}
+$('nanoDelivery').onchange=()=>{p.scenes[idx].nanoDelivery=$('nanoDelivery').value;refresh()}
+$('nanoPace').onchange=()=>{p.scenes[idx].nanoPace=Number($('nanoPace').value);refresh()}
 $('speed').oninput=()=>{p.speed=+$('speed').value;$('rate').textContent=p.speed.toFixed(2)+'×';refresh()}
 for(const k of ['music','talk','captions'])$(k).onchange=()=>{p[k]=$(k).checked;refresh(k==='music')}
 $('title').oninput=()=>{p.title=$('title').value;save()}
@@ -215,7 +224,7 @@ $('projects').onclick=()=>{
  input.onchange=async()=>{
   try{
    const q=JSON.parse(await input.files[0].text())
-   if((q.voiceEngine&&!['kokoro','qwen'].includes(q.voiceEngine))||!voices.includes(q.voice)||typeof q.title!=='string'||typeof q.speed!=='number'||!(q.speed>=.7&&q.speed<=1.4)||!Array.isArray(q.scenes)||!q.scenes.length||q.scenes.length>60||!q.scenes.every(s=>typeof s.text==='string'&&s.text.length<=1200&&Object.keys(choices).every(k=>choices[k].includes(s[k]))))throw Error()
+   if((q.voiceEngine&&!['kokoro','qwen','nano'].includes(q.voiceEngine))||!voices.includes(q.voice)||typeof q.title!=='string'||typeof q.speed!=='number'||!(q.speed>=.7&&q.speed<=1.4)||!Array.isArray(q.scenes)||!q.scenes.length||q.scenes.length>60||!q.scenes.every(s=>typeof s.text==='string'&&s.text.length<=1200&&Object.keys(choices).every(k=>choices[k].includes(s[k]))))throw Error()
    project(q)
   }catch{alert('Choose a valid Story Studio JSON file.')}
  }

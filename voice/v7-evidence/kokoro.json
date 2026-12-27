@@ -1,0 +1,57 @@
+{
+  "engine": "kokoro",
+  "expressive": false,
+  "device": "cpu",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.12.16",
+  "model_load_seconds": 1.312,
+  "peak_ram_mib": 567.0,
+  "note": "Peak normalized; listening and word accuracy must be judged separately.",
+  "takes": [
+    {
+      "id": "hook",
+      "script": "Wait. How can this tiny wheel lift a heavy rock?",
+      "spoken_input": "Wait. How can this tiny wheel lift a heavy rock?",
+      "audio": "hook.wav",
+      "duration_seconds": 2.859,
+      "synthesis_seconds": 1.615,
+      "realtime_factor": 0.565
+    },
+    {
+      "id": "explain",
+      "script": "A longer handle gives your hand more leverage. The wheel turns slowly.",
+      "spoken_input": "A longer handle gives your hand more leverage. The wheel turns slowly.",
+      "audio": "explain.wav",
+      "duration_seconds": 4.565,
+      "synthesis_seconds": 1.985,
+      "realtime_factor": 0.435
+    },
+    {
+      "id": "twist",
+      "script": "Then the handle slips. He catches it just in time.",
+      "spoken_input": "Then the handle slips. He catches it just in time.",
+      "audio": "twist.wav",
+      "duration_seconds": 3.477,
+      "synthesis_seconds": 1.603,
+      "realtime_factor": 0.461
+    },
+    {
+      "id": "numbers",
+      "script": "The distance is two metres, and the load weighs one hundred kilograms.",
+      "spoken_input": "The distance is two metres, and the load weighs one hundred kilograms.",
+      "audio": "numbers.wav",
+      "duration_seconds": 4.309,
+      "synthesis_seconds": 2.21,
+      "realtime_factor": 0.513
+    },
+    {
+      "id": "warm",
+      "script": "That is the trick. You trade distance for force.",
+      "spoken_input": "That is the trick. You trade distance for force.",
+      "audio": "warm.wav",
+      "duration_seconds": 2.944,
+      "synthesis_seconds": 1.641,
+      "realtime_factor": 0.557
+    }
+  ]
+}

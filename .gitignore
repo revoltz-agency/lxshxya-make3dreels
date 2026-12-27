@@ -4,3 +4,5 @@ __pycache__/
 /studio/data/*.wav
 /studio/data/*.onnx
 /studio/data/qwen/
+
+/studio/data/nano/

@@ -1,0 +1,8 @@
+{
+  "lines": [
+    {"text": "Wait. How can this tiny wheel lift a heavy rock?", "speed": 1.10, "pause_ms": 250},
+    {"text": "A longer handle gives your hand more leverage.", "speed": 1.0, "pause_ms": 150},
+    {"text": "Then the handle slips. He catches it just in time.", "speed": 1.05, "pause_ms": 500},
+    {"text": "That is the trick. You trade distance for force.", "speed": 0.90, "pause_ms": 200}
+  ]
+}

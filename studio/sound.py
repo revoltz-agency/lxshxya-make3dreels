@@ -11,7 +11,36 @@ if str(ROOT.parent) not in sys.path:
 
 def synth(project, report):
     from voice_config import resolve_engine
-    if resolve_engine(project) == "qwen":
+    selected = resolve_engine(project)
+    if selected == "nano":
+        from voice.nano_tts import controls, takes
+        from reel_gate import recognize, align
+        import soundfile as sf
+        lines = [controls(scene, project["speed"]) for scene in project["scenes"]]
+        report("Loading Nano (optional offline engine)", 2)
+        paths = takes(lines)
+        aligned_takes = []
+        for i, (path, (text, _, _)) in enumerate(zip(paths,lines)):
+            report(f"Aligning Nano scene {i + 1}", 8 + int(16 * i / len(lines)))
+            meta = path.with_suffix(".timing-v1.json")
+            if meta.is_file():
+                timing = json.loads(meta.read_text())
+            else:
+                detected = recognize(path)
+                if not detected:
+                    raise ValueError("Nano produced no recognizable words. Revise the line or choose Kokoro.")
+                words, missing = align([text], [(0., sf.info(path).duration)], detected)
+                if missing:
+                    raise ValueError("Nano narration missed words. Revise the line or choose Kokoro.")
+                words = [row[:3] for row in words]
+                phones = [[c, a+i*(b-a)/len(w), a+(i+1)*(b-a)/len(w)]
+                          for w,a,b in words for i,c in enumerate(w.lower())]
+                timing = dict(words=words, phones=phones, approximate=True)
+                temp = meta.with_suffix(".tmp")
+                temp.write_text(json.dumps(timing)); temp.replace(meta)
+            aligned_takes.append((path, timing))
+        return _synth(project, report, aligned_takes)
+    if selected == "qwen":
         try:
             from voice.qwen_tts import emotion, takes
             scenes = project["scenes"]
