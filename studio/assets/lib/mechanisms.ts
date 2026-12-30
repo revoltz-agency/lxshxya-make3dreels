@@ -137,12 +137,18 @@ export function buildBrakeHoseCoupler(ironPbr: PbrSet) {
 
   return {
     group,
-    setRupture(amount: number) {
+    setRupture(amount: number, whipTime = 0) {
       const k = Math.max(0, Math.min(1, amount));
-      leftPivot.rotation.z = -k * 0.68;
-      leftPivot.position.x = -0.62 - k * 0.12;
-      rightPivot.rotation.z = k * 0.72;
-      rightPivot.position.x = 0.62 + k * 0.12;
+      const whip =
+        k > 0
+          ? Math.sin(whipTime * 26) * Math.exp(-whipTime * 2.4) * 0.42 * k
+          : 0;
+      leftPivot.rotation.z = -k * 0.78 - whip;
+      leftPivot.rotation.y = whip * 0.6;
+      leftPivot.position.x = -0.62 - k * 0.16;
+      rightPivot.rotation.z = k * 0.82 - whip * 0.85;
+      rightPivot.rotation.y = -whip * 0.55;
+      rightPivot.position.x = 0.62 + k * 0.16;
     },
   };
 }
@@ -178,10 +184,20 @@ export function buildTripleValveCutaway() {
 
   // Main cylindrical machined chamber (translucent cutaway)
   const body = new T.Mesh(
-    new T.CylinderGeometry(0.46, 0.46, 1.35, 24, 1, false, 0, Math.PI * 1.4),
+    new T.CylinderGeometry(
+      0.46,
+      0.46,
+      1.35,
+      28,
+      1,
+      true,
+      Math.PI * 0.35,
+      Math.PI * 1.3,
+    ),
     housingMat,
   );
   body.rotation.z = Math.PI * 0.5;
+  body.renderOrder = 2;
   group.add(body);
 
   // Heavy bolted end flanges

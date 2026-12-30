@@ -152,5 +152,137 @@
     "license": "CC0 1.0",
     "source": "https://polyhaven.com/a/grass_medium_01",
     "file": "models/nature/grass_medium_01/grass_medium_01_1k.gltf"
+  },
+  {
+    "asset": "kernelcad_diesel-locomotive",
+    "pack": "vehicles",
+    "type": "GLB 3D Model (CC0)",
+    "license": "CC0 1.0",
+    "source": "https://kernelcad.com/catalog/railway/diesel-locomotive/",
+    "download_url": "https://mesh.kernelcad.com/catalog-downloads/cce68cc7fbb0824b37a68534105609846728b0fb9c05dccf25902cffa467af89/railway/diesel-locomotive/diesel-locomotive-weathered.glb",
+    "file": "models/vehicles/diesel-locomotive.glb"
+  },
+  {
+    "asset": "kernelcad_freight-boxcar",
+    "pack": "vehicles",
+    "type": "GLB 3D Model (CC0)",
+    "license": "CC0 1.0",
+    "source": "https://kernelcad.com/catalog/railway/freight-boxcar/",
+    "download_url": "https://mesh.kernelcad.com/catalog-downloads/af1892e8c93735e01ea90ae02ed536d4fd0ab19a0eda5729eaac958274a84699/railway/freight-boxcar/freight-boxcar-weathered.glb",
+    "file": "models/vehicles/freight-boxcar.glb"
+  },
+  {
+    "asset": "kernelcad_hopper-wagon",
+    "pack": "vehicles",
+    "type": "GLB 3D Model (CC0)",
+    "license": "CC0 1.0",
+    "source": "https://kernelcad.com/catalog/railway/hopper-wagon/",
+    "download_url": "https://mesh.kernelcad.com/catalog-downloads/8bad7f4a8224028f440996bd846e57d8c450a641e2f9efbaeae989f562cb9b14/railway/hopper-wagon/hopper-wagon-weathered.glb",
+    "file": "models/vehicles/hopper-wagon.glb"
+  },
+  {
+    "asset": "kernelcad_station-platform",
+    "pack": "railway",
+    "type": "GLB 3D Model (CC0)",
+    "license": "CC0 1.0",
+    "source": "https://kernelcad.com/catalog/railway/station-platform/",
+    "download_url": "https://mesh.kernelcad.com/catalog-downloads/3ec7b72685d2317667fbf24f1249362dc6b8d2f80b033d9a869246ac943f2d7d/railway/station-platform/station-platform-weathered.glb",
+    "file": "models/railway/station-platform.glb"
+  },
+  {
+    "asset": "kernelcad_tank-wagon",
+    "pack": "vehicles",
+    "type": "GLB 3D Model (CC0)",
+    "license": "CC0 1.0",
+    "source": "https://kernelcad.com/catalog/railway/tank-wagon/",
+    "download_url": "https://mesh.kernelcad.com/catalog-downloads/b56d04925ca68fc33a047ccb36a1d0b064d0b252b634130b8c5bbb727dd553bb/railway/tank-wagon/tank-wagon-weathered.glb",
+    "file": "models/vehicles/tank-wagon.glb"
+  },
+  {
+    "asset": "wooden_crate_01",
+    "pack": "props",
+    "type": "GLTF 3D Model (1k)",
+    "license": "CC0 1.0",
+    "source": "https://polyhaven.com/a/wooden_crate_01",
+    "file": "models/props/wooden_crate_01/wooden_crate_01_1k.gltf"
+  },
+  {
+    "asset": "wooden_crate_02",
+    "pack": "props",
+    "type": "GLTF 3D Model (1k)",
+    "license": "CC0 1.0",
+    "source": "https://polyhaven.com/a/wooden_crate_02",
+    "file": "models/props/wooden_crate_02/wooden_crate_02_1k.gltf"
+  },
+  {
+    "asset": "utility_box_01",
+    "pack": "props",
+    "type": "GLTF 3D Model (1k)",
+    "license": "CC0 1.0",
+    "source": "https://polyhaven.com/a/utility_box_01",
+    "file": "models/props/utility_box_01/utility_box_01_1k.gltf"
+  },
+  {
+    "asset": "kernelcad_buffer-stop",
+    "pack": "railway",
+    "type": "GLB 3D Model (CC0)",
+    "license": "CC0 1.0",
+    "source": "https://kernelcad.com/catalog/railway/buffer-stop/",
+    "download_url": "https://mesh.kernelcad.com/catalog-downloads/5eb432cd8bac591a197b459a7c40fc95194c8bc5c9a3546986ed783759538df1/railway/buffer-stop/buffer-stop-weathered.glb",
+    "file": "models/railway/buffer-stop.glb"
+  },
+  {
+    "asset": "kernelcad_caboose",
+    "pack": "railway",
+    "type": "GLB 3D Model (CC0)",
+    "license": "CC0 1.0",
+    "source": "https://kernelcad.com/catalog/railway/caboose/",
+    "download_url": "https://mesh.kernelcad.com/catalog-downloads/1f366f7d742011a239db9a1608d6c843efd9c3cfc1d77eb62ead5e50e7881150/railway/caboose/caboose-weathered.glb",
+    "file": "models/railway/caboose.glb"
+  },
+  {
+    "asset": "kernelcad_platform-canopy",
+    "pack": "railway",
+    "type": "GLB 3D Model (CC0)",
+    "license": "CC0 1.0",
+    "source": "https://kernelcad.com/catalog/railway/platform-canopy/",
+    "download_url": "https://mesh.kernelcad.com/catalog-downloads/1f7cbd9082a95e0b36924b93622aeaff311204302f3fd1c3073bcc09db51f3bf/railway/platform-canopy/platform-canopy-weathered.glb",
+    "file": "models/railway/platform-canopy.glb"
+  },
+  {
+    "asset": "kernelcad_semaphore-signal",
+    "pack": "railway",
+    "type": "GLB 3D Model (CC0)",
+    "license": "CC0 1.0",
+    "source": "https://kernelcad.com/catalog/railway/semaphore-signal/",
+    "download_url": "https://mesh.kernelcad.com/catalog-downloads/9e572ab0b3978dd4701b2e23c56adb3a80e7fc9bd9b60e91c028ca89353caf93/railway/semaphore-signal/semaphore-signal-weathered.glb",
+    "file": "models/railway/semaphore-signal.glb"
+  },
+  {
+    "asset": "kernelcad_signal-gantry",
+    "pack": "railway",
+    "type": "GLB 3D Model (CC0)",
+    "license": "CC0 1.0",
+    "source": "https://kernelcad.com/catalog/railway/signal-gantry/",
+    "download_url": "https://mesh.kernelcad.com/catalog-downloads/e640a42ab7913df2b9a6e9637650ca3e96c107200828342ecbbbadeb2ad345e0/railway/signal-gantry/signal-gantry-weathered.glb",
+    "file": "models/railway/signal-gantry.glb"
+  },
+  {
+    "asset": "kernelcad_signal-light",
+    "pack": "railway",
+    "type": "GLB 3D Model (CC0)",
+    "license": "CC0 1.0",
+    "source": "https://kernelcad.com/catalog/railway/signal-light/",
+    "download_url": "https://mesh.kernelcad.com/catalog-downloads/98637e9dcff503ada4b1038d2db2367180146da3eb28d9014a8cb09e13fd6f8f/railway/signal-light/signal-light-weathered.glb",
+    "file": "models/railway/signal-light.glb"
+  },
+  {
+    "asset": "kernelcad_steam-locomotive",
+    "pack": "railway",
+    "type": "GLB 3D Model (CC0)",
+    "license": "CC0 1.0",
+    "source": "https://kernelcad.com/catalog/railway/steam-locomotive/",
+    "download_url": "https://mesh.kernelcad.com/catalog-downloads/e764d6c780a3aeaeb6845b90fd36b9e06785c82d515ef31d1e50a8737dc605a1/railway/steam-locomotive/steam-locomotive-weathered.glb",
+    "file": "models/railway/steam-locomotive.glb"
   }
 ]

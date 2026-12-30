@@ -1,6 +1,6 @@
 # Third-Party CC0 3D Assets, HDRIs & PBR Textures
 
-All external assets in `studio/assets/` are sourced from **Poly Haven** under the **CC0 1.0 Universal (Public Domain)** license—no attribution required, free for commercial use, original scripts/characters untouched.
+All external assets in `studio/assets/` are sourced from **Poly Haven** and **kernelCAD** under the **CC0 1.0 Universal (Public Domain)** license—no attribution required, free for commercial use. All scripts, characters, and story edits are original.
 
 | Asset | Category | License | Source |
 |---|---|---|---|
@@ -20,3 +20,18 @@ All external assets in `studio/assets/` are sourced from **Poly Haven** under th
 | `corrugated_iron` | PBR Texture (1k) | CC0 1.0 | https://polyhaven.com/a/corrugated_iron |
 | `painted_metal_shutter` | PBR Texture (1k) | CC0 1.0 | https://polyhaven.com/a/painted_metal_shutter |
 | `grass_medium_01` | GLTF 3D Model (1k) | CC0 1.0 | https://polyhaven.com/a/grass_medium_01 |
+| `kernelcad_diesel-locomotive` | GLB 3D Model (CC0) | CC0 1.0 | https://kernelcad.com/catalog/railway/diesel-locomotive/ |
+| `kernelcad_freight-boxcar` | GLB 3D Model (CC0) | CC0 1.0 | https://kernelcad.com/catalog/railway/freight-boxcar/ |
+| `kernelcad_hopper-wagon` | GLB 3D Model (CC0) | CC0 1.0 | https://kernelcad.com/catalog/railway/hopper-wagon/ |
+| `kernelcad_station-platform` | GLB 3D Model (CC0) | CC0 1.0 | https://kernelcad.com/catalog/railway/station-platform/ |
+| `kernelcad_tank-wagon` | GLB 3D Model (CC0) | CC0 1.0 | https://kernelcad.com/catalog/railway/tank-wagon/ |
+| `wooden_crate_01` | GLTF 3D Model (1k) | CC0 1.0 | https://polyhaven.com/a/wooden_crate_01 |
+| `wooden_crate_02` | GLTF 3D Model (1k) | CC0 1.0 | https://polyhaven.com/a/wooden_crate_02 |
+| `utility_box_01` | GLTF 3D Model (1k) | CC0 1.0 | https://polyhaven.com/a/utility_box_01 |
+| `kernelcad_buffer-stop` | GLB 3D Model (CC0) | CC0 1.0 | https://kernelcad.com/catalog/railway/buffer-stop/ |
+| `kernelcad_caboose` | GLB 3D Model (CC0) | CC0 1.0 | https://kernelcad.com/catalog/railway/caboose/ |
+| `kernelcad_platform-canopy` | GLB 3D Model (CC0) | CC0 1.0 | https://kernelcad.com/catalog/railway/platform-canopy/ |
+| `kernelcad_semaphore-signal` | GLB 3D Model (CC0) | CC0 1.0 | https://kernelcad.com/catalog/railway/semaphore-signal/ |
+| `kernelcad_signal-gantry` | GLB 3D Model (CC0) | CC0 1.0 | https://kernelcad.com/catalog/railway/signal-gantry/ |
+| `kernelcad_signal-light` | GLB 3D Model (CC0) | CC0 1.0 | https://kernelcad.com/catalog/railway/signal-light/ |
+| `kernelcad_steam-locomotive` | GLB 3D Model (CC0) | CC0 1.0 | https://kernelcad.com/catalog/railway/steam-locomotive/ |
