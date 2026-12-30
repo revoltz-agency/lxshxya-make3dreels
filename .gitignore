@@ -4,5 +4,9 @@ __pycache__/
 /studio/data/*.wav
 /studio/data/*.onnx
 /studio/data/qwen/
-
 /studio/data/nano/
+references/source/node_modules/
+/*.mp4
+/studio/assets/hdri/
+/studio/assets/textures/
+/studio/assets/models/

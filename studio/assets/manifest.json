@@ -1,0 +1,156 @@
+[
+  {
+    "asset": "kloofendal_48d_partly_cloudy_puresky",
+    "type": "HDRI (2k)",
+    "license": "CC0 1.0",
+    "source": "https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky",
+    "file": "hdri/kloofendal_48d_partly_cloudy_puresky_2k.hdr"
+  },
+  {
+    "asset": "kloppenheim_06_puresky",
+    "type": "HDRI (2k)",
+    "license": "CC0 1.0",
+    "source": "https://polyhaven.com/a/kloppenheim_06_puresky",
+    "file": "hdri/kloppenheim_06_puresky_2k.hdr"
+  },
+  {
+    "asset": "gravel_floor_02",
+    "alias": "railway_ballast",
+    "type": "PBR Texture (1k)",
+    "license": "CC0 1.0",
+    "source": "https://polyhaven.com/a/gravel_floor_02",
+    "files": [
+      "textures/railway_ballast/diff.jpg",
+      "textures/railway_ballast/nor.jpg",
+      "textures/railway_ballast/rough.jpg"
+    ]
+  },
+  {
+    "asset": "rough_wood",
+    "alias": "railway_sleeper",
+    "type": "PBR Texture (1k)",
+    "license": "CC0 1.0",
+    "source": "https://polyhaven.com/a/rough_wood",
+    "files": [
+      "textures/railway_sleeper/diff.jpg",
+      "textures/railway_sleeper/nor.jpg",
+      "textures/railway_sleeper/rough.jpg"
+    ]
+  },
+  {
+    "asset": "rust_coarse_01",
+    "alias": "weathered_iron",
+    "type": "PBR Texture (1k)",
+    "license": "CC0 1.0",
+    "source": "https://polyhaven.com/a/rust_coarse_01",
+    "files": [
+      "textures/weathered_iron/diff.jpg",
+      "textures/weathered_iron/nor.jpg",
+      "textures/weathered_iron/rough.jpg"
+    ]
+  },
+  {
+    "asset": "concrete_floor_worn_001",
+    "alias": "depot_concrete",
+    "type": "PBR Texture (1k)",
+    "license": "CC0 1.0",
+    "source": "https://polyhaven.com/a/concrete_floor_worn_001",
+    "files": [
+      "textures/depot_concrete/diff.jpg",
+      "textures/depot_concrete/nor.jpg",
+      "textures/depot_concrete/rough.jpg"
+    ]
+  },
+  {
+    "asset": "red_sand",
+    "alias": "outback_sand",
+    "type": "PBR Texture (1k)",
+    "license": "CC0 1.0",
+    "source": "https://polyhaven.com/a/red_sand",
+    "files": [
+      "textures/outback_sand/diff.jpg",
+      "textures/outback_sand/nor.jpg",
+      "textures/outback_sand/rough.jpg"
+    ]
+  },
+  {
+    "asset": "boulder_01",
+    "pack": "nature",
+    "type": "GLTF 3D Model (1k)",
+    "license": "CC0 1.0",
+    "source": "https://polyhaven.com/a/boulder_01",
+    "file": "models/nature/boulder_01/boulder_01_1k.gltf"
+  },
+  {
+    "asset": "Lantern_01",
+    "pack": "props",
+    "type": "GLTF 3D Model (1k)",
+    "license": "CC0 1.0",
+    "source": "https://polyhaven.com/a/Lantern_01",
+    "file": "models/props/Lantern_01/Lantern_01_1k.gltf"
+  },
+  {
+    "asset": "Barrel_01",
+    "pack": "props",
+    "type": "GLTF 3D Model (1k)",
+    "license": "CC0 1.0",
+    "source": "https://polyhaven.com/a/Barrel_01",
+    "file": "models/props/Barrel_01/Barrel_01_1k.gltf"
+  },
+  {
+    "asset": "adjustable_wrench",
+    "pack": "props",
+    "type": "GLTF 3D Model (1k)",
+    "license": "CC0 1.0",
+    "source": "https://polyhaven.com/a/adjustable_wrench",
+    "file": "models/props/adjustable_wrench/adjustable_wrench_1k.gltf"
+  },
+  {
+    "asset": "Sofa_01",
+    "pack": "interiors",
+    "type": "GLTF 3D Model (1k)",
+    "license": "CC0 1.0",
+    "source": "https://polyhaven.com/a/Sofa_01",
+    "file": "models/interiors/Sofa_01/Sofa_01_1k.gltf"
+  },
+  {
+    "asset": "CoffeeTable_01",
+    "pack": "interiors",
+    "type": "GLTF 3D Model (1k)",
+    "license": "CC0 1.0",
+    "source": "https://polyhaven.com/a/CoffeeTable_01",
+    "file": "models/interiors/CoffeeTable_01/CoffeeTable_01_1k.gltf"
+  },
+  {
+    "asset": "corrugated_iron",
+    "alias": "corrugated_iron",
+    "type": "PBR Texture (1k)",
+    "license": "CC0 1.0",
+    "source": "https://polyhaven.com/a/corrugated_iron",
+    "files": [
+      "textures/corrugated_iron/diff.jpg",
+      "textures/corrugated_iron/nor.jpg",
+      "textures/corrugated_iron/rough.jpg"
+    ]
+  },
+  {
+    "asset": "painted_metal_shutter",
+    "alias": "loco_paint",
+    "type": "PBR Texture (1k)",
+    "license": "CC0 1.0",
+    "source": "https://polyhaven.com/a/painted_metal_shutter",
+    "files": [
+      "textures/loco_paint/diff.jpg",
+      "textures/loco_paint/nor.jpg",
+      "textures/loco_paint/rough.jpg"
+    ]
+  },
+  {
+    "asset": "grass_medium_01",
+    "pack": "nature",
+    "type": "GLTF 3D Model (1k)",
+    "license": "CC0 1.0",
+    "source": "https://polyhaven.com/a/grass_medium_01",
+    "file": "models/nature/grass_medium_01/grass_medium_01_1k.gltf"
+  }
+]
