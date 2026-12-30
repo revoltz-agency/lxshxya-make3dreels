@@ -1,6 +1,6 @@
 # Third-Party CC0 3D Assets, HDRIs & PBR Textures
 
-All external assets in `studio/assets/` are sourced from **Poly Haven** and **kernelCAD** under the **CC0 1.0 Universal (Public Domain)** license—no attribution required, free for commercial use. All scripts, characters, and story edits are original.
+All external assets in `studio/assets/` are sourced from **Poly Haven** and **kernelCAD** under the **CC0 1.0 Universal (Public Domain)** license—no attribution required, free for commercial use. All scripts, characters, and compositions are original.
 
 | Asset | Category | License | Source |
 |---|---|---|---|
@@ -35,3 +35,10 @@ All external assets in `studio/assets/` are sourced from **Poly Haven** and **ke
 | `kernelcad_signal-gantry` | GLB 3D Model (CC0) | CC0 1.0 | https://kernelcad.com/catalog/railway/signal-gantry/ |
 | `kernelcad_signal-light` | GLB 3D Model (CC0) | CC0 1.0 | https://kernelcad.com/catalog/railway/signal-light/ |
 | `kernelcad_steam-locomotive` | GLB 3D Model (CC0) | CC0 1.0 | https://kernelcad.com/catalog/railway/steam-locomotive/ |
+| `kernelcad_cargo-ship` | GLB 3D Model (CC0) | CC0 1.0 | https://kernelcad.com/catalog/marine/cargo-ship/ |
+| `kernelcad_tugboat` | GLB 3D Model (CC0) | CC0 1.0 | https://kernelcad.com/catalog/marine/tugboat/ |
+| `kernelcad_cargo-aircraft` | GLB 3D Model (CC0) | CC0 1.0 | https://kernelcad.com/catalog/airfield/cargo-aircraft/ |
+| `kernelcad_amphibious-seaplane` | GLB 3D Model (CC0) | CC0 1.0 | https://kernelcad.com/catalog/airfield/amphibious-seaplane/ |
+| `kernelcad_articulated-dump-truck` | GLB 3D Model (CC0) | CC0 1.0 | https://kernelcad.com/catalog/construction-equipment/articulated-dump-truck/ |
+| `kernelcad_airport-fire-engine` | GLB 3D Model (CC0) | CC0 1.0 | https://kernelcad.com/catalog/airfield/airport-fire-engine/ |
+| `kernelcad_delivery-van` | GLB 3D Model (CC0) | CC0 1.0 | https://kernelcad.com/catalog/city-street/delivery-van/ |

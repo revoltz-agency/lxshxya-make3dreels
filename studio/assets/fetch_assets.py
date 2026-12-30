@@ -1,4 +1,4 @@
-"""Fetch verified CC0 1.0 Poly Haven HDRIs, PBR textures, and GLTF models listed in manifest.json."""
+"""Fetch all verified CC0 1.0 Poly Haven and kernelCAD assets listed in manifest.json."""
 import json
 import urllib.request
 from pathlib import Path
@@ -27,6 +27,9 @@ def main():
     manifest = json.loads((ROOT / "manifest.json").read_text())
     for item in manifest:
         aid = item["asset"]
+        if item.get("download_url"):
+            download(item["download_url"], ROOT / item["file"])
+            continue
         files = get_json(f"https://api.polyhaven.com/files/{aid}")
         if item["type"].startswith("HDRI"):
             download(files["hdri"]["2k"]["hdr"]["url"], ROOT / item["file"])

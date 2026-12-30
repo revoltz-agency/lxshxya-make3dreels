@@ -284,5 +284,68 @@
     "source": "https://kernelcad.com/catalog/railway/steam-locomotive/",
     "download_url": "https://mesh.kernelcad.com/catalog-downloads/e764d6c780a3aeaeb6845b90fd36b9e06785c82d515ef31d1e50a8737dc605a1/railway/steam-locomotive/steam-locomotive-weathered.glb",
     "file": "models/railway/steam-locomotive.glb"
+  },
+  {
+    "asset": "kernelcad_cargo-ship",
+    "pack": "ships",
+    "type": "GLB 3D Model (CC0)",
+    "license": "CC0 1.0",
+    "source": "https://kernelcad.com/catalog/marine/cargo-ship/",
+    "download_url": "https://mesh.kernelcad.com/catalog-downloads/f7a289a4680c7d52f21162f3bcc50bd516993ff9bda5752b7a60b2c59d005e5e/marine/cargo-ship/cargo-ship-weathered.glb",
+    "file": "models/ships/cargo-ship.glb"
+  },
+  {
+    "asset": "kernelcad_tugboat",
+    "pack": "ships",
+    "type": "GLB 3D Model (CC0)",
+    "license": "CC0 1.0",
+    "source": "https://kernelcad.com/catalog/marine/tugboat/",
+    "download_url": "https://mesh.kernelcad.com/catalog-downloads/86f4983ba75e919a6ebb41b05a202334b1710d46a9daf7166b20052577560269/marine/tugboat/tugboat-weathered.glb",
+    "file": "models/ships/tugboat.glb"
+  },
+  {
+    "asset": "kernelcad_cargo-aircraft",
+    "pack": "planes",
+    "type": "GLB 3D Model (CC0)",
+    "license": "CC0 1.0",
+    "source": "https://kernelcad.com/catalog/airfield/cargo-aircraft/",
+    "download_url": "https://mesh.kernelcad.com/catalog-downloads/05a08905060f5b810f33b5aa34d65b60376cae6e12cc786eb0eb0bb6f96d036e/airfield/cargo-aircraft/cargo-aircraft-weathered.glb",
+    "file": "models/planes/cargo-aircraft.glb"
+  },
+  {
+    "asset": "kernelcad_amphibious-seaplane",
+    "pack": "planes",
+    "type": "GLB 3D Model (CC0)",
+    "license": "CC0 1.0",
+    "source": "https://kernelcad.com/catalog/airfield/amphibious-seaplane/",
+    "download_url": "https://mesh.kernelcad.com/catalog-downloads/459f2813b3f651ac6d00c9d4948c6ec39219cd04f3e2cb1743a58682483406aa/airfield/amphibious-seaplane/amphibious-seaplane-weathered.glb",
+    "file": "models/planes/amphibious-seaplane.glb"
+  },
+  {
+    "asset": "kernelcad_articulated-dump-truck",
+    "pack": "trucks",
+    "type": "GLB 3D Model (CC0)",
+    "license": "CC0 1.0",
+    "source": "https://kernelcad.com/catalog/construction-equipment/articulated-dump-truck/",
+    "download_url": "https://mesh.kernelcad.com/catalog-downloads/723cc25d0000e048d3a864b2bbf30ed973cd365f2ca615df81f076a0bd0fa142/construction-equipment/articulated-dump-truck/articulated-dump-truck-weathered.glb",
+    "file": "models/trucks/articulated-dump-truck.glb"
+  },
+  {
+    "asset": "kernelcad_airport-fire-engine",
+    "pack": "trucks",
+    "type": "GLB 3D Model (CC0)",
+    "license": "CC0 1.0",
+    "source": "https://kernelcad.com/catalog/airfield/airport-fire-engine/",
+    "download_url": "https://mesh.kernelcad.com/catalog-downloads/62e6735c1e1cc8d971ba4e20cfa26d8038d2b55a61add1dc00f968a499bc8168/airfield/airport-fire-engine/airport-fire-engine-weathered.glb",
+    "file": "models/trucks/airport-fire-engine.glb"
+  },
+  {
+    "asset": "kernelcad_delivery-van",
+    "pack": "trucks",
+    "type": "GLB 3D Model (CC0)",
+    "license": "CC0 1.0",
+    "source": "https://kernelcad.com/catalog/city-street/delivery-van/",
+    "download_url": "https://mesh.kernelcad.com/catalog-downloads/0d7b6d8ac3b8753d3755297c4debb501be8f2e5186b1c150950d34937fede200/city-street/delivery-van/delivery-van.glb",
+    "file": "models/trucks/delivery-van.glb"
   }
 ]
