@@ -1,0 +1,18 @@
+# generated bundle (render.py / preview.py rebuild it with esbuild)
+app.js
+
+# rendered video lives on the review-media branch and in /renders
+*.mp4
+
+# audio build outputs (build_audio.py regenerates; timing.json + transcript kept)
+*.wav
+*.mp3
+audio/timing.json
+
+# preview / QA artifacts
+preview*/
+preview*.jpg
+preview_err.txt
+final_check/
+*.log
+__pycache__/

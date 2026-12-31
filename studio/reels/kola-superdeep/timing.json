@@ -1,0 +1,883 @@
+{
+  "reel": "kola-superdeep",
+  "title": "Kola Superdeep Borehole - DO NOT OPEN THIS",
+  "duration": 31.7623,
+  "fps": 30,
+  "frames": 953,
+  "width": 720,
+  "height": 1280,
+  "voice": "kokoro/am_michael",
+  "voice_ab": [
+    {
+      "engine": "kokoro",
+      "voice": "am_michael",
+      "dur_s": 5.65,
+      "rms_dbfs": -23.1,
+      "crest_db": 21.2,
+      "note": "evaluated on hook + lid line, speed 0.92"
+    },
+    {
+      "engine": "kokoro",
+      "voice": "am_onyx",
+      "dur_s": 5.23,
+      "rms_dbfs": -22.5,
+      "crest_db": 19.7,
+      "note": "evaluated on hook + lid line, speed 0.92"
+    },
+    {
+      "engine": "kokoro",
+      "voice": "am_fenrir",
+      "dur_s": 4.93,
+      "rms_dbfs": -18.7,
+      "crest_db": 17.5,
+      "note": "evaluated on hook + lid line, speed 0.92"
+    },
+    {
+      "engine": "kokoro",
+      "voice": "am_adam",
+      "dur_s": 4.78,
+      "rms_dbfs": -18.1,
+      "crest_db": 19.0,
+      "note": "evaluated on hook + lid line, speed 0.92"
+    },
+    {
+      "engine": "kokoro",
+      "voice": "am_puck",
+      "dur_s": 4.97,
+      "rms_dbfs": -18.1,
+      "crest_db": 17.1,
+      "note": "evaluated on hook + lid line, speed 0.92"
+    },
+    {
+      "engine": "qwen",
+      "voice": "Qwen/Qwen3-TTS-12Hz-0.6B-CustomVoice • speaker Ryan • excited",
+      "dur_s": 7.46,
+      "rms_dbfs": -14.0,
+      "crest_db": 13.0,
+      "file": "C:\\Users\\laksh\\Documents\\lxshxya-make3dreels\\studio\\data\\qwen\\03fcab1a0a389d953936e2c0c215d36b1fd9ae4563e71008f693711f2d8e345f.wav",
+      "note": "evaluated on the same hook+lid line as Kokoro A/B; CPU 0.6B CustomVoice, cached by repo qwen_tts.py"
+    }
+  ],
+  "voice_ab_meta": {
+    "kokoro": [
+      {
+        "engine": "kokoro",
+        "voice": "am_michael",
+        "dur_s": 5.65,
+        "rms_dbfs": -23.1,
+        "crest_db": 21.2,
+        "note": "evaluated on hook + lid line, speed 0.92"
+      },
+      {
+        "engine": "kokoro",
+        "voice": "am_onyx",
+        "dur_s": 5.23,
+        "rms_dbfs": -22.5,
+        "crest_db": 19.7,
+        "note": "evaluated on hook + lid line, speed 0.92"
+      },
+      {
+        "engine": "kokoro",
+        "voice": "am_fenrir",
+        "dur_s": 4.93,
+        "rms_dbfs": -18.7,
+        "crest_db": 17.5,
+        "note": "evaluated on hook + lid line, speed 0.92"
+      },
+      {
+        "engine": "kokoro",
+        "voice": "am_adam",
+        "dur_s": 4.78,
+        "rms_dbfs": -18.1,
+        "crest_db": 19.0,
+        "note": "evaluated on hook + lid line, speed 0.92"
+      },
+      {
+        "engine": "kokoro",
+        "voice": "am_puck",
+        "dur_s": 4.97,
+        "rms_dbfs": -18.1,
+        "crest_db": 17.1,
+        "note": "evaluated on hook + lid line, speed 0.92"
+      }
+    ],
+    "qwen_status": "qwen_tts/torch not importable in .venv-qwen",
+    "qwen": [
+      {
+        "engine": "qwen",
+        "voice": "Qwen/Qwen3-TTS-12Hz-0.6B-CustomVoice • speaker Ryan • excited",
+        "dur_s": 7.46,
+        "rms_dbfs": -14.0,
+        "crest_db": 13.0,
+        "file": "C:\\Users\\laksh\\Documents\\lxshxya-make3dreels\\studio\\data\\qwen\\03fcab1a0a389d953936e2c0c215d36b1fd9ae4563e71008f693711f2d8e345f.wav",
+        "note": "evaluated on the same hook+lid line as Kokoro A/B; CPU 0.6B CustomVoice, cached by repo qwen_tts.py"
+      }
+    ]
+  },
+  "qwen_status": "ok - Qwen3-TTS 0.6B CustomVoice (Ryan, excited) produced the same hook+lid A/B line on CPU; 7.46s vs Kokoro am_michael 5.65s; kept Kokoro am_michael for the final reel (full-reel Qwen render would need another long CPU pass + re-alignment). See audio/qwen_ab.json",
+  "alignment": {
+    "ok": true,
+    "model": "faster-whisper base.en (int8 CPU)",
+    "script_words": 53,
+    "detected_words": 54,
+    "matched_words": 49,
+    "transcript": "Do not open this under this steel lid is the deepest whole humans ever dug deeper than Everest is tall They drilled for 22 years at 12 kilometers heat hit 350 degrees rock moved Like plastic drill broke so they sealed it Forever would you open it common pack I will send set up",
+    "detected": [
+      {
+        "w": "Do",
+        "n": "do",
+        "s": 0.0,
+        "e": 0.28
+      },
+      {
+        "w": "not",
+        "n": "not",
+        "s": 0.28,
+        "e": 0.7
+      },
+      {
+        "w": "open",
+        "n": "open",
+        "s": 0.7,
+        "e": 1.98
+      },
+      {
+        "w": "this",
+        "n": "this",
+        "s": 1.98,
+        "e": 2.3
+      },
+      {
+        "w": "under",
+        "n": "under",
+        "s": 2.3,
+        "e": 3.16
+      },
+      {
+        "w": "this",
+        "n": "this",
+        "s": 3.16,
+        "e": 3.48
+      },
+      {
+        "w": "steel",
+        "n": "steel",
+        "s": 3.48,
+        "e": 3.7
+      },
+      {
+        "w": "lid",
+        "n": "lid",
+        "s": 3.7,
+        "e": 4.04
+      },
+      {
+        "w": "is",
+        "n": "is",
+        "s": 4.04,
+        "e": 4.8
+      },
+      {
+        "w": "the",
+        "n": "the",
+        "s": 4.8,
+        "e": 4.96
+      },
+      {
+        "w": "deepest",
+        "n": "deepest",
+        "s": 4.96,
+        "e": 5.32
+      },
+      {
+        "w": "whole",
+        "n": "whole",
+        "s": 5.32,
+        "e": 5.64
+      },
+      {
+        "w": "humans",
+        "n": "humans",
+        "s": 5.64,
+        "e": 6.16
+      },
+      {
+        "w": "ever",
+        "n": "ever",
+        "s": 6.16,
+        "e": 6.52
+      },
+      {
+        "w": "dug",
+        "n": "dug",
+        "s": 6.52,
+        "e": 6.86
+      },
+      {
+        "w": "deeper",
+        "n": "deeper",
+        "s": 6.86,
+        "e": 7.58
+      },
+      {
+        "w": "than",
+        "n": "than",
+        "s": 7.58,
+        "e": 7.92
+      },
+      {
+        "w": "Everest",
+        "n": "everest",
+        "s": 7.92,
+        "e": 8.26
+      },
+      {
+        "w": "is",
+        "n": "is",
+        "s": 8.26,
+        "e": 8.56
+      },
+      {
+        "w": "tall",
+        "n": "tall",
+        "s": 8.56,
+        "e": 8.86
+      },
+      {
+        "w": "They",
+        "n": "they",
+        "s": 9.34,
+        "e": 9.76
+      },
+      {
+        "w": "drilled",
+        "n": "drilled",
+        "s": 9.76,
+        "e": 10.06
+      },
+      {
+        "w": "for",
+        "n": "for",
+        "s": 10.06,
+        "e": 11.06
+      },
+      {
+        "w": "22",
+        "n": "22",
+        "s": 11.06,
+        "e": 11.6
+      },
+      {
+        "w": "years",
+        "n": "years",
+        "s": 11.6,
+        "e": 12.44
+      },
+      {
+        "w": "at",
+        "n": "at",
+        "s": 12.44,
+        "e": 12.92
+      },
+      {
+        "w": "12",
+        "n": "12",
+        "s": 12.92,
+        "e": 13.3
+      },
+      {
+        "w": "kilometers",
+        "n": "kilometers",
+        "s": 13.3,
+        "e": 13.84
+      },
+      {
+        "w": "heat",
+        "n": "heat",
+        "s": 13.84,
+        "e": 14.82
+      },
+      {
+        "w": "hit",
+        "n": "hit",
+        "s": 14.82,
+        "e": 15.12
+      },
+      {
+        "w": "350",
+        "n": "350",
+        "s": 15.12,
+        "e": 15.96
+      },
+      {
+        "w": "degrees",
+        "n": "degrees",
+        "s": 15.96,
+        "e": 17.14
+      },
+      {
+        "w": "rock",
+        "n": "rock",
+        "s": 17.14,
+        "e": 17.88
+      },
+      {
+        "w": "moved",
+        "n": "moved",
+        "s": 17.88,
+        "e": 18.34
+      },
+      {
+        "w": "Like",
+        "n": "like",
+        "s": 19.06,
+        "e": 19.48
+      },
+      {
+        "w": "plastic",
+        "n": "plastic",
+        "s": 19.48,
+        "e": 20.3
+      },
+      {
+        "w": "drill",
+        "n": "drill",
+        "s": 20.3,
+        "e": 21.18
+      },
+      {
+        "w": "broke",
+        "n": "broke",
+        "s": 21.18,
+        "e": 21.88
+      },
+      {
+        "w": "so",
+        "n": "so",
+        "s": 21.88,
+        "e": 22.94
+      },
+      {
+        "w": "they",
+        "n": "they",
+        "s": 22.94,
+        "e": 23.12
+      },
+      {
+        "w": "sealed",
+        "n": "sealed",
+        "s": 23.12,
+        "e": 23.38
+      },
+      {
+        "w": "it",
+        "n": "it",
+        "s": 23.38,
+        "e": 23.88
+      },
+      {
+        "w": "Forever",
+        "n": "forever",
+        "s": 24.279999999999998,
+        "e": 24.7
+      },
+      {
+        "w": "would",
+        "n": "would",
+        "s": 24.7,
+        "e": 25.86
+      },
+      {
+        "w": "you",
+        "n": "you",
+        "s": 25.86,
+        "e": 26.04
+      },
+      {
+        "w": "open",
+        "n": "open",
+        "s": 26.04,
+        "e": 26.46
+      },
+      {
+        "w": "it",
+        "n": "it",
+        "s": 26.46,
+        "e": 26.76
+      },
+      {
+        "w": "common",
+        "n": "common",
+        "s": 26.76,
+        "e": 27.32
+      },
+      {
+        "w": "pack",
+        "n": "pack",
+        "s": 27.32,
+        "e": 27.74
+      },
+      {
+        "w": "I",
+        "n": "i",
+        "s": 27.74,
+        "e": 28.32
+      },
+      {
+        "w": "will",
+        "n": "will",
+        "s": 28.32,
+        "e": 28.44
+      },
+      {
+        "w": "send",
+        "n": "send",
+        "s": 28.44,
+        "e": 28.64
+      },
+      {
+        "w": "set",
+        "n": "set",
+        "s": 28.64,
+        "e": 28.98
+      },
+      {
+        "w": "up",
+        "n": "up",
+        "s": 28.98,
+        "e": 29.2
+      }
+    ]
+  },
+  "loudness": {
+    "input_i": -13.99,
+    "input_tp": -4.08,
+    "input_lra": 5.4,
+    "target": -14.0
+  },
+  "ebur128": "Integrated loudness:\n    I:         -13.9 LUFS\n    Threshold: -24.3 LUFS\n\n  Loudness range:\n    LRA:         3.5 LU\n    Threshold: -34.1 LUFS\n    LRA low:   -15.8 LUFS\n    LRA high:  -12.3 LUFS\n\n  True peak:\n    Peak:       -4.1 dBFS\n[out#0/null @ 0000017ffa99d100] video:0KiB audio:5955KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:31.76 bitrate=N/A speed= 144x e",
+  "shots": [
+    {
+      "id": "hook",
+      "start": 0.0,
+      "end": 2.3
+    },
+    {
+      "id": "lid",
+      "start": 2.3,
+      "end": 6.86
+    },
+    {
+      "id": "everest",
+      "start": 6.86,
+      "end": 9.1
+    },
+    {
+      "id": "years",
+      "start": 9.1,
+      "end": 12.44
+    },
+    {
+      "id": "heat",
+      "start": 12.44,
+      "end": 17.14
+    },
+    {
+      "id": "plastic",
+      "start": 17.14,
+      "end": 20.3
+    },
+    {
+      "id": "broke",
+      "start": 20.3,
+      "end": 21.88
+    },
+    {
+      "id": "sealed",
+      "start": 21.88,
+      "end": 24.7
+    },
+    {
+      "id": "question",
+      "start": 24.7,
+      "end": 26.76
+    },
+    {
+      "id": "cta",
+      "start": 26.76,
+      "end": 31.7623
+    }
+  ],
+  "words": [
+    {
+      "w": "DO",
+      "s": 0.0,
+      "e": 0.28,
+      "line": "hook"
+    },
+    {
+      "w": "NOT!",
+      "s": 0.28,
+      "e": 0.7,
+      "line": "hook"
+    },
+    {
+      "w": "Open",
+      "s": 0.7,
+      "e": 1.98,
+      "line": "hook"
+    },
+    {
+      "w": "this.",
+      "s": 1.98,
+      "e": 2.3,
+      "line": "hook"
+    },
+    {
+      "w": "Under",
+      "s": 2.3,
+      "e": 3.16,
+      "line": "lid"
+    },
+    {
+      "w": "this",
+      "s": 3.16,
+      "e": 3.48,
+      "line": "lid"
+    },
+    {
+      "w": "steel",
+      "s": 3.48,
+      "e": 3.7,
+      "line": "lid"
+    },
+    {
+      "w": "lid,",
+      "s": 3.7,
+      "e": 4.04,
+      "line": "lid"
+    },
+    {
+      "w": "is",
+      "s": 4.04,
+      "e": 4.8,
+      "line": "lid"
+    },
+    {
+      "w": "the",
+      "s": 4.8,
+      "e": 4.96,
+      "line": "lid"
+    },
+    {
+      "w": "deepest",
+      "s": 4.96,
+      "e": 5.32,
+      "line": "lid"
+    },
+    {
+      "w": "hole",
+      "s": 5.32,
+      "e": 5.64,
+      "line": "lid"
+    },
+    {
+      "w": "humans",
+      "s": 5.64,
+      "e": 6.16,
+      "line": "lid"
+    },
+    {
+      "w": "ever",
+      "s": 6.16,
+      "e": 6.52,
+      "line": "lid"
+    },
+    {
+      "w": "dug.",
+      "s": 6.52,
+      "e": 6.86,
+      "line": "lid"
+    },
+    {
+      "w": "Deeper",
+      "s": 6.86,
+      "e": 7.58,
+      "line": "everest"
+    },
+    {
+      "w": "than",
+      "s": 7.58,
+      "e": 7.92,
+      "line": "everest"
+    },
+    {
+      "w": "Everest",
+      "s": 7.92,
+      "e": 8.26,
+      "line": "everest"
+    },
+    {
+      "w": "is",
+      "s": 8.26,
+      "e": 8.56,
+      "line": "everest"
+    },
+    {
+      "w": "tall.",
+      "s": 8.56,
+      "e": 8.86,
+      "line": "everest"
+    },
+    {
+      "w": "They",
+      "s": 9.34,
+      "e": 9.76,
+      "line": "years"
+    },
+    {
+      "w": "drilled,",
+      "s": 9.76,
+      "e": 10.06,
+      "line": "years"
+    },
+    {
+      "w": "for",
+      "s": 10.06,
+      "e": 11.06,
+      "line": "years"
+    },
+    {
+      "w": "22",
+      "s": 11.06,
+      "e": 11.6,
+      "line": "years"
+    },
+    {
+      "w": "years.",
+      "s": 11.6,
+      "e": 12.44,
+      "line": "years"
+    },
+    {
+      "w": "At",
+      "s": 12.44,
+      "e": 12.92,
+      "line": "heat"
+    },
+    {
+      "w": "12",
+      "s": 12.92,
+      "e": 13.3,
+      "line": "heat"
+    },
+    {
+      "w": "kilometres,",
+      "s": 13.3,
+      "e": 13.84,
+      "line": "heat"
+    },
+    {
+      "w": "heat",
+      "s": 13.84,
+      "e": 14.82,
+      "line": "heat"
+    },
+    {
+      "w": "hit",
+      "s": 14.82,
+      "e": 15.12,
+      "line": "heat"
+    },
+    {
+      "w": "350",
+      "s": 15.12,
+      "e": 15.96,
+      "line": "heat"
+    },
+    {
+      "w": "degrees.",
+      "s": 15.96,
+      "e": 17.14,
+      "line": "heat"
+    },
+    {
+      "w": "Rock",
+      "s": 17.14,
+      "e": 17.88,
+      "line": "plastic"
+    },
+    {
+      "w": "moved,",
+      "s": 17.88,
+      "e": 18.34,
+      "line": "plastic"
+    },
+    {
+      "w": "like",
+      "s": 19.06,
+      "e": 19.48,
+      "line": "plastic"
+    },
+    {
+      "w": "plastic.",
+      "s": 19.48,
+      "e": 20.3,
+      "line": "plastic"
+    },
+    {
+      "w": "Drill",
+      "s": 20.3,
+      "e": 21.18,
+      "line": "broke"
+    },
+    {
+      "w": "broke.",
+      "s": 21.18,
+      "e": 21.88,
+      "line": "broke"
+    },
+    {
+      "w": "So",
+      "s": 21.88,
+      "e": 22.94,
+      "line": "sealed"
+    },
+    {
+      "w": "they",
+      "s": 22.94,
+      "e": 23.12,
+      "line": "sealed"
+    },
+    {
+      "w": "sealed",
+      "s": 23.12,
+      "e": 23.38,
+      "line": "sealed"
+    },
+    {
+      "w": "it,",
+      "s": 23.38,
+      "e": 23.88,
+      "line": "sealed"
+    },
+    {
+      "w": "forever.",
+      "s": 24.28,
+      "e": 24.7,
+      "line": "sealed"
+    },
+    {
+      "w": "Would",
+      "s": 24.7,
+      "e": 25.86,
+      "line": "question"
+    },
+    {
+      "w": "you",
+      "s": 25.86,
+      "e": 26.04,
+      "line": "question"
+    },
+    {
+      "w": "open",
+      "s": 26.04,
+      "e": 26.46,
+      "line": "question"
+    },
+    {
+      "w": "it?",
+      "s": 26.46,
+      "e": 26.76,
+      "line": "question"
+    },
+    {
+      "w": "Comment",
+      "s": 26.76,
+      "e": 27.32,
+      "line": "cta"
+    },
+    {
+      "w": "PACK!",
+      "s": 27.32,
+      "e": 27.74,
+      "line": "cta"
+    },
+    {
+      "w": "I",
+      "s": 27.74,
+      "e": 28.32,
+      "line": "cta"
+    },
+    {
+      "w": "will",
+      "s": 28.32,
+      "e": 28.44,
+      "line": "cta"
+    },
+    {
+      "w": "send",
+      "s": 28.44,
+      "e": 28.64,
+      "line": "cta"
+    },
+    {
+      "w": "setup.",
+      "s": 28.64,
+      "e": 28.76,
+      "line": "cta"
+    }
+  ],
+  "lines": [
+    {
+      "id": "hook",
+      "start": 0.08,
+      "end": 2.938
+    },
+    {
+      "id": "lid",
+      "start": 2.938,
+      "end": 7.3705
+    },
+    {
+      "id": "everest",
+      "start": 7.3705,
+      "end": 9.4917
+    },
+    {
+      "id": "years",
+      "start": 9.4917,
+      "end": 12.8528
+    },
+    {
+      "id": "heat",
+      "start": 12.8528,
+      "end": 17.5541
+    },
+    {
+      "id": "plastic",
+      "start": 17.5541,
+      "end": 20.9953
+    },
+    {
+      "id": "broke",
+      "start": 20.9953,
+      "end": 22.6693
+    },
+    {
+      "id": "sealed",
+      "start": 22.6693,
+      "end": 25.7289
+    },
+    {
+      "id": "question",
+      "start": 25.7289,
+      "end": 27.1997
+    },
+    {
+      "id": "cta",
+      "start": 27.1997,
+      "end": 29.3623
+    }
+  ]
+}

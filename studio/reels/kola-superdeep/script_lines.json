@@ -1,0 +1,122 @@
+{
+  "reel": "kola-superdeep",
+  "title": "KOLA SUPERDEEP BOREHOLE - DO NOT OPEN THIS",
+  "voice": "kokoro/am_michael",
+  "fps": 30,
+  "width": 720,
+  "height": 1280,
+  "script": [
+    "DO NOT OPEN THIS.",
+    "Under this steel lid is the deepest hole humans ever dug.",
+    "Deeper than Everest is tall.",
+    "They drilled for 22 years.",
+    "At 12 kilometres, heat hit 350 degrees.",
+    "Rock moved like plastic.",
+    "Drill broke.",
+    "So they sealed it forever.",
+    "Would you open it?",
+    "Comment PACK, I will send setup."
+  ],
+  "lines": [
+    {
+      "id": "hook",
+      "display": "DO NOT OPEN THIS.",
+      "tts": "DO NOT! Open this.",
+      "speed": 0.86,
+      "gain": 1.12,
+      "pause": 0.36,
+      "breath": 0.0,
+      "shot": "s1_hook"
+    },
+    {
+      "id": "lid",
+      "display": "Under this steel lid is the deepest hole humans ever dug.",
+      "tts": "Under this steel lid... is the deepest hole humans ever dug.",
+      "speed": 1.0,
+      "gain": 1.0,
+      "pause": 0.28,
+      "breath": 0.6,
+      "shot": "s2_plunge"
+    },
+    {
+      "id": "everest",
+      "display": "Deeper than Everest is tall.",
+      "tts": "Deeper than Everest is tall.",
+      "speed": 0.96,
+      "gain": 1.03,
+      "pause": 0.30,
+      "breath": 0.0,
+      "shot": "s3_everest"
+    },
+    {
+      "id": "years",
+      "display": "They drilled for 22 years.",
+      "tts": "They drilled... for 22 years.",
+      "speed": 1.0,
+      "gain": 1.02,
+      "pause": 0.26,
+      "breath": 0.5,
+      "shot": "s4_drill"
+    },
+    {
+      "id": "heat",
+      "display": "At 12 kilometres, heat hit 350 degrees.",
+      "tts": "At 12 kilometres, heat hit 350 degrees.",
+      "speed": 1.04,
+      "gain": 1.02,
+      "pause": 0.30,
+      "breath": 0.0,
+      "shot": "s5_heat"
+    },
+    {
+      "id": "plastic",
+      "display": "Rock moved like plastic.",
+      "tts": "Rock moved... like plastic.",
+      "speed": 0.9,
+      "gain": 1.05,
+      "pause": 0.36,
+      "breath": 0.55,
+      "shot": "s6_plastic"
+    },
+    {
+      "id": "broke",
+      "display": "Drill broke.",
+      "tts": "Drill broke.",
+      "speed": 0.84,
+      "gain": 1.10,
+      "pause": 0.42,
+      "breath": 0.0,
+      "shot": "s7_collapse"
+    },
+    {
+      "id": "sealed",
+      "display": "So they sealed it forever.",
+      "tts": "So they sealed it... forever.",
+      "speed": 0.9,
+      "gain": 1.0,
+      "pause": 0.34,
+      "breath": 0.5,
+      "shot": "s8_sealed"
+    },
+    {
+      "id": "question",
+      "display": "Would you open it?",
+      "tts": "Would you open it?",
+      "speed": 0.92,
+      "gain": 1.04,
+      "pause": 0.32,
+      "breath": 0.0,
+      "shot": "s8_sealed"
+    },
+    {
+      "id": "cta",
+      "display": "Comment PACK, I will send setup.",
+      "tts": "Comment PACK! I will send setup.",
+      "speed": 1.03,
+      "gain": 1.06,
+      "pause": 0.0,
+      "breath": 0.0,
+      "shot": "s9_cta"
+    }
+  ]
+}

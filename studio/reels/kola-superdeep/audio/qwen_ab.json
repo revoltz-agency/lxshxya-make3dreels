@@ -1,0 +1,12 @@
+{
+  "status": "ok",
+  "row": {
+    "engine": "qwen",
+    "voice": "Qwen/Qwen3-TTS-12Hz-0.6B-CustomVoice \u2022 speaker Ryan \u2022 excited",
+    "dur_s": 7.46,
+    "rms_dbfs": -14.0,
+    "crest_db": 13.0,
+    "file": "C:\\Users\\laksh\\Documents\\lxshxya-make3dreels\\studio\\data\\qwen\\03fcab1a0a389d953936e2c0c215d36b1fd9ae4563e71008f693711f2d8e345f.wav",
+    "note": "evaluated on the same hook+lid line as Kokoro A/B; CPU 0.6B CustomVoice, cached by repo qwen_tts.py"
+  }
+}
