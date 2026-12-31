@@ -1,0 +1,13 @@
+{
+  "name": "make3dreels-video-stack",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Video stack & toolkit extensions (HyperFrames, GSAP, axe-core) isolated from references/source to prevent regressions.",
+  "dependencies": {
+    "gsap": "^3.15.1",
+    "hyperframes": "^0.10.83"
+  },
+  "devDependencies": {
+    "axe-core": "^4.14.1"
+  }
+}

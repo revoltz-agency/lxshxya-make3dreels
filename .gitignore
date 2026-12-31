@@ -10,3 +10,5 @@ references/source/node_modules/
 /studio/assets/hdri/
 /studio/assets/textures/
 /studio/assets/models/
+
+/studio/stack/node_modules/

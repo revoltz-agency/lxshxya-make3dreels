@@ -18,6 +18,7 @@ import {
   loadPbrSet,
   pbrMaterial,
 } from "../../assets/lib/index";
+import gsap from "../../stack/node_modules/gsap/index.js";
 import timing from "./timing.json";
 
 setLook("locked");
@@ -29,15 +30,11 @@ const PI = Math.PI;
 const sin = Math.sin;
 
 const clamp = (x: number, a = 0, b = 1) => Math.max(a, Math.min(b, x));
-const smooth = (x: number) => {
-  const k = clamp(x);
-  return k * k * (3 - 2 * k);
-};
+const gsapSmooth = gsap.parseEase("power2.inOut");
+const gsapBack = gsap.parseEase("back.out(1.7)");
+const smooth = (x: number) => gsapSmooth(clamp(x));
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
-const easeOutBack = (x: number) => {
-  const c = clamp(x);
-  return 1 + 2.70158 * Math.pow(c - 1, 3) + 1.70158 * Math.pow(c - 1, 2);
-};
+const easeOutBack = (x: number) => gsapBack(clamp(x));
 
 // Original Bridge Foreman character on locked flat-paint body plan
 const FOREMAN = {
@@ -153,7 +150,7 @@ outCanvas.width = W;
 outCanvas.height = H;
 outCanvas.style.width = "360px";
 outCanvas.style.height = "640px";
-document.body.appendChild(outCanvas);
+(document.querySelector("main") ?? document.body).appendChild(outCanvas);
 const ctx = outCanvas.getContext("2d")!;
 
 // Dedicated offscreen canvas isolates drawChar's internal clip/multiply ops from outCanvas
@@ -1000,18 +997,81 @@ async function init() {
   const cabCenter = new T.Vector3();
   if (!cabBox.isEmpty()) cabBox.getCenter(cabCenter);
   else cabCenter.set(1.5, 0, 0);
+  const fullBox = new T.Box3().setFromObject(fireEngine);
+  const fSize = new T.Vector3();
+  const fCenter = new T.Vector3();
+  fullBox.getSize(fSize);
+  fullBox.getCenter(fCenter);
+
+  // Safety yellow reflective stripes along both sides + dark shutter lines + chrome roof bar + headlights
+  const stripeMat = new T.MeshStandardMaterial({
+    color: 0xfacc15,
+    roughness: 0.35,
+    metalness: 0.25,
+  });
+  const chromeMat = new T.MeshStandardMaterial({
+    color: 0xe2e8f0,
+    roughness: 0.22,
+    metalness: 0.9,
+  });
+  const glassMat = new T.MeshStandardMaterial({
+    color: 0x0f172a,
+    roughness: 0.14,
+    metalness: 0.65,
+  });
+  const headMat = new T.MeshBasicMaterial({ color: 0xfff3c4 });
+  for (const side of [-1, 1]) {
+    const stripe = new T.Mesh(
+      new T.BoxGeometry(fSize.x * 0.88, 0.16, 0.06),
+      stripeMat,
+    );
+    stripe.position.set(
+      fCenter.x,
+      fullBox.min.y + fSize.y * 0.34,
+      side * (fSize.z * 0.5 + 0.02),
+    );
+    const shutter = new T.Mesh(
+      new T.BoxGeometry(fSize.x * 0.42, fSize.y * 0.34, 0.05),
+      chromeMat,
+    );
+    shutter.position.set(
+      fCenter.x - fSize.x * 0.16,
+      fullBox.min.y + fSize.y * 0.56,
+      side * (fSize.z * 0.5 + 0.01),
+    );
+    fireGroup.add(stripe, shutter);
+  }
+  const bumper = new T.Mesh(
+    new T.BoxGeometry(0.24, 0.28, fSize.z * 0.98),
+    chromeMat,
+  );
+  bumper.position.set(fullBox.max.x + 0.08, fullBox.min.y + 0.42, 0);
+  const windshield = new T.Mesh(
+    new T.BoxGeometry(0.08, 0.55, fSize.z * 0.84),
+    glassMat,
+  );
+  windshield.position.set(fullBox.max.x + 0.01, cabRoofY - 0.58, 0);
+  const lightBar = new T.Mesh(new T.BoxGeometry(0.32, 0.12, 1.24), chromeMat);
+  lightBar.position.set(cabCenter.x, cabRoofY - 0.06, 0);
+  fireGroup.add(bumper, windshield, lightBar);
+  for (const hz of [-0.62, 0.62]) {
+    const hl = new T.Mesh(new T.BoxGeometry(0.1, 0.2, 0.32), headMat);
+    hl.position.set(fullBox.max.x + 0.05, fullBox.min.y + 0.72, hz);
+    fireGroup.add(hl);
+  }
+
   const redBeacon = new T.Mesh(
-    new T.SphereGeometry(0.22, 12, 12),
+    new T.SphereGeometry(0.2, 12, 12),
     new T.MeshBasicMaterial({ color: 0xff2222 }),
   );
-  redBeacon.position.set(cabCenter.x, cabRoofY, 0.5);
+  redBeacon.position.set(cabCenter.x, cabRoofY + 0.04, 0.48);
   const blueBeacon = new T.Mesh(
-    new T.SphereGeometry(0.22, 12, 12),
+    new T.SphereGeometry(0.2, 12, 12),
     new T.MeshBasicMaterial({ color: 0x3b82f6 }),
   );
-  blueBeacon.position.set(cabCenter.x, cabRoofY, -0.5);
-  const sirenLight = new T.PointLight(0xff3333, 10, 14);
-  sirenLight.position.set(cabCenter.x, cabRoofY + 0.45, 0);
+  blueBeacon.position.set(cabCenter.x, cabRoofY + 0.04, -0.48);
+  const sirenLight = new T.PointLight(0xff3333, 12, 16);
+  sirenLight.position.set(cabCenter.x, cabRoofY + 0.55, 0);
   fireGroup.add(fireEngine, redBeacon, blueBeacon, sirenLight);
   fireGroup.visible = false;
   scene.add(fireGroup);
